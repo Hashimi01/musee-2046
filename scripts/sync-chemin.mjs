@@ -34,8 +34,10 @@ const parts = [
   join(proto, "data.js"), join(proto, "icons.js"), join(proto, "promenade/art2.js"), join(proto, "promenade/images.js"),
   join(route, "env.js"), join(route, "futur.js"), join(route, "guide.js"), join(route, "route.js"),
 ];
-// GreenSkill links stay hidden ("") until the owner publishes the GreenSkill repo.
-const config = `window.GUIDE_ENDPOINT = "/api/guide";\nwindow.GUIDE_HOW_HREF = "/copilote";\nwindow.GS_URL = "";\nwindow.GS_REPORT = "";\n`;
+// GreenSkill (repo Hashimi01/greenskill, report on GitHub Pages). Set one to "" to hide its links.
+const config = `window.GUIDE_ENDPOINT = "/api/guide";\nwindow.GUIDE_HOW_HREF = "/copilote";\n` +
+  `window.GS_URL = "https://github.com/Hashimi01/greenskill#installer-en-30-s";\n` +
+  `window.GS_REPORT = "https://hashimi01.github.io/greenskill/report/";\n`;
 out("public/chemin.js", banner + config + parts.map((p) => `/* ---- ${p.slice(proto.length + 1).replaceAll("\\", "/")} ---- */\n${read(p)}\n;`).join("\n"));
 
 const n = copyDir(join(proto, "promenade/img"), "public/promenade/img")
