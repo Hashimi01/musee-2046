@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 interface Props {
@@ -15,6 +15,17 @@ interface Props {
 /** Previous / next with a progress bar; the left and right arrow keys also move. */
 export function TourNav({ position, total, prevHref, nextHref }: Props) {
   const router = useRouter();
+  const sentinel = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
+
+  // The bar is "stuck" (content passes under it) while its natural place is below the screen.
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setStuck(!entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -29,7 +40,8 @@ export function TourNav({ position, total, prevHref, nextHref }: Props) {
   }, [router, prevHref, nextHref]);
 
   return (
-    <nav className="tour-nav" aria-label="Visite guidée">
+    <>
+    <nav className="tour-nav" aria-label="Visite guidée" data-stuck={stuck}>
       <div className="tour-progress">
         <span className="tour-count">
           <span className="sr-only">Œuvre </span>
@@ -68,5 +80,7 @@ export function TourNav({ position, total, prevHref, nextHref }: Props) {
         )}
       </div>
     </nav>
+    <div ref={sentinel} className="tour-sentinel" aria-hidden="true" />
+    </>
   );
 }

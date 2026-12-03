@@ -34,6 +34,7 @@
   /* Shadows */
   --shadow-color: rgba(0, 0, 0, 0.6);
   --shadow-header: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-bar: 0 -12px 28px rgba(0, 0, 0, 0.55);
   --shadow-object: 0 30px 60px rgba(0, 0, 0, 0.55);
 
   /* Radii (concentric: --radius-lg − --pad-card = --radius-md) */

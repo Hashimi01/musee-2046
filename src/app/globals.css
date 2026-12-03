@@ -610,6 +610,9 @@ ol {
   transform-origin: left center;
   transition: transform 0.6s var(--ease);
 }
+.tour-sentinel {
+  height: 1px;
+}
 .tour-buttons {
   display: flex;
   justify-content: space-between;
@@ -658,10 +661,16 @@ ol {
     gap: 14px;
     margin-inline: calc(var(--gutter) * -1);
     padding: 14px var(--gutter) calc(14px + env(safe-area-inset-bottom));
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 97%, transparent);
+    border-top: 1px solid transparent;
+    box-shadow: 0 0 0 transparent;
+    transition:
+      box-shadow 0.3s var(--ease),
+      border-color 0.3s var(--ease);
+  }
+  .tour-nav[data-stuck="true"] {
+    border-top-color: var(--line);
+    box-shadow: var(--shadow-bar);
   }
   .exhibit-meaning {
     font-size: 21px;
