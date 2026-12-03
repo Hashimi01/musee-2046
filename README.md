@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Musée 2046: les réussites de l'Humanité
 
-## Getting Started
+Un musée en ligne des réussites de l'Humanité, de 2006 à 2046. On entre, on clique sur **Commencer la visite**, et l'on parcourt 25 œuvres réparties en 5 salles : Soigner, Explorer, Préserver, Comprendre et Partager.
 
-First, run the development server:
+- Les œuvres de 2006 à 2026 sont des faits réels, chacun avec sa source.
+- Les œuvres de 2027 à 2046 portent l'étiquette **Futur imaginé**. Le musée ne présente jamais une invention comme un fait.
+
+Nuit de l'Info 2026, équipe **maurinight**.
+
+## Essayer en 1 minute
+
+1. Ouvrir le site en ligne : _lien ajouté au déploiement_.
+2. Cliquer sur **Commencer la visite**.
+3. Avancer avec **Suivante**, ou avec les flèches ← et → du clavier.
+
+## Lancer en local (3 commandes)
+
+Prérequis : Node.js 20 ou plus.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site s'ouvre ensuite sur http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Vérifier
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test         # cohérence des 25 œuvres : années, salles, sources, futur étiqueté
+npx tsc --noEmit # types
+npm run lint     # ESLint
+```
 
-## Learn More
+## Accessibilité
 
-To learn more about Next.js, take a look at the following resources:
+- **Clavier :** tout le parcours se fait au clavier (Tab, Entrée, et les flèches ← → dans la visite). Un lien « Aller au contenu » apparaît à la première tabulation, et le focus est toujours visible.
+- **Lecteurs d'écran :** structure sémantique (`header`, `nav`, `main`, `article`) et barre de progression ARIA. L'année est lue avec le titre de l'œuvre.
+- **Lisibilité :** contraste AA sur fond sombre, page en `lang="fr"`, chiffres occidentaux.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Chemin | Rôle |
+|---|---|
+| `src/data/exhibits.json` | Les 5 salles et les 25 œuvres (le contenu) |
+| `src/lib/exhibits.ts` | Accès aux données : `getExhibit(id)`, le type `Exhibit`, l'ordre de la visite |
+| `src/app/page.tsx` | Accueil : ce qu'est le musée et un seul bouton |
+| `src/app/visite/[id]` | Une œuvre de la visite guidée |
+| `src/app/salles/[room]` | Une salle et ses œuvres |
+| `src/app/tokens.css` | Toutes les couleurs, polices et rayons (thème) |
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Toutes les pages sont générées à l'avance, ce qui donne un site statique, rapide et sobre.

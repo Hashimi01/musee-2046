@@ -623,6 +623,7 @@ ol {
     align-items: start;
     gap: 8px;
     padding-top: 8px;
+    padding-bottom: 0;
   }
   .emblem-lg {
     width: min(70vw, 300px);
@@ -648,6 +649,19 @@ ol {
   .tour-buttons .btn {
     flex: 1;
     padding-inline: 16px;
+  }
+  /* Thumb zone: the tour controls stay at the bottom of the screen. */
+  .tour-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    gap: 14px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 14px var(--gutter) calc(14px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
   }
   .exhibit-meaning {
     font-size: 21px;
