@@ -8,6 +8,7 @@
 
 html {
   background: var(--bg);
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 16px);
 }
@@ -24,7 +25,6 @@ body {
     radial-gradient(120% 80% at 50% -10%, var(--bg-glow) 0%, transparent 60%),
     var(--bg);
   background-attachment: fixed;
-  overflow-x: clip;
 }
 
 /* Film grain: atmosphere instead of a flat field. */
@@ -247,7 +247,7 @@ ol {
 }
 .hero-light {
   position: absolute;
-  inset-inline-end: -10%;
+  inset-inline-end: calc(var(--gutter) * -1);
   top: -10%;
   width: min(70vw, 760px);
   aspect-ratio: 1;
