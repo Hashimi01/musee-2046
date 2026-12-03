@@ -728,9 +728,9 @@ window.FUTUR = {
   const gsArt = {
     big: `<svg viewBox="0 0 300 380" role="img" aria-label="−99 % : 35,5 Mo devenus 227 Ko"><rect width="300" height="380" fill="#0c0d0a"/><path d="M24 24h252v332H24z" fill="none" stroke="#26281f"/><text x="150" y="60" text-anchor="middle" font-family="${MONO}" font-size="11" letter-spacing="3" fill="#8b877b">OCTETS PAR VISITE</text><text x="150" y="215" text-anchor="middle" font-family="${MONO}" font-weight="600" font-size="92" letter-spacing="-6" fill="${LIME}">−99<tspan font-size="40" letter-spacing="0" dx="8">%</tspan></text><text x="150" y="320" text-anchor="middle" font-family="${MONO}" font-size="13" fill="#ece8df">35,5 Mo → 227 Ko</text></svg>`,
     fig: (() => { let c = ""; for (let i = 0; i < 158; i++) c += `<rect x="${20 + (i % 18) * 19}" y="${46 + Math.floor(i / 18) * 19}" width="14" height="14" rx="2" fill="${i === 157 ? LIME : "#3a3c33"}"/>`; return `<svg viewBox="0 0 380 280" role="img" aria-label="157 carrés gris avant, un seul carré vert après"><rect width="380" height="280" fill="#0c0d0a"/><text x="20" y="30" font-family="${MONO}" font-size="11" fill="#8b877b">[ fig. 1 · un carré = 227 Ko ]</text>${c}<text x="20" y="262" font-family="${MONO}" font-size="11" fill="#8b877b">avant · 157 carrés</text><text x="360" y="262" text-anchor="end" font-family="${MONO}" font-size="11" fill="${LIME}">après · 1 carré</text></svg>`; })(),
-    table: `<div class="gs-table" role="img" aria-label="Tableau avant et après"><b>Avant / après · mesuré</b><table><thead><tr><th></th><th>avant</th><th>après</th></tr></thead><tbody>
-      <tr><td>Page galerie, octets</td><td>35,5 Mo</td><td>227 Ko</td></tr><tr><td>Requêtes, script du parcours</td><td>80</td><td>2</td></tr><tr><td>Requêtes, page galerie</td><td>23</td><td>11</td></tr>
-      <tr><td>Temps du parcours</td><td>3,9 s</td><td>0,1 s</td></tr><tr><td>Lectures disque</td><td>40</td><td>0</td></tr><tr><td>Alertes du scanner</td><td>34</td><td>0</td></tr></tbody></table><small>Échantillon volontairement gaspilleur, corrigé par GreenSkill, mesuré avant/après (Chromium headless, 390 px, cache froid).</small></div>`,
+    table: `<div class="gs-table"><b>Avant / après · mesuré</b><table><thead><tr><th scope="col"><span class="sr-only">Mesure</span></th><th scope="col">avant</th><th scope="col">après</th></tr></thead><tbody>
+      <tr><th scope="row">Page galerie, octets</th><td>35,5 Mo</td><td>227 Ko</td></tr><tr><th scope="row">Requêtes, script du parcours</th><td>80</td><td>2</td></tr><tr><th scope="row">Requêtes, page galerie</th><td>23</td><td>11</td></tr>
+      <tr><th scope="row">Temps du parcours</th><td>3,9 s</td><td>0,1 s</td></tr><tr><th scope="row">Lectures disque</th><td>40</td><td>0</td></tr><tr><th scope="row">Alertes du scanner</th><td>34</td><td>0</td></tr></tbody></table><small>Échantillon volontairement gaspilleur, corrigé par GreenSkill, mesuré avant/après (Chromium headless, 390 px, cache froid).</small></div>`,
   };
   const GS = [
     { id: "gs-99", room: "coulisses", year: 2026, gs: "big", ratio: 300 / 380, title: "Une page 157 fois plus légère", summary: "Sur la page galerie de l'exemple, une visite pesait 35,5 Mo. Après les corrections de GreenSkill, elle pèse 227 Ko.", meaning: "Le web le plus propre est celui qu'on n'envoie pas." },
@@ -802,7 +802,7 @@ window.FUTUR = {
   function workItem(ex) {
     const a = art(ex);
     return `<li class="work" data-id="${ex.id}">
-      <button class="frame-btn" type="button" aria-label="Voir de près : ${esc(ex.title)}"><span class="frame" style="--r:${a.r.toFixed(4)}"><span class="mat">${a.html}</span></span></button>
+      <button class="frame-btn" type="button" aria-label="Voir de près : ${esc(ex.title)}"><span class="frame" style="--r:${a.r.toFixed(4)}"><span class="mat" aria-hidden="true">${a.html}</span></span></button>
       <div class="cartel">${ex.speculative ? `<span class="eph">Exposition éphémère · ${EPH.short}</span>` : ""}<span class="y">${ex.gs ? "GreenSkill · mesuré" : ex.year}${ex.speculative ? " · futur imaginé" : ""}</span><b>${esc(ex.title)}</b><p>${esc(ex.summary)}</p>
         ${who(ex) ? `<span class="who"><i>${esc(who(ex)[0])}</i> ${esc(who(ex)[1])}</span>` : ""}
         <button class="open" type="button">Voir de près et écouter</button>${a.credit ? `<span class="credit">${a.credit}</span>` : ""}</div>
@@ -829,6 +829,7 @@ window.FUTUR = {
   // «Le Guide» desk: 8a's audioguide intro when it supports no exhibit; our own panel otherwise
   const desk = $("desk");
   const tryFirst = () => openSheet(order[0]);
+  function mountDesk() {
   let deskOk = false;
   try { if (typeof window.mountGuide === "function") { window.mountGuide(desk, null, { onTry: tryFirst }); deskOk = desk.childElementCount > 0; } } catch { deskOk = false; }
   if (!deskOk) {
@@ -837,6 +838,7 @@ window.FUTUR = {
       <p style="margin:0 0 18px;color:var(--muted)">Ouvrez une œuvre et posez votre question. Il répond à partir du cartel, et dit quand il n'est pas sûr.</p>
       <button class="cta" type="button" id="try-guide">Essayer devant la première œuvre</button>`;
     $("try-guide").addEventListener("click", tryFirst);
+  }
   }
 
   // ---------- First screen: the Copilote guide, next to the map (official item: on the home page) ----------
@@ -858,7 +860,6 @@ window.FUTUR = {
     hg.querySelectorAll(".hg-picks button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
     mountHome(b.dataset.id);
   }));
-  mountHome(FEATURED[0][0]);
 
   // ---------- The map: a 2.5D model of the museum ----------
   const CELL = 140, SZ = 124;
@@ -872,13 +873,12 @@ window.FUTUR = {
     : `<a href="#w-${w.id}" data-w="${w.id}"><small>${esc(w.mapSmall)}</small>${esc(w.map)}</a>`).join("");
   $("ephemere").innerHTML = `<span class="tag">Exposition éphémère</span><b>${EPH.title}</b><span>Cinq œuvres venues de 2034 à 2046, une dans chaque salle. Ces souvenirs s'effacent : l'exposition ferme le ${EPH.until}.</span>`;
   $("defis").innerHTML = `<h2 id="t-defis">${icon("flag", 2)}Nos défis</h2><ul>${WINGS.filter((w) => w.defi).map((w) => `<li><a href="#w-${w.id}"><b>${esc(w.defi.name)}</b><span>${esc(w.defi.text)}</span><i>Aller à l'aile «${NBSP}${esc(w.chip)}${NBSP}» ${icon("arrowDown", 2)}</i></a>${defiLinks(w)}</li>`).join("")}</ul>`;
-  function placeLabels() {
+  function placeLabels() { // reads first, writes after: one layout, not one per tile
     const box = $("iso").getBoundingClientRect();
-    plan.querySelectorAll(".tile").forEach((t) => {
-      const r = t.getBoundingClientRect(), a = isoLabels.querySelector(`[data-w="${t.dataset.w}"]`);
-      a.style.left = `${r.left + r.width / 2 - box.left}px`; a.style.top = `${r.top + r.height / 2 - box.top}px`;
-    });
+    const at = [...plan.querySelectorAll(".tile")].map((t) => { const r = t.getBoundingClientRect(); return [t.dataset.w, r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; });
+    for (const [w, x, y] of at) { const a = isoLabels.querySelector(`[data-w="${w}"]`); a.style.left = `${x}px`; a.style.top = `${y}px`; }
   }
+  mountHome(FEATURED[0][0]); mountDesk(); // after every write above
   isoLabels.querySelectorAll("a").forEach((a) => {
     const t = plan.querySelector(`[data-w="${a.dataset.w}"]`);
     a.addEventListener("pointerenter", () => t.classList.add("hot")); a.addEventListener("pointerleave", () => t.classList.remove("hot"));
@@ -923,18 +923,34 @@ window.FUTUR = {
     svg.setAttribute("width", vw); svg.setAttribute("height", H); svg.style.height = `${H}px`;
     svg.querySelector("#rg").setAttribute("y2", H);
     [pAhead, pHalo, pLine, pMask].forEach((p) => p.setAttribute("d", d));
-    const L = pLine.getTotalLength();
+    const L = pLine.getTotalLength(); // one browser measure; our own samples are scaled to it
     pMask.setAttribute("stroke-width", mobile ? 26 : 40);
     pMask.style.strokeDasharray = `${L} ${L}`;
     // sample y → length once
-    const n = Math.ceil(L / 6), ys = new Float32Array(n + 1), ls = new Float32Array(n + 1);
-    for (let i = 0; i <= n; i++) { const l = (L * i) / n; ls[i] = l; ys[i] = pLine.getPointAtLength(l).y; }
-    for (let i = 1; i <= n; i++) if (ys[i] < ys[i - 1]) ys[i] = ys[i - 1];
+    const xsA = [pts[0].x], ysA = [pts[0].y], lsA = [0];
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], k = (b.y - a.y) * 0.5, steps = Math.max(8, Math.ceil((Math.abs(b.y - a.y) + Math.abs(b.x - a.x)) / 6));
+      for (let j = 1; j <= steps; j++) {
+        const t = j / steps, u = 1 - t, c0 = u * u * u, c1 = 3 * u * u * t, c2 = 3 * u * t * t, c3 = t * t * t;
+        const x = c0 * a.x + c1 * a.x + c2 * b.x + c3 * b.x, y = c0 * a.y + c1 * (a.y + k) + c2 * (b.y - k) + c3 * b.y;
+        const px = xsA[xsA.length - 1], py = ysA[ysA.length - 1];
+        xsA.push(x); ysA.push(Math.max(y, py)); lsA.push(lsA[lsA.length - 1] + Math.hypot(x - px, y - py));
+      }
+    }
+    const n = lsA.length - 1, scale = L / (lsA[n] || 1);
+    const ys = Float32Array.from(ysA), xs = Float32Array.from(xsA), ls = Float32Array.from(lsA, (l) => l * scale);
     gNodes.innerHTML = pts.filter((p) => p.kind !== "start" && p.kind !== "end").map((p) => `<g class="node${p.kind === "wing" ? " wingnode" : ""}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><circle class="o" r="${p.kind === "wing" ? 11 : 8}"/><circle class="i" r="${p.kind === "wing" ? 4.5 : 3.2}"/></g>`).join("");
     const nodeEls = [...gNodes.children];
     let ni = 0; pts.forEach((p) => { if (p.kind !== "start" && p.kind !== "end") p.node = nodeEls[ni++]; });
-    R = { L, ys, ls, n, pts, mobile, startY: pts[0].y };
+    R = { L, ys, xs, ls, n, pts, mobile, startY: pts[0].y };
     tick();
+  }
+  function pointAt(l) { // the route point at length l, from the samples
+    const { xs, ys, ls, n } = R; let lo = 0, hi = n;
+    if (l >= ls[n]) return { x: xs[n], y: ys[n] };
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ls[m] <= l) lo = m; else hi = m; }
+    const t = (l - ls[lo]) / Math.max(0.001, ls[hi] - ls[lo]);
+    return { x: xs[lo] + t * (xs[hi] - xs[lo]), y: ys[lo] + t * (ys[hi] - ys[lo]) };
   }
   function lengthAtY(y) {
     const { ys, ls, n } = R;
@@ -951,11 +967,12 @@ window.FUTUR = {
   function frame() {
     raf = 0; if (!R) return;
     const vh = innerHeight, sy = scrollY;
+    const tops = wings.map((s) => s.getBoundingClientRect().top); // every read before any write: one layout per frame at most
     // the head of the route sits at 62 % of the screen; at the very top it waits on the map
     const headY = Math.max(R.startY, sy + vh * 0.62);
     const len = lengthAtY(headY);
     pMask.style.strokeDashoffset = `${R.L - len}`;
-    const p = pLine.getPointAtLength(len);
+    const p = pointAt(len);
     head.setAttribute("cx", p.x.toFixed(1)); head.setAttribute("cy", p.y.toFixed(1));
     let cur = null;
     for (const pt of R.pts) {
@@ -969,21 +986,24 @@ window.FUTUR = {
       if (cur) $("announce").textContent = cur.querySelector(".cartel b").textContent;
     }
     top.classList.toggle("solid", sy > 24);
-    let w = null; for (const s of wings) if (s.offsetTop <= sy + vh * 0.45) w = s;
+    let w = null; wings.forEach((s, i) => { if (tops[i] <= vh * 0.45) w = s; });
     if (w !== lastWing) { lastWing = w; const def = w && WINGS.find((x) => x.id === w.dataset.wing); where.textContent = !def ? "" : def.defi ? `Défi · ${def.defi.name}` : R.mobile ? `${def.mapSmall} · ${def.map}` : def.chip; }
     // depth: the room photo moves slower than the works and the text
-    for (const s of wings) {
+    for (const [i, s] of wings.entries()) {
       const ph = s.querySelector(".env .ph"); if (!ph) continue;
-      const t = s.getBoundingClientRect().top;
+      const t = tops[i];
       ph.style.transform = motionOn() && t < vh && t > -vh * 1.2 ? `translate3d(0, ${(-t * 0.22).toFixed(1)}px, 0)` : "";
     }
   }
   addEventListener("scroll", tick, { passive: true });
   let rt = 0; const relayout = () => { clearTimeout(rt); rt = setTimeout(() => { placeLabels(); layoutRoute(); }, 120); };
   addEventListener("resize", relayout);
-  new ResizeObserver(relayout).observe($("museum"));
-  document.fonts?.ready.then(relayout);
+  const sizeKey = (w, h) => `${Math.round(w)}x${Math.round(h)}`;
+  let seen = "";
+  new ResizeObserver(([e]) => { const b = e.borderBoxSize[0], k = sizeKey(b.inlineSize, b.blockSize); if (k !== seen) { seen = k; relayout(); } }).observe($("museum"), { box: "border-box" });
+  if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(relayout);
   placeLabels(); layoutRoute();
+  { const m = $("museum").getBoundingClientRect(); seen = sizeKey(m.width, m.height); } // layout is clean here: free
 
   // ---------- Close-up: an opaque sheet, frame + cartel + audioguide ----------
   let sheet = null, cur = -1, cleanupGuide = null, returnFocus = null;
@@ -1058,14 +1078,20 @@ window.FUTUR = {
     const li = e.target.closest(".frame-btn, .cartel .open")?.closest(".work"); if (!li) return;
     openSheet(order.find((x) => x.id === li.dataset.id));
   });
+  // WCAG 2.1.2 / modal: Tab stays inside the sheet. Capture phase: the guide shields its own keys from bubbling.
+  addEventListener("keydown", (e) => {
+    if (!sheet || e.key !== "Tab") return;
+    {
+      // we move the focus ourselves, through what is really visible and enabled, in document order
+      const f = [...sheet.querySelectorAll('a[href], button, input, textarea, select, [tabindex]')].filter((x) => !x.disabled && x.tabIndex >= 0 && x.getClientRects().length && getComputedStyle(x).visibility !== "hidden");
+      if (!f.length) return;
+      e.preventDefault();
+      const i = f.indexOf(document.activeElement), n = f.length;
+      f[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + n) % n].focus();
+    }
+  }, true);
   addEventListener("keydown", (e) => {
     if (!sheet) return;
-    // WCAG 2.1.2 / modal: Tab stays inside the sheet, Escape leaves it
-    if (e.key === "Tab") {
-      const f = [...sheet.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((x) => x.offsetParent !== null);
-      if (f.length) { const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } else if (!sheet.contains(document.activeElement)) { e.preventDefault(); first.focus(); } }
-      return;
-    }
     if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
     if (e.key === "Escape") { e.preventDefault(); closeSheet(); }
     if (e.key === "ArrowRight") { e.preventDefault(); swap(1); }

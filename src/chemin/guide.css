@@ -39,6 +39,8 @@
 
 .ag__sub { margin: 8px 0 20px; color: var(--ag-muted); font-size: 0.9375rem; line-height: 1.5; overflow-wrap: anywhere; }
 .ag__how { color: var(--ag-ink); text-decoration: underline; text-decoration-color: var(--ag-accent); text-underline-offset: 3px; white-space: nowrap; border-radius: 4px; }
+/* Standalone link (intro foot): 24 px target, WCAG 2.2 SC 2.5.8. Inside a sentence (.ag__sub) the inline exception applies. */
+.ag__foot .ag__how { display: inline-flex; align-items: center; min-height: 24px; padding-block: 2px; }
 .ag__how:focus-visible { outline: 2px solid var(--ag-accent); outline-offset: 2px; }
 
 /* Concentric: field radius = card radius - 8; button radius = field radius - its 5px inset. */
