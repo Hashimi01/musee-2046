@@ -1,0 +1,154 @@
+/* The guide reads the museum tokens (globals.css); fallbacks keep it portable. */
+.guide {
+  --g-radius: var(--radius-lg, 20px);
+  --g-pad: 24px;
+
+  min-width: 0;
+  width: 100%;
+  max-width: 40rem;
+  margin-block-start: 32px;
+  text-align: start;
+  padding: var(--g-pad);
+  border: 1px solid var(--line, rgb(241 235 223 / 0.13));
+  border-radius: var(--g-radius);
+  background:
+    linear-gradient(180deg, rgb(241 235 223 / 0.035), transparent 40%),
+    var(--surface-raised, #1b1a16);
+  color: var(--ink, #f1ebdf);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.mark { flex: none; width: 22px; height: 22px; color: var(--accent, #d6b46c); }
+
+.sub {
+  margin: 8px 0 20px;
+  color: var(--ink-muted, #ada594);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.featured { color: var(--ink, #f1ebdf); font-weight: 500; }
+.how {
+  color: var(--ink, #f1ebdf);
+  text-decoration: underline;
+  text-decoration-color: var(--accent, #d6b46c);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  border-radius: 4px;
+}
+
+/* Concentric: field radius = card radius - 8; button radius = field radius - its 5px inset. */
+.form { position: relative; display: flex; min-width: 0; }
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding-inline: 18px 60px;
+  border: 1px solid var(--line, rgb(241 235 223 / 0.13));
+  border-radius: calc(var(--g-radius) - 8px);
+  background: rgb(0 0 0 / 0.28);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 160ms;
+}
+.input::placeholder { color: var(--ink-muted, #ada594); opacity: 0.8; }
+.input:hover { border-color: rgb(241 235 223 / 0.24); }
+.input:focus-visible { outline: 2px solid var(--accent, #d6b46c); outline-offset: 2px; border-color: transparent; }
+
+.send {
+  position: absolute;
+  inset-block: 5px;
+  inset-inline-end: 5px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: calc(var(--g-radius) - 13px);
+  background: var(--accent, #d6b46c);
+  color: var(--accent-ink, #17140d);
+  cursor: pointer;
+  transition: background-color 160ms, transform 160ms;
+}
+.send:active:not(:disabled) { transform: scale(0.96); }
+.send:disabled { background: rgb(241 235 223 / 0.08); color: var(--ink-muted, #ada594); cursor: default; }
+.send:focus-visible { outline: 2px solid var(--accent, #d6b46c); outline-offset: 3px; }
+:global([dir="rtl"]) .send svg { transform: scaleX(-1); }
+
+.answer { min-width: 0; }
+.answer:not(:empty) { margin-top: 20px; }
+
+.reply {
+  padding-top: 20px;
+  border-top: 1px solid var(--line, rgb(241 235 223 / 0.13));
+  animation: rise 360ms var(--ease-out, ease-out) both;
+  /* Clears the museum's sticky tour bar on mobile. */
+  scroll-margin-block-end: 140px;
+}
+.asked {
+  margin: 0 0 8px;
+  color: var(--ink-muted, #ada594);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.text { margin: 0; font-size: 1.0625rem; line-height: 1.65; overflow-wrap: anywhere; }
+
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--ink-muted, #ada594);
+  font-size: 0.9375rem;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent, #d6b46c);
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 16px 0 0; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 4px;
+  padding-inline: 8px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.badge[data-confidence="sure"] { color: var(--accent, #d6b46c); }
+.badge[data-confidence="unsure"],
+.badge[data-confidence="out_of_scope"] { color: var(--ink, #f1ebdf); }
+.mode { color: var(--ink-muted, #ada594); font-size: 0.8125rem; }
+
+.srOnly {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pulse {
+  from { opacity: 0.35; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 560px) {
+  .guide { --g-pad: 18px; }
+}

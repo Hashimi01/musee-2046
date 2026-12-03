@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getExhibits, getRooms, getTour } from "@/lib/exhibits";
 import { RoomList } from "@/components/RoomList";
+import { Guide } from "@/components/guide/Guide";
 
 export default function Home() {
   const first = getTour()[0];
@@ -32,6 +33,7 @@ export default function Home() {
             {count} œuvres · {rooms.length} salles · 10 minutes
           </p>
         </div>
+        <Guide exhibitId={first.id} exhibitTitle={first.title} featured />
       </section>
 
       <section className="rooms-section" aria-labelledby="salles">
