@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { getExhibit, getRoom, getTour } from "@/lib/exhibits";
 import { Emblem } from "@/components/Emblem";
 import { TourNav } from "@/components/TourNav";
+import { Guide } from "@/components/guide/Guide";
 
 export function generateStaticParams() {
   return getTour().map((e) => ({ id: e.id }));
@@ -61,6 +62,8 @@ export default async function ExhibitPage({ params }: PageProps<"/visite/[id]">)
             </a>
           </p>
         )}
+
+        <Guide exhibitId={ex.id} exhibitTitle={ex.title} />
 
         <TourNav
           position={index + 1}

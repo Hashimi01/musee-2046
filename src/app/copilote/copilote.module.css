@@ -1,0 +1,50 @@
+/* Provisional values: mapped to nuitdelinfo-cb's design tokens once they exist. */
+.page {
+  --c-ink: var(--ink, #efe8da);
+  --c-muted: var(--ink-muted, #b3aa98);
+  --c-line: var(--line, rgb(239 232 218 / 0.14));
+  --c-accent: var(--accent, #d4b26a);
+
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 64px 20px 96px;
+  color: var(--c-ink);
+}
+.kicker { margin: 0 0 8px; color: var(--c-accent); font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.25rem, 6vw, 3.75rem); line-height: 1.05; letter-spacing: -0.02em; }
+.lead { margin: 20px 0 40px; color: var(--c-muted); font-size: 1.125rem; line-height: 1.6; }
+.h2 { margin: 56px 0 16px; font-family: var(--font-display); font-weight: 400; font-size: 1.625rem; }
+
+.facts { margin: 0; border-top: 1px solid var(--c-line); }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 8px 24px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--c-line);
+}
+.row dt { color: var(--c-muted); font-size: 0.9375rem; }
+.row dd { margin: 0; line-height: 1.6; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .row { grid-template-columns: minmax(0, 1fr); } }
+
+.list { margin: 0; padding-inline-start: 1.25rem; line-height: 1.7; }
+
+.examples { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: ex; }
+.example {
+  counter-increment: ex;
+  padding: 16px 20px;
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+  min-width: 0;
+}
+.example[data-trap] { border-color: var(--c-accent); }
+.exLabel { margin: 0; color: var(--c-muted); font-size: 0.875rem; }
+.exLabel::before { content: counter(ex) ". "; }
+.exQ { margin: 6px 0; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.exExpected { margin: 0; color: var(--c-muted); line-height: 1.55; }
+.exExpected span { color: var(--c-ink); }
+
+.page code { font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: rgb(0 0 0 / 0.3); }
+
+.back { display: inline-block; margin-top: 48px; color: var(--c-ink); text-underline-offset: 3px; }
+.back:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; border-radius: 4px; }
