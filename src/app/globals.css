@@ -676,3 +676,19 @@ ol {
     font-size: 21px;
   }
 }
+
+/* Reserved space for the guide while it loads (LazyGuide): same frame, same height, no layout shift. */
+.guide-placeholder {
+  width: 100%;
+  max-width: 40rem;
+  margin-block-start: 32px;
+  min-height: 182px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+}
+@media (max-width: 820px) {
+  .guide-placeholder {
+    min-height: 224px;
+  }
+}
