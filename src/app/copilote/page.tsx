@@ -94,7 +94,7 @@ export default function CopilotePage() {
         ))}
       </ol>
 
-      <Link href="/" className={styles.back}>
+      <Link href="/" className={styles.back} prefetch={false}>
         Retour au musée
       </Link>
     </div>

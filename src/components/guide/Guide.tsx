@@ -10,12 +10,14 @@ type Props = {
   /** Exhibit the visitor is looking at. Without it the guide asks to pick one. */
   exhibitId?: string;
   exhibitTitle?: string;
+  /** Home page: the exhibit is not on screen, so the guide names it. */
+  featured?: boolean;
 };
 
 type Status = "idle" | "loading" | "done" | "network_error";
 
 /** One question box, one clear answer. */
-export function Guide({ exhibitId, exhibitTitle }: Props) {
+export function Guide({ exhibitId, exhibitTitle, featured = false }: Props) {
   const [question, setQuestion] = useState("");
   const [asked, setAsked] = useState("");
   const [answer, setAnswer] = useState<GuideAnswer | null>(null);
@@ -71,8 +73,15 @@ export function Guide({ exhibitId, exhibitTitle }: Props) {
         {exhibitTitle ? "Demandez au guide" : "Le guide"}
       </h2>
       <p id={ids.help} className={styles.sub}>
-        Il explique {exhibitTitle ? "cette œuvre" : "l'œuvre que vous regardez"} et dit quand il n'est pas sûr.{" "}
-        <Link href="/copilote" className={styles.how}>
+        {featured && exhibitTitle ? (
+          <>
+            Première œuvre de la visite&nbsp;: <strong className={styles.featured}>«{exhibitTitle}»</strong>. Le guide
+            l&apos;explique et dit quand il n&apos;est pas sûr.
+          </>
+        ) : (
+          <>Il explique {exhibitTitle ? "cette œuvre" : "l'œuvre que vous regardez"} et dit quand il n&apos;est pas sûr.</>
+        )}{" "}
+        <Link href="/copilote" className={styles.how} prefetch={false}>
           Comment ça marche ?
         </Link>
       </p>

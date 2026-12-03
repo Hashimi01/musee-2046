@@ -36,6 +36,7 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+.featured { color: var(--ink, #f1ebdf); font-weight: 500; }
 .how {
   color: var(--ink, #f1ebdf);
   text-decoration: underline;

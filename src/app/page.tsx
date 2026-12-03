@@ -33,7 +33,7 @@ export default function Home() {
             {count} œuvres · {rooms.length} salles · 10 minutes
           </p>
         </div>
-        <Guide exhibitId={first.id} exhibitTitle={first.title} />
+        <Guide exhibitId={first.id} exhibitTitle={first.title} featured />
       </section>
 
       <section className="rooms-section" aria-labelledby="salles">
