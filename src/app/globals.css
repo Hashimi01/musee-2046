@@ -23,6 +23,8 @@ body {
   background:
     radial-gradient(120% 80% at 50% -10%, var(--bg-glow) 0%, transparent 60%),
     var(--bg);
+  background-attachment: fixed;
+  overflow-x: clip;
 }
 
 /* Film grain: atmosphere instead of a flat field. */
