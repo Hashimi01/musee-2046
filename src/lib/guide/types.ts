@@ -21,6 +21,6 @@ export type GuideAnswer = {
   confidence: Confidence;
   mode: "ai" | "fallback";
   reason?: FallbackReason;
-  /** AI calls spent on this answer: 1 in AI mode, 0 in fallback mode. */
+  /** Model calls spent on this answer: 1 for a fresh AI answer; 0 for a cached AI answer or a fallback. */
   aiCalls: 0 | 1;
 };

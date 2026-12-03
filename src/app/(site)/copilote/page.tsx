@@ -30,8 +30,9 @@ export default function CopilotePage() {
         <div className={styles.row}>
           <dt>Appels IA par usage</dt>
           <dd>
-            <strong>1 appel par question</strong>, sans nouvel essai automatique. 0 appel quand vous ouvrez une page.
-            0 appel en mode sans IA.
+            <strong>1 appel par question, ou 0 si la réponse est en cache</strong> : la même question sur la même œuvre
+            reçoit la réponse déjà donnée, gardée 24&nbsp;h. Jamais de nouvel essai automatique. 0 appel quand vous ouvrez
+            une page, 0 appel en mode sans IA.
           </dd>
         </div>
         <div className={styles.row}>
