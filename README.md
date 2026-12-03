@@ -13,6 +13,13 @@ Nuit de l'Info 2026, équipe **maurinight**.
 2. Cliquer sur **Commencer la visite**.
 3. Avancer avec **Suivante**, ou avec les flèches ← et → du clavier.
 
+## Le guide (Copilote responsable)
+
+Sur l'accueil et sur chaque œuvre, la carte **Demandez au guide** répond à une question sur l'œuvre affichée. Elle dit quand elle n'est pas sûre, et la page `/copilote` explique son fonctionnement.
+
+- La clé d'API reste sur le serveur. Pour activer l'IA, créer un fichier `.env.local` contenant `ANTHROPIC_API_KEY=…`.
+- Sans clé, ou si l'IA ne répond pas, le guide répond à partir de la fiche de l'œuvre (« Réponse sans IA »). Le site reste entièrement utilisable.
+
 ## Lancer en local (3 commandes)
 
 Prérequis : Node.js 20 ou plus.
