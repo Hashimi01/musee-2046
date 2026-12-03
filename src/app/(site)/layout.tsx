@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
-import "./globals.css";
+import "../globals.css";
 
 const display = Instrument_Serif({
   variable: "--nf-display",
