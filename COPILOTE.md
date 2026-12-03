@@ -22,7 +22,7 @@ Le Musée 2046 est un musée en ligne : un chemin à parcourir, des œuvres de 1
 
 ## Tester en 1 minute (jury)
 
-1. Ouvrez la page d’accueil. Le guide est sur le premier écran, avec l’œuvre **CRISPR** déjà choisie.
+1. Ouvrez la page d’accueil. Le guide est sur le premier écran, avec l’œuvre **«Les ciseaux du vivant»** (CRISPR) déjà choisie. En ligne : <https://deploy-musee-2046.vercel.app>.
 2. Posez les 3 questions :
 
 | # | Question | Résultat attendu |

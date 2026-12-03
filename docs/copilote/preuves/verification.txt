@@ -1,0 +1,32 @@
+# Vérification Copilote — 2026-12-03T23:49:57.228Z — branche chemin
+PASS  next build
+PASS  tsc --noEmit
+PASS  npm test
+
+## Cache (réponses IA seulement) et dédoublonnage
+PASS  3 questions identiques (casse/ponctuation) → 1 seul appel modèle  — appels=1, aiCalls=1,0,0
+PASS  1re réponse aiCalls=1, suivantes aiCalls=0, toutes mode ai
+PASS  3 questions identiques simultanées → 1 seul appel  — appels=1, aiCalls=1,0,0
+PASS  même question, autre œuvre → nouvel appel (la clé inclut l'œuvre)
+
+## Clé API jamais côté navigateur
+PASS  aucune clé ni nom de variable dans 12 fichiers servis au navigateur ni dans .next/static
+
+## Mode dégradé (sans clé = sans IA)
+PASS  réponse sans IA, aiCalls=0  — reason=no_key
+PASS  question piège refusée sans IA (out_of_scope)
+
+## Copilote sur le premier écran de l'accueil
+PASS  390px : champ du guide visible sans défiler  — hauteur champ 54px
+PASS  390px : question piège sur l'accueil → «Hors de la fiche»
+PASS  390px : aucune erreur de page
+PASS  768px : champ du guide visible sans défiler  — hauteur champ 54px
+PASS  768px : question piège sur l'accueil → «Hors de la fiche»
+PASS  768px : aucune erreur de page
+PASS  1440px : champ du guide visible sans défiler  — hauteur champ 54px
+PASS  1440px : question piège sur l'accueil → «Hors de la fiche»
+PASS  1440px : aucune erreur de page
+PASS  clavier : le champ du guide est atteint avec Tab depuis le haut de page  — 10 appuis
+PASS  /copilote 390px : titre «Comment marche notre copilote ?»
+PASS  /copilote 1440px : titre «Comment marche notre copilote ?»
+PASS  vidéo de démonstration ≤ 60 s  — 38 s → docs/copilote/preuves/demo-copilote-sans-ia.webm
