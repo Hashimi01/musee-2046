@@ -105,7 +105,7 @@ ol {
   justify-content: space-between;
   gap: 16px;
   padding-inline: var(--gutter);
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
@@ -297,7 +297,7 @@ ol {
 }
 @keyframes rise {
   from {
-    opacity: 0;
+    opacity: 0.01; /* not 0: Chrome then counts the title as LCP from the first frame */
     transform: translateY(18px);
   }
   to {

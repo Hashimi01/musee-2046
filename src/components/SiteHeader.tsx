@@ -16,12 +16,12 @@ export function SiteHeader() {
 
   return (
     <header className="site-header" data-scrolled={scrolled}>
-      <Link href="/" className="brand" aria-label="Musée 2046, accueil">
+      <Link prefetch={false} href="/" className="brand" aria-label="Musée 2046, accueil">
         <span className="brand-mark" aria-hidden="true" />
         <span className="brand-name">Musée 2046</span>
       </Link>
       <nav aria-label="Navigation principale">
-        <Link href="/salles" className="nav-link">
+        <Link prefetch={false} href="/salles" className="nav-link">
           Les salles
         </Link>
       </nav>

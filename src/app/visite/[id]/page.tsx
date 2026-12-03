@@ -37,7 +37,7 @@ export default async function ExhibitPage({ params }: PageProps<"/visite/[id]">)
 
       <div className="exhibit-body">
         <p className="eyebrow">
-          <Link href={`/salles/${room.id}`} className="eyebrow-link">
+          <Link prefetch={false} href={`/salles/${room.id}`} className="eyebrow-link">
             Salle · {room.title}
           </Link>
           {ex.speculative && <span className="tag tag-accent">Futur imaginé</span>}

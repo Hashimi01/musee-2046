@@ -11,7 +11,7 @@ export function RoomList() {
         const items = getExhibitsByRoom(room.id);
         return (
           <li key={room.id}>
-            <Link href={`/salles/${room.id}`} className="room-row">
+            <Link prefetch={false} href={`/salles/${room.id}`} className="room-row">
               <span className="room-index" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>

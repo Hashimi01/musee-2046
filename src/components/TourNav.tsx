@@ -61,7 +61,7 @@ export function TourNav({ position, total, prevHref, nextHref }: Props) {
       </div>
       <div className="tour-buttons">
         {prevHref ? (
-          <Link href={prevHref} className="btn btn-ghost" rel="prev">
+          <Link prefetch={false} href={prevHref} className="btn btn-ghost" rel="prev">
             <ArrowLeft aria-hidden="true" size={18} />
             Précédente
           </Link>
@@ -74,7 +74,7 @@ export function TourNav({ position, total, prevHref, nextHref }: Props) {
             <ArrowRight aria-hidden="true" size={18} />
           </Link>
         ) : (
-          <Link href="/" className="btn btn-primary">
+          <Link prefetch={false} href="/" className="btn btn-primary">
             Fin de la visite
           </Link>
         )}

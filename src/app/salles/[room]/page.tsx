@@ -36,7 +36,7 @@ export default async function RoomPage({ params }: PageProps<"/salles/[room]">) 
       <ol className="exhibit-list">
         {items.map((ex) => (
           <li key={ex.id}>
-            <Link href={`/visite/${ex.id}`} className="exhibit-row">
+            <Link prefetch={false} href={`/visite/${ex.id}`} className="exhibit-row">
               <span className="exhibit-year">{ex.year}</span>
               <span className="exhibit-title">{ex.title}</span>
               {ex.speculative && <span className="tag">Imaginé</span>}

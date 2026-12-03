@@ -24,7 +24,7 @@ export default function Home() {
           nous pouvons encore écrire.
         </p>
         <div className="hero-actions reveal" style={{ "--d": "400ms" } as React.CSSProperties}>
-          <Link href={`/visite/${first.id}`} className="btn btn-primary">
+          <Link prefetch={false} href={`/visite/${first.id}`} className="btn btn-primary">
             Commencer la visite
             <ArrowRight aria-hidden="true" size={18} />
           </Link>
