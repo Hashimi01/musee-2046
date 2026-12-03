@@ -105,7 +105,7 @@ ol {
   justify-content: space-between;
   gap: 16px;
   padding-inline: var(--gutter);
-  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  background: var(--bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
@@ -661,7 +661,7 @@ ol {
     gap: 14px;
     margin-inline: calc(var(--gutter) * -1);
     padding: 14px var(--gutter) calc(14px + env(safe-area-inset-bottom));
-    background: color-mix(in srgb, var(--bg) 97%, transparent);
+    background: var(--bg);
     border-top: 1px solid transparent;
     box-shadow: 0 0 0 transparent;
     transition:
