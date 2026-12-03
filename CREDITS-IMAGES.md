@@ -52,4 +52,4 @@ Photographies réelles utilisées comme fonds assombris des ailes. Toutes provie
 
 ## Futur imaginé
 
-Les illustrations de `public/futur/web/` ont été ajoutées au projet par l'équipe. Auteur et licence : à préciser.
+Illustration fournie par l'équipe maurinight : les 6 images de `public/futur/web/` (les 5 œuvres « futur imaginé » et « Dix-sept objectifs pour tous »).

@@ -504,7 +504,7 @@ window.ENV = {
 
 ;
 /* ---- route/futur.js ---- */
-/* Illustrations fournies par l'équipe (voir IMAGES-NEEDED.md). Optimisées : futur/web/<id>.webp (1200 px, marges blanches retirées). */
+/* Illustrations fournies par l'équipe maurinight (auteur et licence : à confirmer par le propriétaire). Optimisées : futur/web/<id>.webp (1200 px, marges blanches retirées). */
 window.FUTUR = {
   "paludisme-recul": { file: "futur/web/paludisme-recul.webp", w: 1200, h: 879, alt: "Le soir dans un village du Sahel : sous un auvent, une infirmière fait un test rapide à une femme souriante, des enfants jouent au loin, une moustiquaire roulée au-dessus de la porte" },
   "pas-sur-mars": { file: "futur/web/pas-sur-mars.webp", w: 891, h: 1200, alt: "Trois astronautes de dos devant une petite base sur un sol rouge, une empreinte de botte au premier plan, sous un ciel rose-ocre" },
@@ -639,7 +639,8 @@ window.FUTUR = {
     });
     // Over a 3D scene: typing, arrows, space and the wheel inside the device must not drive the walk.
     // Esc always bubbles (unless handled above), so hosts that close on a document-level Esc keep working.
-    const shield = (e) => { if (e.key !== "Escape") e.stopPropagation(); };
+    // Esc and Tab pass through: the host's close handler and focus trap (e.g. a modal sheet) must still see them.
+    const shield = (e) => { if (e.key !== "Escape" && e.key !== "Tab") e.stopPropagation(); };
     ["keydown", "keyup", "wheel", "pointerdown", "touchmove"].forEach((t) => el.addEventListener(t, shield, { passive: true }));
     if (ctx.overlay) el.classList.add("ag--overlay");
     tone(el);
@@ -785,7 +786,7 @@ window.FUTUR = {
   function art(ex) {
     if (ex.gs) return { r: ex.ratio, html: gsArt[ex.gs], credit: "GreenSkill · équipe maurinight", creditLong: "Mesures : rapport GreenSkill, équipe maurinight. Échantillon volontairement gaspilleur, Chromium headless, 390 px, cache froid." };
     const fu = window.FUTUR && window.FUTUR[ex.id]; // owner-supplied illustrations (see IMAGES-NEEDED.md)
-    if (fu) return { r: fu.w / fu.h, html: `<img src="${fu.file}" alt="${esc(fu.alt)}" width="${fu.w}" height="${fu.h}" loading="lazy" decoding="async">`, credit: `Illustration${ex.speculative ? " · futur imaginé" : ""}${fu.author ? ` · ${esc(fu.author)}` : ""}`, creditLong: `Illustration${ex.speculative ? " · ce futur est imaginé" : " de l'équipe"}${fu.author ? ` · ${esc(fu.author)}` : ""}` };
+    if (fu) return { r: fu.w / fu.h, html: `<img src="${fu.file}" alt="${esc(fu.alt)}" width="${fu.w}" height="${fu.h}" loading="lazy" decoding="async">`, credit: `Illustration${ex.speculative ? " · futur imaginé" : ""}${fu.author ? ` · ${esc(fu.author)}` : ""}`, creditLong: `Illustration fournie par l'équipe maurinight${ex.speculative ? " · ce futur est imaginé" : ""}${fu.author ? ` · ${esc(fu.author)}` : ""}` };
     const im = !ex.speculative && ex.id !== "objectifs-2030" && window.IMAGES && window.IMAGES[ex.id];
     if (im) return {
       r: im.w / im.h,
