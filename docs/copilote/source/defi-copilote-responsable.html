@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+                <meta name="color-scheme" content="light dark">
+        <script>try { var t = localStorage.getItem('ndi-theme'); if (t === 'dark' || t === 'light') { document.documentElement.dataset.theme = t; } } catch (e) {}</script>
+                <meta name="turbo-prefetch" content="false">
+                <title>Copilote Responsable - Nuit de l'informatique</title>
+                            
+<link rel="stylesheet" href="/assets/styles/app-TXI8lYt.css">
+<link rel="stylesheet" href="/assets/styles/application-RQMXaT0.css">
+<link rel="stylesheet" href="/assets/styles/backoffice-ZWq-iP4.css">
+<script type="importmap" data-turbo-track="reload">
+{
+    "imports": {
+        "app": "/assets/app-UqMHNCv.js",
+        "/assets/bootstrap.js": "/assets/bootstrap-xiM9nP4.js",
+        "@hotwired/turbo": "/assets/vendor/@hotwired/turbo/turbo.index-uQitjLU.js",
+        "/assets/styles/app.css": "data:application/javascript,",
+        "/assets/styles/application.css": "data:application/javascript,",
+        "/assets/styles/backoffice.css": "data:application/javascript,",
+        "@symfony/stimulus-bundle": "/assets/@symfony/stimulus-bundle/loader-IOzBDLu.js",
+        "@hotwired/stimulus": "/assets/vendor/@hotwired/stimulus/stimulus.index-ryewcoo.js",
+        "/assets/@symfony/stimulus-bundle/controllers.js": "/assets/@symfony/stimulus-bundle/controllers-PXS4cPv.js",
+        "/assets/@symfony/ux-turbo/turbo_controller.js": "/assets/@symfony/ux-turbo/turbo_controller-bFCo5ub.js",
+        "/assets/controllers/adresse_mail_controller.js": "/assets/controllers/adresse_mail_controller-NhBHkY4.js",
+        "/assets/controllers/cocher_tout_controller.js": "/assets/controllers/cocher_tout_controller-ZvGnhd6.js",
+        "/assets/controllers/compte_a_rebours_controller.js": "/assets/controllers/compte_a_rebours_controller-3QD499x.js",
+        "/assets/controllers/compteur_defis_controller.js": "/assets/controllers/compteur_defis_controller-fEQL1eb.js",
+        "/assets/controllers/confirmation_controller.js": "/assets/controllers/confirmation_controller-ZAGg3Xw.js",
+        "/assets/controllers/fermer_controller.js": "/assets/controllers/fermer_controller-HE-Q7wu.js",
+        "/assets/controllers/menu_controller.js": "/assets/controllers/menu_controller-RFZx1IW.js",
+        "/assets/controllers/recherche_liste_controller.js": "/assets/controllers/recherche_liste_controller-KyykRmC.js",
+        "/assets/controllers/signalement_controller.js": "/assets/controllers/signalement_controller-Zz-vQ0d.js",
+        "/assets/controllers/tableau_controller.js": "/assets/controllers/tableau_controller-MXu6Cjk.js",
+        "/assets/controllers/theme_controller.js": "/assets/controllers/theme_controller-ToMqtlw.js",
+        "/assets/lib/extensions_domaines.js": "/assets/lib/extensions_domaines-HGrRNfz.js",
+        "/assets/controllers/adresse_controller.js": "/assets/controllers/adresse_controller-PmWQuqL.js",
+        "/assets/controllers/carte_sites_controller.js": "/assets/controllers/carte_sites_controller-_j_lsxw.js",
+        "/assets/controllers/editeur_riche_controller.js": "/assets/controllers/editeur_riche_controller-9QTdVev.js",
+        "leaflet": "/assets/vendor/leaflet/leaflet.index-ee34P3g.js",
+        "leaflet/dist/leaflet.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'/assets/vendor/leaflet/dist/leaflet-pOIMrv4.css'}))",
+        "quill": "/assets/vendor/quill/quill.index-BiaZdNc.js",
+        "quill/dist/quill.snow.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'/assets/vendor/quill/dist/quill.snow-DYvVjm1.css'}))",
+        "lodash-es": "/assets/vendor/lodash-es/lodash-es.index-DdloyDr.js",
+        "parchment": "/assets/vendor/parchment/parchment.index-V4CD_ub.js",
+        "quill-delta": "/assets/vendor/quill-delta/quill-delta.index-VMG4_3e.js",
+        "eventemitter3": "/assets/vendor/eventemitter3/eventemitter3.index-9L-_Bh_.js",
+        "fast-diff": "/assets/vendor/fast-diff/fast-diff.index-qO6xNfP.js",
+        "lodash.clonedeep": "/assets/vendor/lodash.clonedeep/lodash.clonedeep.index-QJ9Vucv.js",
+        "lodash.isequal": "/assets/vendor/lodash.isequal/lodash.isequal.index-UiGqKnx.js"
+    }
+}
+</script><script data-turbo-track="reload">
+if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (function () {
+    const script = document.createElement('script');
+    script.src = 'https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js';
+    if (document.currentScript?.nonce) script.nonce = document.currentScript.nonce;
+    script.setAttribute('crossorigin', 'anonymous');
+    script.setAttribute('integrity', 'sha384-ie1x72Xck445i0j4SlNJ5W5iGeL3Dpa0zD48MZopgWsjNB/lt60SuG1iduZGNnJn');
+    script.setAttribute('data-turbo-track', 'reload');
+    document.head.appendChild(script);
+})();
+</script>
+<link rel="modulepreload" href="/assets/app-UqMHNCv.js">
+<link rel="modulepreload" href="/assets/bootstrap-xiM9nP4.js">
+<link rel="modulepreload" href="/assets/vendor/@hotwired/turbo/turbo.index-uQitjLU.js">
+<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/loader-IOzBDLu.js">
+<link rel="modulepreload" href="/assets/vendor/@hotwired/stimulus/stimulus.index-ryewcoo.js">
+<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/controllers-PXS4cPv.js">
+<link rel="modulepreload" href="/assets/@symfony/ux-turbo/turbo_controller-bFCo5ub.js">
+<link rel="modulepreload" href="/assets/controllers/adresse_mail_controller-NhBHkY4.js">
+<link rel="modulepreload" href="/assets/controllers/cocher_tout_controller-ZvGnhd6.js">
+<link rel="modulepreload" href="/assets/controllers/compte_a_rebours_controller-3QD499x.js">
+<link rel="modulepreload" href="/assets/controllers/compteur_defis_controller-fEQL1eb.js">
+<link rel="modulepreload" href="/assets/controllers/confirmation_controller-ZAGg3Xw.js">
+<link rel="modulepreload" href="/assets/controllers/fermer_controller-HE-Q7wu.js">
+<link rel="modulepreload" href="/assets/controllers/menu_controller-RFZx1IW.js">
+<link rel="modulepreload" href="/assets/controllers/recherche_liste_controller-KyykRmC.js">
+<link rel="modulepreload" href="/assets/controllers/signalement_controller-Zz-vQ0d.js">
+<link rel="modulepreload" href="/assets/controllers/tableau_controller-MXu6Cjk.js">
+<link rel="modulepreload" href="/assets/controllers/theme_controller-ToMqtlw.js">
+<link rel="modulepreload" href="/assets/lib/extensions_domaines-HGrRNfz.js">
+<script type="module" data-turbo-track="reload">import 'app';</script>            </head>
+                            <body class="application">
+                                        <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+                                                                                                                                    <header class="barre-appli" data-controller="menu">
+    <nav class="barre-appli__barre" aria-label="Navigation principale">
+                    <a class="barre-appli__marque" href="/"><span class="icone icone--accueil" aria-hidden="true"></span><span class="visually-hidden">La Nuit de l'Info</span></a>
+                <button type="button" class="barre-appli__bascule" data-action="menu#ouvrir" data-menu-target="bouton" aria-controls="barre-appli-liens" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
+        <div class="barre-appli__liens" id="barre-appli-liens" data-menu-target="liens">
+                                    <ul class="barre-appli__gauche">
+                                <li><a class="barre-appli__hubs" href="/hubs"><span class="icone icone--repere" aria-hidden="true"></span> Hubs</a></li>
+                
+                            </ul>
+            <ul class="barre-appli__droite">
+                                                                <li><button type="button" class="barre-appli__theme" data-controller="theme" data-action="theme#basculer" aria-pressed="false"><span class="barre-appli__theme-icone" aria-hidden="true"></span><span class="visually-hidden">Thème sombre</span></button></li>
+                                    <li><a href="/connexion">Se connecter</a></li>
+                            </ul>
+        </div>
+    </nav>
+</header>
+
+        <main id="contenu" tabindex="-1">
+                                                                                                                            <div class="carte defi-fiche">
+        <div class="defi__logo-bloc texte-centre"><span class="vignette"><img src="/logos/01a22bdf-8dfe-7347-aabd-be255b3dda78.png" alt="" width="240" height="120"></span></div>
+        <div class="carte">
+            <h1 class="defi__partenaire">École Polytechnique de Sousse</h1>
+            <div class="texte-riche"><p>Fondée en 2009, L’<strong>Ecole Polytechnique de Sousse</strong> est une grande école privée d’enseignement et de recherche à vocation internationale, accréditée EUR- ACE et qui a pour unique vocation de former des ingénieurs ayant un niveau technique et scientifique conforme  aux meilleurs  standards internationaux.</p></div>        </div>
+
+                
+        <div class="carte">
+                        <div class="ligne">
+                <div class="col-8">
+                    <h2>Le défi: Copilote Responsable
+                                                                    </h2>
+                </div>
+            </div>
+                        <div class="ligne defi__encadres">
+                <div class="alerte alerte--info col-5 col-decale-1"><h3 class="defi__libelle">Theme:</h3><p class="defi__valeur">L&#039;intelligence Artificielle</p></div>
+                                <div class="alerte alerte--attention col-4 col-decale-1"><h3 class="defi__libelle">Lot:</h3><div class="texte-riche defi__valeur"><ul><li>1er prix : Une certification Microsoft en Data fondamentale (Data Fundamentals), pour une équipe de 6 membres maximum, assurée par le centre de formation Connway (distanciel possible).</li></ul></div></div>
+            </div>
+            <div class="ligne">
+                <div class="col-12">
+                    <p><strong>Apporté par le hub :</strong> <a href="/hubs/01a1ba7e-4ea7-7b99-b63c-ec5e34aa3330">École polytechnique sousse</a></p>                                                                    <div class="texte-riche"><p>Intégrez à votre application développée autour du sujet national de La Nuit de l’Info 2026 un copilote IA qui répond à un besoin concret de l’utilisateur. L’objectif est de créer un assistant ciblé, utile, accessible et transparent sur ses limites, et non un chatbot généraliste.</p><p>Le copilote doit apporter une réelle valeur ajoutée à l’application, tout en garantissant la sécurité, la sobriété et la continuité du service même en cas d’indisponibilité de l’IA.</p><p>Toutes les technologies sont acceptées : Azure OpenAI, modèles open source, API tierces ou modèles locaux.</p></div>
+                                                <h2>Elements attendus</h2>
+                                                    <div class="texte-riche"><ul><li>Un copilote IA répondant à un besoin précis lié au sujet national, clairement présenté sur la page d’accueil.</li><li>Un copilote capable de signaler ses incertitudes et ses limites.</li><li>Une intégration sécurisée, sans exposition des clés API côté navigateur.</li><li>Un mode dégradé permettant de continuer à utiliser l’application sans IA.</li><li>Une interface accessible au clavier et compatible avec les lecteurs d’écran.</li><li>Une page « Comment marche notre copilote ? » présentant le modèle utilisé, les données envoyées, le nombre d’appels IA par usage et les limites connues.</li><li>Trois exemples de requêtes à tester par le jury, dont une requête piège.</li></ul></div>
+                                                                                                                        <div class="actions defi__actions">
+                                                                                                                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carte">
+                                                                                                                        <div class="alerte alerte--erreur texte-centre">L'inscription/désinscription aux défis est fermée.</div>
+                                                <section class="defi__equipes" aria-labelledby="equipes">
+                <h2 id="equipes">Ils relevent le défi:</h2>
+                <ul class="liste-groupe defi__liste-equipes texte-centre"><li><a href="/equipes/01a22d61-8b4d-7f20-9c50-e7d5927608fb">100% organic human code (trust us)_polytecsousse</a></li><li><a href="/equipes/01a21c13-efec-7eb2-833f-145683f43a21">256Bit</a></li><li><a href="/equipes/01a22d61-8bdd-72fd-a9a6-aa2b7ff34771">404 boys not found_polytecsousse</a></li><li><a href="/equipes/01a1ff86-6dd5-711f-997f-35a0ea5d7862">404 Sommeil Not Found IUTLCO</a></li><li><a href="/equipes/01a21d31-d14e-78d8-a602-8b2e2d16e0d6">418 : I&#039;m a teapot</a></li><li><a href="/equipes/01a1ff52-fdfa-7880-bdc9-6d85c1590dd8">AnthroEDN</a></li><li><a href="/equipes/01a22d61-8d65-7ddd-b72f-75eae7e6afe6">aucune_idéé_polytecsousse</a></li><li><a href="/equipes/01a218eb-7d4c-77d2-8a12-f0eafe6de7fa">BAD</a></li><li><a href="/equipes/01a22d61-8b78-7321-9e8f-c1c2b98772f0">Binary Stars_polytecsousse</a></li><li><a href="/equipes/01a22220-de34-72b8-9c30-d4b04e872f87">BLANK</a></li><li><a href="/equipes/01a22d67-c170-773b-8eb1-3ea9daa11b51">BootLoader_x86</a></li><li><a href="/equipes/01a207ae-3872-7606-82fd-072dbd1aa923">Carrousel1</a></li><li><a href="/equipes/01a22bce-ccec-7413-a77f-6775feefbebd">Chicken Wings</a></li><li><a href="/equipes/01a221dd-e487-7d71-b33a-9463b36b5c6d">Chill Breakers</a></li><li><a href="/equipes/01a20db0-8ee7-793b-b4d9-de7fc170eeeb">Contrôle Zzz…</a></li><li><a href="/equipes/01a1fa2b-3b0a-723d-bd5f-2fa7d1d081b4">Da Builders</a></li><li><a href="/equipes/01a220fa-de4a-78e9-8cc5-0a944c175b45">DamdamDO</a></li><li><a href="/equipes/01a22d7b-43b4-73b6-84b6-f15c8dc6242d">DobbIT_ESSTHS</a></li><li><a href="/equipes/01a22d35-8452-7e72-abc5-a0c2720d48de">EPI_Amazon</a></li><li><a href="/equipes/01a22749-e4e0-7579-96f7-5debecaed67d">EPI_Capello</a></li><li><a href="/equipes/01a22196-9010-7cd1-a072-c9d79da0716f">EPI_CyberStein</a></li><li><a href="/equipes/01a22215-6d8d-7329-bfed-9ac4919a6825">EPI_Deadline_FC</a></li><li><a href="/equipes/01a21bf9-085c-72a7-879a-6fd3290e8a7a">EPI_DevStorm</a></li><li><a href="/equipes/01a22cbf-17d2-724d-a776-d4160b897b25">EPI_HAFSUS</a></li><li><a href="/equipes/01a22131-f1f2-7966-8f62-398140acb0d9">EPI_Latelier</a></li><li><a href="/equipes/01a221f1-2335-7d3e-abe1-f4b96aca9a0d">EPI_Liverpool</a></li><li><a href="/equipes/01a22199-4414-7ce5-9499-99859c3db2b0">EPI_PING 0</a></li><li><a href="/equipes/01a22784-f652-7f2b-b155-17bfedb5ea4d">EQUIPE - ORGANISATION</a></li><li><a href="/equipes/01a22784-f607-7d8f-b7e2-7a48066d39b5">EQUIPE 8</a></li><li><a href="/equipes/01a218eb-7d1e-7f6f-93b2-d378902e13af">FM mercredi VI-2L</a></li><li><a href="/equipes/01a21be8-3569-7bc9-9c0d-6f0558a477b2">Jobless Baddies</a></li><li><a href="/equipes/01a22be8-7466-743d-ba46-22a59dfc5922">KamelCase</a></li><li><a href="/equipes/01a20cf1-96b6-7d1b-a1c9-38d85031f306">KHAOS</a></li><li><a href="/equipes/01a222f0-4e6c-7019-92d4-fed24c862627">Kings of Statistics</a></li><li><a href="/equipes/01a2176f-6a6e-738b-9ab7-4cd3361128bd">l&#039;ORTEAM</a></li><li><a href="/equipes/01a22d57-099d-7756-a248-4762ee4a064e">La Fuzecorp</a></li><li><a href="/equipes/01a20816-6911-7e4a-877b-216c544339e7">Les Frères Pau&#039;liakov</a></li><li><a href="/equipes/01a1e97b-302c-7e75-90b5-70bb4d2ff054">Les Mega-Bytes 👾</a></li><li><a href="/equipes/01a2134b-f1ba-7441-b6b0-e52a992f8012">Les trois mouscodeurs</a></li><li><a href="/equipes/01a22d61-8d45-7b6d-a992-e716d33e408a">Ma3rouf_polytecsousse</a></li><li><a href="/equipes/01a21326-26d9-7f6f-9c1c-2ec3f5fd6a07">Mandy  Russell lovers</a></li><li><a href="/equipes/01a21314-cbf1-794b-a1da-4f42eaf0ec3d">MauriNight</a></li><li><a href="/equipes/01a1f4c2-ba6f-779f-b109-51bfd85c845b">MM Restaurant</a></li><li><a href="/equipes/01a20cc5-5666-764e-9faf-5c7818613586">Méfiance</a></li><li><a href="/equipes/01a22d61-8d93-7b05-82ff-8aa05142ea25">NEURAL FIVE_polytecsousse</a></li><li><a href="/equipes/01a22d61-8cde-7d52-a0e7-37c073b16239">No Sleep &#039;Til Deploy_polytecsousse</a></li><li><a href="/equipes/01a2134b-f2fb-7ac8-b323-da6d33b75c38">Oceans&#039;8</a></li><li><a href="/equipes/01a21d47-3b16-7905-95a1-74ca05b92b73">Pause café red bull ?</a></li><li><a href="/equipes/01a22d61-8c41-7dbd-ad85-8d6cb137bd0e">polytecG1_polytecsousse</a></li><li><a href="/equipes/01a2079c-bd1f-780a-869e-aa8ad6652f60">Ptera Byte</a></li><li><a href="/equipes/01a22d61-8b2e-7bf9-a9d4-719f60d19c58">RAM_polytecsousse</a></li><li><a href="/equipes/01a22bc3-9505-7d0c-a8f9-8d1d9d316f01">Rize</a></li><li><a href="/equipes/01a22b97-2d4a-751e-9188-f09c8b6c08e6">SilentRoot</a></li><li><a href="/equipes/01a20e3e-0c11-72d1-bdee-8a52e1443444">sixseven</a></li><li><a href="/equipes/01a21d2e-71e1-7f17-a2ff-32b538ab01c9">The legends</a></li><li><a href="/equipes/01a1f93d-9602-7096-bf70-5f5ac475a1c4">The Midnight Pancakes</a></li><li><a href="/equipes/01a20e35-79b3-7b96-ae6d-48fd367b5235">The outliers</a></li><li><a href="/equipes/01a22288-1709-7036-9cf6-f885052ae694">Vibe Gooner</a></li><li><a href="/equipes/01a22d61-8bae-7c63-af75-45a697f5bd68">Vikings_polytecsousse</a></li><li><a href="/equipes/01a22cb2-eda8-786d-aea2-0be9c86f467c">VNStack</a></li><li><a href="/equipes/01a21935-4215-720d-953a-019675539c2a">ZBI United</a></li><li><a href="/equipes/01a221dd-e9a1-7db9-882e-d50089767469">Évry-thing is code</a></li></ul>
+            </section>
+        </div>
+    </div>
+
+            
+            </main>
+        <footer class="pied-de-page">
+    <div class="pied-de-page__contenu">
+        <p class="pied-de-page__titre">© 2007–2026 La Nuit de l'Info · site officiel de l'événement</p>
+        <p class="pied-de-page__credit">Conçu et développé par <strong>Paul Budzynski</strong> avec <a href="https://www.yggame.fr" rel="external noopener" target="_blank">Yggame<span class="visually-hidden"> (nouvel onglet)</span></a></p>
+        <nav class="pied-de-page__liens" aria-label="Informations légales">
+            <ul>
+                <li><a href="/mentions-legales">Mentions légales</a></li>
+                <li><a href="/cnil/infos">Données personnelles</a></li>
+                <li><a href="/charte/">Charte</a></li>
+                <li><a href="/discord">Discord</a></li>
+            </ul>
+        </nav>
+                <div class="signalement" data-controller="signalement" data-signalement-page-value="/signalement" data-action="turbo:frame-load->signalement#charge turbo:before-cache@document->signalement#fermer">
+    <button type="button" class="pied-de-page__signalement" data-signalement-target="bouton" data-action="signalement#ouvrir" aria-haspopup="dialog" hidden>Signaler un bug</button>
+    <noscript><a class="pied-de-page__signalement" href="/signalement">Signaler un bug</a></noscript>
+    <dialog class="signalement-fenetre" id="signalement-fenetre" aria-labelledby="signalement-titre" data-signalement-target="fenetre">
+        <div class="signalement-fenetre__entete">
+            <h2 class="signalement-fenetre__titre" id="signalement-titre">Signaler un bug</h2>
+            <button type="button" class="bouton bouton--defaut bouton--petit" data-action="signalement#fermer">Fermer</button>
+        </div>
+        <div class="signalement-fenetre__corps">
+            <turbo-frame id="signalement-cadre" class="signalement__cadre" data-signalement-target="cadre">
+            <form method="post" action="/signalement" class="signalement__formulaire">
+            <input type="hidden" name="_token" value="csrf-token">
+                            <input type="hidden" name="url" value="">
+                            <input type="hidden" name="titre" value="">
+                            <input type="hidden" name="referent" value="">
+                            <input type="hidden" name="fenetre_largeur" value="">
+                            <input type="hidden" name="fenetre_hauteur" value="">
+                            <input type="hidden" name="ecran_largeur" value="">
+                            <input type="hidden" name="ecran_hauteur" value="">
+                            <input type="hidden" name="densite" value="">
+                            <input type="hidden" name="fuseau" value="">
+                            <input type="hidden" name="theme" value="">
+                            <input type="hidden" name="langue" value="">
+                                    <div class="signalement__piege" aria-hidden="true">
+                <label for="signalement-site_web">Adresse internet (laissez ce champ vide)</label>
+                <input type="text" id="signalement-site_web" name="site_web" value="" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="champ">
+                <label for="signalement-message">Décrivez le problème rencontré</label>
+                <p class="champ__aide" id="signalement-message_help">Ce que vous faisiez, ce qui s'est passé, ce que vous attendiez.</p>
+                <textarea id="signalement-message" name="message" rows="6" maxlength="2000" required aria-describedby="signalement-message_help signalement-information"></textarea>
+                            </div>
+            <p class="signalement__information" id="signalement-information">Pour nous aider à trouver le problème, des informations techniques sur votre navigation sont jointes à votre signalement.</p>
+            <p class="signalement__actions"><button type="submit" class="bouton bouton--primaire">Envoyer le signalement</button></p>
+        </form>
+    </turbo-frame>
+
+        </div>
+    </dialog>
+</div>
+    </div>
+</footer>
+
+            </body>
+</html>
