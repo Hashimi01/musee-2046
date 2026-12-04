@@ -143,6 +143,7 @@ async function pull() {
     }
     const prevRefs = new Set((serverBookings ?? []).map((b) => b.id));
     const newMcp = serverBookings !== null && data.bookings.some((b) => b.source === 'mcp' && !prevRefs.has(b.ref));
+    if (data.lastAuditId !== lastAuditId) markActive(); // something changed on the server: back to 3 s
     lastAuditId = data.lastAuditId;
     serverBookings = incoming;
     set({ bookings: incoming, audit, sync: 'live', ...(newMcp ? { lastMcpBookingAt: Date.now() } : {}) }, false);
@@ -154,23 +155,33 @@ async function pull() {
   }
 }
 
+// GreenSkill (measured on 305d935: an idle open /reservations made 20 requests a minute): 3 s while something
+// happens (30 s after the page opens, after a change from the server, or after the visitor's own action),
+// then 15 s while nothing changes. The Concierge page keeps its 1.2 s live mode (setLivePolling).
+const ACTIVE_MS = 30_000;
+const IDLE_POLL_MS = 15_000;
+let lastActivity = 0;
+const markActive = () => { lastActivity = Date.now(); };
+const nextDelay = () => (pollMs < 3000 || Date.now() - lastActivity < ACTIVE_MS ? pollMs : IDLE_POLL_MS);
+
 function schedule() {
   window.clearTimeout(timer);
   if (apiMissing) return;
   timer = window.setTimeout(async () => {
     if (document.visibilityState === 'visible' && !paused) await pull();
     schedule();
-  }, pollMs);
+  }, nextDelay());
 }
 
 /** Port fix: several pages call startSync(); only the first call starts the loop and the listener. */
 export function startSync() {
   if (typeof window === 'undefined' || started) return;
   started = true;
+  markActive();
   void pull();
   schedule();
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && !paused && !apiMissing) void pull();
+    if (document.visibilityState === 'visible' && !paused && !apiMissing) { markActive(); void pull(); schedule(); }
   });
 }
 
@@ -192,6 +203,7 @@ export type BookResult = { ok: true; reservation: Reservation; live: boolean } |
 
 export const actions = {
   async addBooking(slotId: string, visitor: string, places: number): Promise<BookResult> {
+    markActive();
     if (state.sync !== 'offline') {
       try {
         const res = await fetch(API, {
@@ -223,12 +235,14 @@ export const actions = {
     return { ok: true, live: false, reservation: r };
   },
   decide(d: Omit<Decision, 'id' | 'at'>) {
+    markActive();
     const decision: Decision = { ...d, id: `D-${String(state.decisions.length + 1).padStart(3, '0')}`, at: new Date().toISOString() };
     set({ decisions: [...state.decisions, decision] });
     return decision;
   },
   /** Remet la démo à zéro : décisions locales + données partagées du serveur. */
   resetDemo() {
+    markActive();
     localBookings = [];
     set({ decisions: [], bookings: serverBookings ? [] : [], audit: [] });
     void fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reset' }) })
