@@ -81,6 +81,7 @@ export default function Assistant() {
   const [speaking, setSpeaking] = useState<number | null>(null);
   const [live, setLive] = useState("");
   const [times, setTimes] = useState<number[]>([]);
+  const [testOpen, setTestOpen] = useState(false);
   const [env, setEnv] = useState<{ sr: (new () => SR) | null; speak: boolean; sw: boolean; mem?: number }>({ sr: null, speak: false, sw: false });
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const recRef = useRef<SR | null>(null);
@@ -195,17 +196,32 @@ export default function Assistant() {
   return (
     <div className={s.page} lang={siteLang}>
       <PageHeader badge={ui.kicker} title={<>Questions sur le musée, <em>hors ligne</em></>} lead={ui.lead}>
-        <div className={s.status} role="group" aria-label="État">
-          <Badge tone={online ? "ok" : "warn"} data-testid="net-badge">
-            {online ? <Wifi size={14} aria-hidden="true" /> : <WifiOff size={14} aria-hidden="true" />} {online ? ui.online : ui.offline}
-          </Badge>
-          <Badge tone={offlineReady ? "ok" : "warn"} data-testid="offline-badge">
+        {/* Un seul statut (demande des testeurs) ; l'état de la connexion n'apparaît que dans le test. */}
+        <div className={s.status}>
+          <Badge tone={offlineReady ? "ok" : "warn"} data-testid="offline-badge" role="status" className={s.statusBadge}>
             {offlineReady ? <CheckCircle2 size={14} aria-hidden="true" /> : <CloudOff size={14} aria-hidden="true" />} {offlineReady ? ui.ready : env.sw ? ui.notReady : ui.devNoSw}
           </Badge>
-          <span className={s.privacy}>
-            <ShieldCheck size={16} aria-hidden="true" /> {ui.privacy}
-          </span>
+          <Button variant="secondary" aria-expanded={testOpen} aria-controls="test-hors-connexion" onClick={() => setTestOpen((v) => !v)}>
+            <WifiOff aria-hidden="true" /> Tester hors connexion
+          </Button>
         </div>
+        {testOpen && (
+          <div id="test-hors-connexion" className={s.test}>
+            <Notice title="Tester hors connexion" icon={online ? <Wifi size={18} /> : <WifiOff size={18} />}>
+              <ol className={s.steps}>
+                <li>Attendez « {ui.ready} » ci-dessus.</li>
+                <li>Coupez le réseau : mode avion, ou Wi-Fi et données coupés.</li>
+                <li>Rechargez cette page, puis posez une question : la réponse arrive, avec « 0 octet réseau » dessous.</li>
+              </ol>
+              <p className={s.now} data-testid="net-badge">
+                Maintenant : <b>{online ? "connecté à Internet" : "hors connexion"}</b>
+              </p>
+            </Notice>
+          </div>
+        )}
+        <p className={s.privacy}>
+          <ShieldCheck size={16} aria-hidden="true" /> {ui.privacy}
+        </p>
       </PageHeader>
 
       <Section aria-labelledby="guide-q-label">
@@ -232,8 +248,9 @@ export default function Assistant() {
                 maxLength={300}
               />
               <div className={s.actions}>
+                {env.sr && <span className={s.micNote} id="mic-note">{ui.voiceNote}</span>}
                 {env.sr && (
-                  <Button variant="secondary" className={s.icon} onClick={toggleMic} aria-pressed={listening} title={listening ? ui.micStop : ui.mic} disabled={!engine}>
+                  <Button variant="secondary" className={s.icon} aria-describedby="mic-note" onClick={toggleMic} aria-pressed={listening} title={listening ? ui.micStop : ui.mic} disabled={!engine}>
                     {listening ? <MicOff aria-hidden="true" /> : <Mic aria-hidden="true" />}
                     <span className="sr-only">{listening ? ui.micStop : ui.mic}</span>
                   </Button>
@@ -334,8 +351,6 @@ export default function Assistant() {
           <div ref={endRef} />
           <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">{live}</div>
         </Card>
-
-        <p className={s.small}>{ui.voiceNote}</p>
 
         <details className={s.metrics} id="mesures">
           <summary><Gauge size={16} aria-hidden="true" /> {ui.metrics}</summary>

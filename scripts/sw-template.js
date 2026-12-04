@@ -4,7 +4,7 @@
  *   (lus dans le HTML et le CSS de /assistant au moment de l'installation : Next n'a pas de liste fixe comme Vite)
  * - navigations : réseau d'abord (3 s max), sinon la page gardée en cache → le site s'ouvre hors ligne
  * - autres fichiers du site : cache d'abord pour le précache, sinon « stale-while-revalidate »
- * - JAMAIS en cache (réseau seul) : /api/*, /mcp, /ia, le contrôle Data Detective (/verifier, /reservations/…/verifier)
+ * - JAMAIS en cache (réseau seul) : /api/*, /voix/* (MP3 lus à la demande, requêtes Range 206), /mcp, /ia, le contrôle Data Detective (/verifier, /reservations/…/verifier)
  * Aucune question posée à l'assistant ne passe par ici : il calcule tout dans la page. */
 const VERSION = '__VERSION__';
 const SHELL = ['/assistant', '/kb/index.json', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];

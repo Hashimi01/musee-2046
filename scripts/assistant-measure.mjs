@@ -128,7 +128,7 @@ async function main() {
   await askUi(page, cases.inScope[0].q);
   const firstAnswerMs = Date.now() - t0;
   const coldBytesToFirstAnswer = state.bytes;
-  await page.getByTestId('offline-badge').filter({ hasText: /Prêt hors ligne/ }).waitFor({ timeout: 180_000 });
+  await page.getByTestId('offline-badge').filter({ hasText: /Mode hors ligne actif/ }).waitFor({ timeout: 180_000 });
   const offlineReadyMs = Date.now() - t0;
   const swStatus = await page.evaluate(() => new Promise((res) => { navigator.serviceWorker.addEventListener('message', (e) => e.data?.type === 'status' && res(e.data)); navigator.serviceWorker.controller?.postMessage({ type: 'status' }); setTimeout(() => res(null), 5000); }));
   out.sizes = await sizes(swStatus);
@@ -198,7 +198,7 @@ async function main() {
   before = state.bytes;
   for (const q of ten) await askUi(page, q);
   const offlineBytes = state.bytes - before;
-  const netBadge = await page.getByTestId('net-badge').innerText();
+  const netBadge = (await page.evaluate(() => navigator.onLine)) ? 'En ligne' : 'Hors ligne'; // port : la page n'affiche plus qu'un statut
   out.network = {
     tenQuestionsOnlineBytes: onlineBytes,
     tenQuestionsOnlineRequests: onlineReqs,
