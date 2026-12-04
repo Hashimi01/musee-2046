@@ -15,6 +15,8 @@ export default function Home() {
             <br />
             de l&apos;Humanité
           </h1>
+          {/* Hero line by our teammates (vallomar/musee-reussites-2046, team maurinight) */}
+          <p className="hero-line">Nous avons vu 2046. Vite, avant d&apos;oublier…</p>
           <p>Commencez la visite : chaque salle a sa page, et un chemin lumineux vous guide en faisant défiler.</p>
           <div className="ctas">
             <a className="cta" href="/salles/accueil" id="start">

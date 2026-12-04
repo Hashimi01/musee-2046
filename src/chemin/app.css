@@ -1,3 +1,5 @@
 /* App-only adjustments to the synced chemin styles (this file is NOT generated). */
 /* The header now carries the main nav: the small Animations button moves below it. */
 .motion-mini { top: 64px; }
+/* Home: the teammates' hero line, in the display face, before the lead. */
+.hero-line { margin: 0; font: italic 400 clamp(22px, 2.4vw, 30px)/1.2 var(--ui-display); color: var(--ui-accent); }

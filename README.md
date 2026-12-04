@@ -7,6 +7,8 @@ Un musée en ligne des réussites de l'Humanité, de 2006 à 2046. L'accueil est
 
 Nuit de l'Info 2026, équipe **maurinight**.
 
+Phrase d'accueil « Nous avons vu 2046. Vite, avant d'oublier… » : nos coéquipiers ([vallomar/musee-reussites-2046](https://github.com/vallomar/musee-reussites-2046), MIT).
+
 ## Essayer en 1 minute
 
 1. Ouvrir le site en ligne : _lien ajouté au déploiement_.
