@@ -814,7 +814,7 @@ window.FUTUR = {
       tools: [{ href: "/mcp", icon: "server", label: "Voir le journal en direct", text: "Chaque appel d'une IA, à la seconde." },
         { href: "/mcp", icon: "plug", label: "Connecter votre IA", text: "L'adresse et les outils, prêts à copier." }] },
     { id: "coulisses", kind: "room", map: "Coulisses", mapSmall: "Salle 9",
-      defi: { name: "GreenSkill", text: "Une compétence IA qui repère le code qui gaspille l'énergie, le corrige, puis mesure le gain avant et après.", links: [{ href: GS_REPORT, label: "Voir le rapport GreenSkill" }, { href: GS_URL, label: "Installer GreenSkill" }] }, h: ["Un musée", "<em>léger</em>."], sub: "GreenSkill a trouvé et corrigé ce qui gaspillait. Voici les preuves, mesurées.", works: GS },
+      defi: { name: "GreenSkill", text: "Une compétence IA qui repère le code qui gaspille l'énergie, le corrige, puis mesure le gain avant et après.", links: [{ href: GS_REPORT, label: "Voir le rapport mesuré" }, { href: GS_URL, label: "Installer la compétence" }] }, h: ["Un musée", "<em>léger</em>."], sub: "GreenSkill a trouvé et corrigé ce qui gaspillait. Voici les preuves, mesurées.", works: GS },
   ];
   const NW = WINGS.length, VISIT_MIN = 5;
   WINGS.forEach((w, i) => {
@@ -830,6 +830,7 @@ window.FUTUR = {
     { wing: "machines", name: "IA qu'à demander", text: WINGS.find((w) => w.id === "machines").defi.text, links: [{ href: "/mcp", label: "Voir le journal des IA", own: true }] },
     { wing: "coulisses", name: "GreenSkill", text: WINGS.find((w) => w.id === "coulisses").defi.text, links: WINGS.find((w) => w.id === "coulisses").defi.links },
   ];
+  const defisOf = (w) => DEFIS.filter((d) => d.wing === w.id); // every challenge: same presence (map, banner, legend, menu)
   const minLeft = (n) => Math.max(1, Math.ceil((VISIT_MIN * (NW - n + 1)) / NW));
   const order = WINGS.flatMap((w) => w.works || []);
   const nWorks = order.filter((e) => !e.gs).length;
@@ -872,7 +873,7 @@ window.FUTUR = {
     <section class="wing" id="w-${w.id}" data-wing="${w.id}" aria-labelledby="t-${w.id}">
       ${envLayer(w.id)}
       <header class="wing-text">
-        ${w.defi ? `<div class="defi-banner"><span class="tag">${icon("flag", 2)}Défi Nuit de l'Info</span><b>${esc(w.defi.name)}</b><span>${esc(w.defi.text)}</span>${defiLinks(w)}</div>` : `<span class="chip"><i></i>${esc(w.chip)}</span>`}
+        ${defisOf(w).length ? defisOf(w).map((d) => `<div class="defi-banner"><span class="tag">${icon("flag", 2)}Défi Nuit de l'Info</span><b>${esc(d.name)}</b><span>${esc(d.text)}</span>${defiLinks({ ...d, links: d.links.filter((l) => !l.own) })}</div>`).join("") : `<span class="chip"><i></i>${esc(w.chip)}</span>`}
         <h2 id="t-${w.id}">${w.h[0]}<br>${w.h[1]}</h2>
         <p>${esc(w.sub)}</p>
         <span class="wing-meta">${w.works ? `<span class="count">${w.works.length} œuvres</span>` : ""}<button class="wing-listen" type="button" aria-pressed="false" data-wing="${w.id}" aria-label="Écouter l'introduction : ${esc(w.map)}">${icon("play", 1.8)}<span>Écouter</span></button></span>
@@ -925,7 +926,7 @@ window.FUTUR = {
   if (plan) plan.innerHTML = WINGS.map((w) => `<div class="tile${w.challenge ? " challenge" : ""}" data-w="${w.id}" style="left:${POS[w.id][0] * CELL + 8}px;top:${POS[w.id][1] * CELL + 8}px;width:${SZ}px;height:${SZ}px"></div>`).join("")
     + `<svg viewBox="0 0 420 420" aria-hidden="true"><path class="mini" d="M${WINGS.map((w) => ctr(w.id).join(" ")).join(" L")}"/></svg>`;
   if (isoLabels) isoLabels.innerHTML = WINGS.map((w) => w.defi
-    ? `<a class="defi" href="${wingHref(w.id)}" data-w="${w.id}"><small>${icon("flag", 2)}Défi · ${esc(w.defi.name)}</small>${esc(w.map)}</a>`
+    ? `<a class="defi" href="${wingHref(w.id)}" data-w="${w.id}">${defisOf(w).map((d) => `<small>${icon("flag", 2)}Défi · ${esc(d.name)}</small>`).join("")}${esc(w.map)}</a>`
     : `<a href="${wingHref(w.id)}" data-w="${w.id}"><small>${esc(w.mapSmall)}</small>${esc(w.map)}</a>`).join("");
   if ($("ephemere")) $("ephemere").innerHTML = `<span class="tag">Exposition éphémère</span><b>${EPH.title}</b><span>Cinq œuvres venues de 2034 à 2046, une dans chaque salle. Ces souvenirs s'effacent : l'exposition ferme le ${EPH.until}.</span>`;
   if ($("defis")) $("defis").innerHTML = `<h2 id="t-defis">${icon("flag", 2)}Nos ${DEFIS.length} défis</h2><ul>${DEFIS.map((d) => { const w = WINGS.find((x) => x.id === d.wing); return `<li><a href="${wingHref(w.id)}"><b>${esc(d.name)}</b><span>${esc(d.text)}</span><i>Salle ${w.n} · ${esc(w.map)} ${icon(MULTI ? "arrowRight" : "arrowDown", 2)}</i></a>${defiLinks(d)}</li>`; }).join("")}</ul>`;
