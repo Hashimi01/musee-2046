@@ -6,8 +6,9 @@ import { createHash, timingSafeEqual } from 'node:crypto';
  *  - book : lecture + actions (réserver, annuler).
  * Les clés de démo sont publiques et ne donnent accès qu'aux données de démonstration.
  * Elles sont lues dans l'environnement ; les valeurs par défaut ne servent qu'en local.
- * Lecture seule par défaut : la clé de réservation de démo n'existe que si MCP_DEMO_BOOKING=1
- * (et ne touche que le magasin de démonstration). Le mode stdio est aussi en lecture par défaut.
+ * Les deux clés de démo publiques marchent partout (le jury doit pouvoir réserver) ; elles ne touchent que les
+ * créneaux de démonstration, avec limites de débit et remise à zéro automatique. MCP_DEMO_BOOKING=0 coupe la
+ * clé de réservation (lecture seule). Le mode stdio est en lecture par défaut.
  */
 export type Scope = 'read' | 'book';
 
@@ -22,10 +23,9 @@ export const DEFAULT_DEMO_BOOKER_KEY = 'demo_reserve_2046';
 const sha = (s: string) => createHash('sha256').update(s).digest();
 
 function keyTable(env = process.env): Array<{ hash: Buffer; principal: Principal }> {
-  const dev = env.NODE_ENV !== 'production' && !env.VERCEL;
-  const reader = env.MCP_DEMO_READER_KEY ?? (dev ? DEFAULT_DEMO_READER_KEY : undefined);
-  const bookingOn = env.MCP_DEMO_BOOKING === '1';
-  const booker = bookingOn ? (env.MCP_DEMO_BOOKER_KEY ?? (dev ? DEFAULT_DEMO_BOOKER_KEY : undefined)) : undefined;
+  const reader = env.MCP_DEMO_READER_KEY ?? DEFAULT_DEMO_READER_KEY;
+  const bookingOn = env.MCP_DEMO_BOOKING !== '0';
+  const booker = bookingOn ? (env.MCP_DEMO_BOOKER_KEY ?? DEFAULT_DEMO_BOOKER_KEY) : undefined;
   const rows: Array<{ hash: Buffer; principal: Principal }> = [];
   if (reader) rows.push({ hash: sha(reader), principal: { label: 'clé démo lecteur', scopes: ['read'] } });
   if (booker) rows.push({ hash: sha(booker), principal: { label: 'clé démo réservation', scopes: ['read', 'book'] } });

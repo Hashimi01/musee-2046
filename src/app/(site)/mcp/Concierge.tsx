@@ -156,7 +156,7 @@ function Scenario() {
     } catch (e) {
       const m = (e as Error).message;
       push({ kind: 'ai', text: /401|unauthori/i.test(m)
-        ? 'La clé de réservation de démo est désactivée sur ce serveur (lecture seule par défaut, voir MCP_DEMO_BOOKING). Les outils de lecture restent ouverts.'
+        ? 'La clé de réservation de démo est coupée sur ce serveur (MCP_DEMO_BOOKING=0). Les outils de lecture restent ouverts.'
         : `Le serveur n’a pas répondu (${m}). Réessayez dans un instant.` });
     } finally {
       setRunning(false);
@@ -475,7 +475,7 @@ export default function Concierge() {
       <Section>
         <h2 className={s.h2}><Lock size={22} aria-hidden="true" /> Sécurité, sans jargon</h2>
         <ul className={s.secGrid}>
-          <li><KeyRound aria-hidden="true" /><strong>Clé obligatoire</strong> Sans clé : 401. La clé lecteur ne peut pas réserver ; la clé de réservation de démo n’existe que si le serveur l’active.</li>
+          <li><KeyRound aria-hidden="true" /><strong>Clé obligatoire</strong> Sans clé : 401. La clé lecteur ne peut pas réserver.</li>
           <li><Check aria-hidden="true" /><strong>Confirmation</strong> Réserver ou annuler demande l’accord de la personne : question posée par le client (élicitation) quand il sait le faire, sinon un jeton à usage unique, valable 5 minutes, lié aux paramètres exacts.</li>
           <li><ShieldCheck aria-hidden="true" /><strong>Anti-injection</strong> Contenu nettoyé, délimité et neutralisé. Un texte ne déclenche jamais d’action.</li>
           <li><Gauge aria-hidden="true" /><strong>Limites</strong> 6 places max, 120 requêtes et 10 actions par minute, partagées entre serveurs.</li>

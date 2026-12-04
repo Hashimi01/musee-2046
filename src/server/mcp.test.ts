@@ -14,7 +14,7 @@ let clock = Date.parse('2026-12-04T03:00:00Z');
 let store: MemoryStore;
 
 beforeEach(() => {
-  process.env.MCP_DEMO_BOOKING = '1'; // la démo de réservation est activée explicitement
+  delete process.env.MCP_DEMO_BOOKING; // réglage par défaut : réservation de démo ouverte
   clock = Date.parse('2026-12-04T03:00:00Z');
   store = new MemoryStore(() => clock);
   setStore(store);
@@ -367,9 +367,9 @@ describe('contrat de sortie', () => {
   });
 });
 
-describe('clés de démo en lecture seule par défaut', () => {
-  it('sans MCP_DEMO_BOOKING=1, la clé de réservation de démo est refusée ; la clé lecteur marche', async () => {
-    delete process.env.MCP_DEMO_BOOKING;
+describe('clés de démo', () => {
+  it('MCP_DEMO_BOOKING=0 coupe la clé de réservation de démo ; la clé lecteur marche', async () => {
+    process.env.MCP_DEMO_BOOKING = '0';
     await expect(connect(BOOKER)).rejects.toThrow();
     const c = await connect(READER);
     expect((await c.listTools()).tools.length).toBe(7);

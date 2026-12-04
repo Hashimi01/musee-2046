@@ -2,6 +2,21 @@
 
 Porté du dépôt de l’équipe, [vallomar/musee-reussites-2046](https://github.com/vallomar/musee-reussites-2046) (licence MIT, voir `src/server/LICENSE`). Le code, les tests, la page de démo et ce texte viennent de là. Changements du portage : nos données (`src/lib/legacy.ts`), le kit UI du site, et quatre ajouts listés à la fin.
 
+## Tester en 1 minute
+
+Aucun réglage : les clés de démo publiques sont actives.
+
+1. Ouvrir `/mcp` sur le site, cliquer **Lancer la démo en direct**, puis **Confirmer** : la réservation est faite, le compteur baisse, le journal montre chaque appel.
+2. Ou depuis Claude Code :
+   ```bash
+   claude mcp add --transport http musee https://<site>/api/mcp --header "Authorization: Bearer demo_reserve_2046"
+   ```
+   puis demander : « Trouve une visite du chemin samedi après-midi et réserve 2 places pour Omar. »
+
+Clés : `demo_lecteur_2046` (lecture), `demo_reserve_2046` (lecture + réservation, données de démo uniquement).
+
+## Présentation
+
 Le musée expose un serveur **Model Context Protocol**. Claude, ChatGPT, Cursor ou un modèle local peuvent chercher une œuvre, lire une fiche, vérifier les places et **réserver une visite**, en langage naturel. Le serveur utilise **les mêmes données** (`src/lib/legacy.ts`, construit sur `src/data/exhibits.json`), **la même logique** (`src/lib/detective.ts`, `src/lib/slots-logic.ts`) et **le même stockage** que la page Réservations. Une réservation faite par l’IA apparaît sur le site quelques secondes plus tard, et chaque appel d’outil s’affiche dans le journal en direct de la page `/mcp`.
 
 ![Démo (version d’origine de vallomar) : l’IA cherche, vérifie, demande confirmation, réserve ; le compteur du site baisse](screenshots/mcp-3-reservation.png)
@@ -46,15 +61,15 @@ Variables (aucune n’est obligatoire en local) :
 
 | Variable | Effet |
 |---|---|
-| `MCP_DEMO_BOOKING=1` | Active la clé de réservation de démo. Sans elle, le serveur est en **lecture seule**. |
-| `MCP_DEMO_READER_KEY`, `MCP_DEMO_BOOKER_KEY` | Clés de démo en production (pas de valeur par défaut hors local). |
+| `MCP_DEMO_BOOKING=0` | Coupe la clé de réservation de démo (lecture seule). Par défaut, elle est active. |
+| `MCP_DEMO_READER_KEY`, `MCP_DEMO_BOOKER_KEY` | Remplacent les clés de démo publiques. |
 | `MCP_API_KEY` | Clé privée optionnelle (lecture + réservation). |
 | `MCP_STDIO_SCOPE=book` | Autorise la réservation en stdio. |
 | `MUSEE_STORE=memory` | Force le stockage en mémoire. |
 
 ## Brancher un client
 
-Adresse : `https://<site>/api/mcp` · en-tête `Authorization: Bearer demo_lecteur_2046` (lecture) ou `demo_reserve_2046` (réservation, si `MCP_DEMO_BOOKING=1`). La page `/mcp` affiche l’adresse exacte et des configurations à copier pour Claude Code, Cursor, Claude Desktop et l’Inspector.
+Adresse : `https://<site>/api/mcp` · en-tête `Authorization: Bearer demo_lecteur_2046` (lecture) ou `demo_reserve_2046` (réservation). La page `/mcp` affiche l’adresse exacte et des configurations à copier pour Claude Code, Cursor, Claude Desktop et l’Inspector.
 
 ```bash
 claude mcp add --transport http musee https://<site>/api/mcp --header "Authorization: Bearer demo_reserve_2046"
@@ -95,4 +110,4 @@ Détails dans [SECURITY.md](SECURITY.md) : clé Bearer obligatoire (401 sinon), 
 1. **Élicitation** : quand le client sait poser une question à la personne (protocole 2026-07-28), `book_tour` et `cancel_reservation` demandent « Réserver… ? » directement, sans jeton à recopier. Le jeton voyage dans `requestState` (lié aux paramètres, à usage unique). Sinon, le flux à jeton d’origine.
 2. **`outputSchema`** sur chaque outil, en plus des annotations et du `structuredContent` d’origine.
 3. **Ressource vivante `musee://visite-du-jour`** : créneaux du jour et places libres ; notifications `resources/updated` et `resources/list_changed` après chaque réservation ou annulation.
-4. **Lecture seule par défaut** : clé de réservation de démo seulement avec `MCP_DEMO_BOOKING=1` ; stdio en lecture sauf `MCP_STDIO_SCOPE=book`.
+4. **Clés de démo maîtrisées** : actives sans réglage (le jury réserve), coupables avec `MCP_DEMO_BOOKING=0` ; stdio en lecture sauf `MCP_STDIO_SCOPE=book`.
