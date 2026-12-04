@@ -1,5 +1,6 @@
 # Texte à coller dans le champ description (défi « IA qu'a demander »)
-n> Texte d’origine du rendu de vallomar (version Vite, adresses de son déploiement), gardé tel quel.
+
+> Texte d’origine du rendu de vallomar (version Vite, adresses de son déploiement), gardé tel quel.
 
 ```
 On a ajouté un serveur MCP à notre musée des réussites (2006-2046). Une IA comme Claude, ChatGPT ou Cursor peut maintenant chercher une œuvre, regarder les places d'une visite guidée et réserver, avec les mêmes données que le site. Quand l'IA réserve, le compteur de la page Réservations baisse pour de vrai.
