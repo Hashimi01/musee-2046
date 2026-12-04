@@ -4,7 +4,6 @@
 // Added (chief's request, no rewrite of the logic): the before/after comparison shows the figure that changed and
 // the trace of its cause (each anomaly with its effect), and every decision has an exportable audit line (CSV).
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, CircleCheck, Clock, Download, Play, RotateCcw, Search, TriangleAlert } from 'lucide-react';
 import { Badge, Button, Card, Chip, Field, Notice, PageHeader, Table } from '@/components/ui';
@@ -65,9 +64,7 @@ function download(name: string, text: string) {
 const REPLAY_STEPS = 4;
 const ico = { size: 14, 'aria-hidden': true } as const;
 
-export default function Verifier() {
-  const params = useParams<{ slotId: string }>();
-  const slotId = decodeURIComponent(params?.slotId ?? '');
+export default function Verifier({ slotId }: { slotId: string }) {
   const slot = allSlots.find((x) => x.id === slotId);
   const { bookings, decisions } = useStore();
 
