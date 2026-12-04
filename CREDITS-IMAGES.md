@@ -53,3 +53,7 @@ Photographies réelles utilisées comme fonds assombris des ailes. Toutes provie
 ## Futur imaginé
 
 Illustration fournie par l'équipe maurinight : les 6 images de `public/futur/web/` (les 5 œuvres « futur imaginé » et « Dix-sept objectifs pour tous »).
+
+## Voix
+
+Voix : ElevenLabs, Brian. Les 9 introductions des ailes (`public/voix/<aile>.mp3`), lues à partir de `voix/ailes.txt`.

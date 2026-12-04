@@ -51,5 +51,6 @@ const n = copyDir(join(proto, "promenade/img"), "public/promenade/img")
 out("CREDITS-IMAGES.md", "# Crédits des images\n\n" + banner.replace("/*", "<!--").replace("*/", "-->") +
   "\n## Œuvres réelles (photographies)\n\n" + read(join(proto, "promenade/CREDITS.md")).replace(/^# [^\n]*\n/, "") +
   "\n## Fonds des ailes\n\n" + read(join(route, "CREDITS-env.md")).replace(/^# [^\n]*\n/, "") +
-  "\n## Futur imaginé\n\nIllustration fournie par l'équipe maurinight : les 6 images de `public/futur/web/` (les 5 œuvres « futur imaginé » et « Dix-sept objectifs pour tous »).\n");
+  "\n## Futur imaginé\n\nIllustration fournie par l'équipe maurinight : les 6 images de `public/futur/web/` (les 5 œuvres « futur imaginé » et « Dix-sept objectifs pour tous »).\n" +
+  "\n## Voix\n\nVoix : ElevenLabs, Brian. Les 9 introductions des ailes (`public/voix/<aile>.mp3`), lues à partir de `voix/ailes.txt`.\n");
 console.log(`chemin synced from ${proto}: 2 css, 1 js, ${n} images`);
