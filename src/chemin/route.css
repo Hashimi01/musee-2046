@@ -359,5 +359,6 @@ html.sheet-open { overflow: hidden; }
 }
 @media (min-width: 821px) { .map-key { grid-column: 2; margin-top: -24px; } }
 @media (max-width: 820px) { .map-key { order: 5; } }
+.iso-labels a[data-w="copilote"] .pin svg, .map-key a[href="#home-guide"] .pin svg { width: 17px; height: 17px; }
 
 :root { --font-display: var(--nf-display), "Instrument Serif", serif; --font-sans: var(--nf-body), Inter, system-ui, sans-serif; }

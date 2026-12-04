@@ -54,7 +54,7 @@ for (const w of [390, 768, 1440]) {
   const r = await p.evaluate((NAMES) => {
     const vis = (e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.display !== "none" && s.visibility !== "hidden" && r.width > 8 && r.height > 8; };
     const labels = [...document.querySelectorAll("#iso-labels a.defi")];
-    const boxes = labels.map((a) => a.getBoundingClientRect());
+    const boxes = [...document.querySelectorAll("#iso-labels a")].map((a) => a.getBoundingClientRect()); // rooms and challenges
     let overlap = 0;
     for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
       const A = boxes[i], B = boxes[j];
@@ -65,10 +65,11 @@ for (const w of [390, 768, 1440]) {
     const counts = NAMES.map((n) => Object.fromEntries(Object.entries(where).map(([k, s]) => [k, document.querySelector(s).textContent.split(n).length - 1])));
     return { labels: labels.length, allVisible: labels.every(vis), overlap, keyShown: !!key && vis(key), keyText: key?.textContent || "", tilesAccent: document.querySelectorAll(".tile.challenge").length, counts };
   }, NAMES);
-  check(r.labels === 4 && r.allVisible && r.tilesAccent === 4, `${w}: 4 challenge wings on the map, accent tiles, all visible`);
-  check(r.overlap === 0, `${w}: no challenge label covers another (${r.overlap})`);
+  check(r.labels === 5 && r.allVisible && r.tilesAccent === 5, `${w}: 5 challenge tiles on the map (Copilote has its own), accent, all visible`);
+  check(await p.evaluate(() => document.querySelectorAll(".map-key li").length) === 5, `${w}: the key has 5 cards, one per challenge`);
+  check(r.overlap === 0, `${w}: no map label covers another (${r.overlap})`);
   const named = (txt) => NAMES.every((n) => txt.includes(n));
-  check(r.keyShown && named(r.keyText), `${w}: every challenge name readable at the map (pins + key under the map)`);
+  check(r.keyShown && named(r.keyText), `${w}: every challenge named in the key under the map`);
   check(r.counts.every((c) => c.map === 1 && c.legend >= 1 && c.banners >= 1 && c.menu >= 1), `${w}: each challenge on map, legend, wing banner and menu ${JSON.stringify(r.counts.map((c) => Object.values(c).join("/")))}`);
   await p.close();
 }
