@@ -212,7 +212,7 @@ window.xOf = (year) => ((year - 2006) / 40) * 100 + "%";
 /* Photographies des œuvres réelles — crédits détaillés dans CREDITS.md */
 window.IMAGES = {
   "vaccin-hpv": {
-    "file": "img/vaccin-hpv.webp",
+    "file": "/promenade/img/vaccin-hpv.webp",
     "w": 1200,
     "h": 900,
     "alt": "Seringue préremplie du vaccin Gardasil contre le papillomavirus humain, étiquetée en japonais",
@@ -223,7 +223,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "crispr": {
-    "file": "img/crispr.webp",
+    "file": "/promenade/img/crispr.webp",
     "w": 1200,
     "h": 859,
     "alt": "Modèle 3D de la protéine Cas9 (en blanc) tenant l'ARN guide et l'ADN cible (en orange)",
@@ -234,7 +234,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "vaccins-arn": {
-    "file": "img/vaccins-arn.webp",
+    "file": "/promenade/img/vaccins-arn.webp",
     "w": 1200,
     "h": 798,
     "alt": "Deux flacons du vaccin à ARN messager Pfizer-BioNTech contre la Covid-19, décembre 2020",
@@ -245,7 +245,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "vaccin-paludisme": {
-    "file": "img/vaccin-paludisme.webp",
+    "file": "/promenade/img/vaccin-paludisme.webp",
     "w": 1200,
     "h": 657,
     "alt": "Affiche verte « Bring your child for malaria vaccination » pour le vaccin RTS,S contre le paludisme, dans un centre de santé",
@@ -256,7 +256,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "curiosity": {
-    "file": "img/curiosity.webp",
+    "file": "/promenade/img/curiosity.webp",
     "w": 1200,
     "h": 792,
     "alt": "Autoportrait du rover Curiosity sur Mars devant la falaise de Mont Mercou, sous un ciel ocre",
@@ -267,7 +267,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "ondes-gravitationnelles": {
-    "file": "img/ondes-gravitationnelles.webp",
+    "file": "/promenade/img/ondes-gravitationnelles.webp",
     "w": 1200,
     "h": 800,
     "alt": "Vue aérienne de l'observatoire LIGO de Hanford : deux longs bras de 4 km dans le désert",
@@ -278,7 +278,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "trou-noir": {
-    "file": "img/trou-noir.webp",
+    "file": "/promenade/img/trou-noir.webp",
     "w": 1200,
     "h": 1200,
     "alt": "Première image d'un trou noir : anneau orangé de lumière autour de l'ombre sombre de M87*",
@@ -289,7 +289,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "james-webb": {
-    "file": "img/james-webb.webp",
+    "file": "/promenade/img/james-webb.webp",
     "w": 1176,
     "h": 1200,
     "alt": "Premier champ profond du télescope James Webb : des milliers de galaxies sur fond noir",
@@ -300,7 +300,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "grande-muraille-verte": {
-    "file": "img/grande-muraille-verte.webp",
+    "file": "/promenade/img/grande-muraille-verte.webp",
     "w": 1200,
     "h": 675,
     "alt": "Femmes du village de Polel Dioubé (Sénégal) levant de jeunes plants pour le reboisement du Sahel",
@@ -311,7 +311,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "accord-paris": {
-    "file": "img/accord-paris.webp",
+    "file": "/promenade/img/accord-paris.webp",
     "w": 1200,
     "h": 800,
     "alt": "Les responsables de la COP21, dont Laurent Fabius, lèvent les mains jointes après l'adoption de l'Accord de Paris, décembre 2015",
@@ -322,7 +322,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "solaire-abordable": {
-    "file": "img/solaire-abordable.webp",
+    "file": "/promenade/img/solaire-abordable.webp",
     "w": 1200,
     "h": 559,
     "alt": "Vue panoramique des centrales solaires Noor 1 et 2 près de Ouarzazate, au Maroc, sous un ciel bleu",
@@ -333,7 +333,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "couche-ozone": {
-    "file": "img/couche-ozone.webp",
+    "file": "/promenade/img/couche-ozone.webp",
     "w": 1200,
     "h": 675,
     "alt": "Carte satellitaire de la couche d'ozone au-dessus de l'Antarctique en septembre 2023, en couleurs du bleu au rouge",
@@ -344,7 +344,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "boson-higgs": {
-    "file": "img/boson-higgs.webp",
+    "file": "/promenade/img/boson-higgs.webp",
     "w": 1200,
     "h": 770,
     "alt": "Événement candidat au boson de Higgs enregistré par le détecteur CMS en 2012 : traces de particules et deux photons en vert",
@@ -355,7 +355,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "alphafold": {
-    "file": "img/alphafold.webp",
+    "file": "/promenade/img/alphafold.webp",
     "w": 466,
     "h": 474,
     "alt": "Structure 3D d'une protéine prédite par AlphaFold : hélices et feuillets en arc-en-ciel sur fond noir",
@@ -366,7 +366,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "fusion-ignition": {
-    "file": "img/fusion-ignition.webp",
+    "file": "/promenade/img/fusion-ignition.webp",
     "w": 1200,
     "h": 927,
     "alt": "Intérieur de la chambre d'expérience du National Ignition Facility, avec le positionneur de cible au centre",
@@ -377,7 +377,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "moitie-connectee": {
-    "file": "img/moitie-connectee.webp",
+    "file": "/promenade/img/moitie-connectee.webp",
     "w": 900,
     "h": 1200,
     "alt": "Deux étudiants debout dehors, consultant leur téléphone connecté au wifi",
@@ -388,7 +388,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "microcredit": {
-    "file": "img/microcredit.webp",
+    "file": "/promenade/img/microcredit.webp",
     "w": 900,
     "h": 1200,
     "alt": "Portrait souriant de Muhammad Yunus, fondateur de la Grameen Bank",
@@ -399,7 +399,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "droit-eau": {
-    "file": "img/droit-eau.webp",
+    "file": "/promenade/img/droit-eau.webp",
     "w": 1200,
     "h": 900,
     "alt": "Une femme actionne une pompe à main pour tirer de l'eau potable d'un puits",
@@ -410,7 +410,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "malala": {
-    "file": "img/malala.webp",
+    "file": "/promenade/img/malala.webp",
     "w": 1200,
     "h": 800,
     "alt": "Malala Yousafzai, foulard rouge, parle au Girl Summit de Londres en 2014",
@@ -421,7 +421,7 @@ window.IMAGES = {
     "sourceName": "Wikimedia Commons"
   },
   "objectifs-2030": {
-    "file": "img/objectifs-2030.webp",
+    "file": "/promenade/img/objectifs-2030.webp",
     "w": 1200,
     "h": 1200,
     "alt": "Roue colorée des 17 Objectifs de développement durable des Nations unies",
@@ -438,7 +438,7 @@ window.IMAGES = {
 /* Environnements photographiques des ailes (fonds assombris). Crédits : CREDITS-env.md */
 window.ENV = {
   "accueil": {
-    "file": "env/accueil.webp", "w": 1600, "h": 976,
+    "file": "/env/accueil.webp", "w": 1600, "h": 976,
     "alt": "Hall d'entrée d'un musée vu d'en haut : un comptoir d'information circulaire éclairé au centre d'un sol dallé, entre des colonnes",
     "author": "Anthony O'Neil",
     "licence": "CC BY-SA 2.0",
@@ -447,7 +447,7 @@ window.ENV = {
     "sourceName": "Wikimedia Commons"
   },
   "sante": {
-    "file": "env/sante.webp", "w": 1600, "h": 1068,
+    "file": "/env/sante.webp", "w": 1600, "h": 1068,
     "alt": "Salle d'un musée de la médecine : une ancienne pharmacie reconstituée, étagères de flacons, balances et mortiers sur un comptoir vitré",
     "author": "Trougnouf (Benoit Brummer)",
     "licence": "CC BY 4.0",
@@ -456,7 +456,7 @@ window.ENV = {
     "sourceName": "Wikimedia Commons"
   },
   "espace": {
-    "file": "env/espace.webp", "w": 1600, "h": 1200,
+    "file": "/env/espace.webp", "w": 1600, "h": 1200,
     "alt": "Hangar sombre d'un musée de l'espace : une navette spatiale exposée sous une voûte métallique, un scaphandre et des satellites suspendus",
     "author": "Isaghoul",
     "licence": "CC BY-SA 4.0",
@@ -465,7 +465,7 @@ window.ENV = {
     "sourceName": "Wikimedia Commons"
   },
   "climat": {
-    "file": "env/climat.webp", "w": 1600, "h": 1067,
+    "file": "/env/climat.webp", "w": 1600, "h": 1067,
     "alt": "Allée d'une grande serre botanique bordée de palmiers et de plantes tropicales baignées de lumière naturelle",
     "author": "Daderot",
     "licence": "CC0 1.0",
@@ -474,7 +474,7 @@ window.ENV = {
     "sourceName": "Wikimedia Commons"
   },
   "savoir": {
-    "file": "env/savoir.webp", "w": 1600, "h": 1068,
+    "file": "/env/savoir.webp", "w": 1600, "h": 1068,
     "alt": "Grande salle de lecture circulaire et vide : pupitres en bois éclairés, arcades de marbre, rayonnages et hautes verrières",
     "author": "Carol M. Highsmith",
     "licence": "Domaine public",
@@ -483,7 +483,7 @@ window.ENV = {
     "sourceName": "Wikimedia Commons"
   },
   "humain": {
-    "file": "env/humain.webp", "w": 1600, "h": 1060,
+    "file": "/env/humain.webp", "w": 1600, "h": 1060,
     "alt": "Couloir chaleureux d'un musée : appliques allumées, tableaux anciens, fauteuils de velours rouge et tapis menant à deux bustes",
     "author": "Jules Verne Times Two",
     "licence": "CC BY-SA 4.0",
@@ -492,7 +492,7 @@ window.ENV = {
     "sourceName": "Wikimedia Commons"
   },
   "coulisses": {
-    "file": "env/coulisses.webp", "w": 1600, "h": 1061,
+    "file": "/env/coulisses.webp", "w": 1600, "h": 1061,
     "alt": "Réserves d'un musée : longues travées de rayonnages métalliques numérotées où des machines et objets étiquetés attendent",
     "author": "dalbera from Paris, France",
     "licence": "CC BY 2.0",
@@ -506,12 +506,12 @@ window.ENV = {
 /* ---- route/futur.js ---- */
 /* Illustrations fournies par l'équipe maurinight (auteur et licence : à confirmer par le propriétaire). Optimisées : futur/web/<id>.webp (1200 px, marges blanches retirées). */
 window.FUTUR = {
-  "paludisme-recul": { file: "futur/web/paludisme-recul.webp", w: 1200, h: 879, alt: "Le soir dans un village du Sahel : sous un auvent, une infirmière fait un test rapide à une femme souriante, des enfants jouent au loin, une moustiquaire roulée au-dessus de la porte" },
-  "pas-sur-mars": { file: "futur/web/pas-sur-mars.webp", w: 891, h: 1200, alt: "Trois astronautes de dos devant une petite base sur un sol rouge, une empreinte de botte au premier plan, sous un ciel rose-ocre" },
-  "sahel-reverdi": { file: "futur/web/sahel-reverdi.webp", w: 1200, h: 881, alt: "Un paysage sahélien redevenu vert : des rangées d'arbres jusqu'à l'horizon, des champs, des troupeaux et des silhouettes qui récoltent au lever du soleil" },
-  "savoir-langues": { file: "futur/web/savoir-langues.webp", w: 1200, h: 885, alt: "Une salle de classe lumineuse : quatre enfants autour d'une table suivent une leçon sur une tablette, devant un tableau à l'écriture illisible" },
-  "faim-zero": { file: "futur/web/faim-zero.webp", w: 1200, h: 900, alt: "Une grande table partagée en plein air : des générations mêlées se passent des plats de riz, de légumes et de fruits" },
-  "objectifs-2030": { file: "futur/web/objectifs-2030.webp", w: 1200, h: 1200, alt: "Une couronne de dix-sept touches de couleur peintes, du rouge au bleu, sur un fond crème" },
+  "paludisme-recul": { file: "/futur/web/paludisme-recul.webp", w: 1200, h: 879, alt: "Le soir dans un village du Sahel : sous un auvent, une infirmière fait un test rapide à une femme souriante, des enfants jouent au loin, une moustiquaire roulée au-dessus de la porte" },
+  "pas-sur-mars": { file: "/futur/web/pas-sur-mars.webp", w: 891, h: 1200, alt: "Trois astronautes de dos devant une petite base sur un sol rouge, une empreinte de botte au premier plan, sous un ciel rose-ocre" },
+  "sahel-reverdi": { file: "/futur/web/sahel-reverdi.webp", w: 1200, h: 881, alt: "Un paysage sahélien redevenu vert : des rangées d'arbres jusqu'à l'horizon, des champs, des troupeaux et des silhouettes qui récoltent au lever du soleil" },
+  "savoir-langues": { file: "/futur/web/savoir-langues.webp", w: 1200, h: 885, alt: "Une salle de classe lumineuse : quatre enfants autour d'une table suivent une leçon sur une tablette, devant un tableau à l'écriture illisible" },
+  "faim-zero": { file: "/futur/web/faim-zero.webp", w: 1200, h: 900, alt: "Une grande table partagée en plein air : des générations mêlées se passent des plats de riz, de légumes et de fruits" },
+  "objectifs-2030": { file: "/futur/web/objectifs-2030.webp", w: 1200, h: 1200, alt: "Une couronne de dix-sept touches de couleur peintes, du rouge au bleu, sur un fond crème" },
 };
 
 ;
@@ -643,6 +643,8 @@ window.FUTUR = {
     const shield = (e) => { if (e.key !== "Escape" && e.key !== "Tab") e.stopPropagation(); };
     ["keydown", "keyup", "wheel", "pointerdown", "touchmove"].forEach((t) => el.addEventListener(t, shield, { passive: true }));
     if (ctx.overlay) el.classList.add("ag--overlay");
+    // In front of a work (close-up, numbered, not over 3D): the guide reads like the cartel, on paper.
+    el.classList.toggle("ag--paper", ctx.paper ?? (!!ctx.number && !compact && !ctx.overlay));
     tone(el);
     if (ctx.autofocus) requestAnimationFrame(() => alive && input.focus({ preventScroll: true }));
     // Keep the field and the answer clear of a fixed bottom bar, if the host has one.
@@ -683,7 +685,7 @@ window.FUTUR = {
     return () => {
       alive = false;
       ["keydown", "keyup", "wheel", "pointerdown", "touchmove"].forEach((t) => el.removeEventListener(t, shield));
-      el.innerHTML = ""; el.classList.remove("ag", "ag--overlay", "ag--light", "ag--compact"); el.removeAttribute("aria-label");
+      el.innerHTML = ""; el.classList.remove("ag", "ag--overlay", "ag--light", "ag--compact", "ag--paper"); el.removeAttribute("aria-label");
     };
   }
 
@@ -701,6 +703,9 @@ window.FUTUR = {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const motionOn = () => html.dataset.motion !== "off";
+  // App: one page per wing, per work, plus home and /defis (window.CHEMIN_PAGE). Prototype: everything on one page.
+  const P = window.CHEMIN_PAGE || { kind: "all" }, MULTI = P.kind !== "all";
+  const wingHref = (id) => (MULTI ? `/salles/${id}` : `#w-${id}`);
   const NBSP = " ";
   window.ICONS.volume = '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>';
   window.ICONS.arrowDown = '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>';
@@ -790,7 +795,7 @@ window.FUTUR = {
     const im = !ex.speculative && ex.id !== "objectifs-2030" && window.IMAGES && window.IMAGES[ex.id];
     if (im) return {
       r: im.w / im.h,
-      html: `<img src="../promenade/${im.file}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy" decoding="async">`,
+      html: `<img src="${im.file}" alt="${esc(im.alt)}" width="${im.w}" height="${im.h}" loading="lazy" decoding="async">`,
       credit: `Photo : ${esc(im.author)}, ${esc(im.licence)}`,
       creditLong: `Photo : ${esc(im.author)} · ${im.licenceUrl ? `<a href="${im.licenceUrl}" target="_blank" rel="noopener">${esc(im.licence)}</a>` : esc(im.licence)} · <a href="${im.source}" target="_blank" rel="noopener">${esc(im.sourceName || "Wikimedia Commons")}</a>`,
     };
@@ -802,11 +807,11 @@ window.FUTUR = {
   const defiLinks = (w) => `<span class="defi-links">${w.defi.links.filter((l) => l.href).map((l) => `<a href="${l.href}" target="_blank" rel="noopener">${esc(l.label)} ${icon("arrowRight", 2)}</a>`).join("")}</span>`;
   function workItem(ex) {
     const a = art(ex);
-    return `<li class="work" data-id="${ex.id}">
-      <button class="frame-btn" type="button" aria-label="Voir de près : ${esc(ex.title)}"><span class="frame" style="--r:${a.r.toFixed(4)}"><span class="mat" aria-hidden="true">${a.html}</span></span></button>
+    return `<li class="work" data-id="${ex.id}" id="o-${ex.id}">
+      <${MULTI ? `a href="/oeuvre/${ex.id}"` : 'button type="button"'} class="frame-btn" aria-label="Voir de près : ${esc(ex.title)}"><span class="frame" style="--r:${a.r.toFixed(4)}"><span class="mat" aria-hidden="true">${a.html}</span></span></${MULTI ? "a" : "button"}>
       <div class="cartel">${ex.speculative ? `<span class="eph">Exposition éphémère · ${EPH.short}</span>` : ""}<span class="y">${ex.gs ? "GreenSkill · mesuré" : ex.year}${ex.speculative ? " · futur imaginé" : ""}</span><b>${esc(ex.title)}</b><p>${esc(ex.summary)}</p>
         ${who(ex) ? `<span class="who"><i>${esc(who(ex)[0])}</i> ${esc(who(ex)[1])}</span>` : ""}
-        <button class="open" type="button">Voir de près et écouter</button>${a.credit ? `<span class="credit">${a.credit}</span>` : ""}</div>
+        ${MULTI ? `<a class="open" href="/oeuvre/${ex.id}">Voir de près et écouter</a>` : '<button class="open" type="button">Voir de près et écouter</button>'}${a.credit ? `<span class="credit">${a.credit}</span>` : ""}</div>
     </li>`;
   }
   function envLayer(id) {
@@ -815,7 +820,7 @@ window.FUTUR = {
     return `<div class="env"><div class="ph"><img src="${e.file}" alt="" width="${e.w}" height="${e.h}" ${id === "accueil" ? "" : 'loading="lazy"'} decoding="async"></div>
       <a class="credit" href="${e.source}" target="_blank" rel="noopener">Lieu : ${esc(e.author)}, ${esc(e.licence)}</a></div>`;
   }
-  $("wings").innerHTML = WINGS.map((w) => `
+  $("wings").innerHTML = WINGS.filter((w) => P.kind === "all" || w.id === P.wing).map((w) => `
     <section class="wing" id="w-${w.id}" data-wing="${w.id}" aria-labelledby="t-${w.id}">
       ${envLayer(w.id)}
       <header class="wing-text">
@@ -831,6 +836,7 @@ window.FUTUR = {
   const desk = $("desk");
   const tryFirst = () => openSheet(order[0]);
   function mountDesk() {
+  if (!desk) return;
   let deskOk = false;
   try { if (typeof window.mountGuide === "function") { window.mountGuide(desk, null, { onTry: tryFirst }); deskOk = desk.childElementCount > 0; } } catch { deskOk = false; }
   if (!deskOk) {
@@ -845,7 +851,7 @@ window.FUTUR = {
   // ---------- First screen: the Copilote guide, next to the map (official item: on the home page) ----------
   const FEATURED = [["crispr", "Les ciseaux du vivant"], ["curiosity", "Curiosity sur Mars"], ["trou-noir", "Le trou noir"]];
   const hg = $("home-guide");
-  hg.innerHTML = `<div class="hg-top"><span class="tag">${icon("flag", 2)}Défi · Copilote Responsable</span><a class="hg-wing" href="#w-accueil">L'aile du guide ${icon("arrowDown", 2)}</a></div>
+  if (hg) hg.innerHTML = `<div class="hg-top"><span class="tag">${icon("flag", 2)}Défi · Copilote Responsable</span><a class="hg-wing" href="${wingHref("accueil")}">L'aile du guide ${icon(MULTI ? "arrowRight" : "arrowDown", 2)}</a></div>
     <h2 class="hg-t" id="t-hg">Posez une question au guide</h2>
     <div class="hg-picks" role="radiogroup" aria-label="L'œuvre dont le guide vous parle">${FEATURED.map(([id, t], i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-id="${id}">${esc(t)}</button>`).join("")}</div>
     <div class="hg-mount"></div>`;
@@ -857,7 +863,7 @@ window.FUTUR = {
     slot.className = "hg-mount";
     try { hgClean = window.mountGuide(slot, ex, { compact: true, sub: "Il répond à partir des cartels, dit quand il n'est pas sûr.", autofocus: false, label: `Votre question sur «${NBSP}${ex.title}${NBSP}»` }) || null; } catch {}
   }
-  hg.querySelectorAll(".hg-picks button").forEach((b) => b.addEventListener("click", () => {
+  hg?.querySelectorAll(".hg-picks button").forEach((b) => b.addEventListener("click", () => {
     hg.querySelectorAll(".hg-picks button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
     mountHome(b.dataset.id);
   }));
@@ -867,20 +873,21 @@ window.FUTUR = {
   const POS = { accueil: [1, 2], sante: [0, 2], espace: [0, 1], climat: [0, 0], savoir: [1, 0], humain: [2, 0], coulisses: [2, 1] };
   const plan = $("plan"), isoLabels = $("iso-labels");
   const ctr = (id) => [POS[id][0] * CELL + SZ / 2 + 8, POS[id][1] * CELL + SZ / 2 + 8];
-  plan.innerHTML = WINGS.map((w) => `<div class="tile${w.challenge ? " challenge" : ""}" data-w="${w.id}" style="left:${POS[w.id][0] * CELL + 8}px;top:${POS[w.id][1] * CELL + 8}px;width:${SZ}px;height:${SZ}px"></div>`).join("")
+  if (plan) plan.innerHTML = WINGS.map((w) => `<div class="tile${w.challenge ? " challenge" : ""}" data-w="${w.id}" style="left:${POS[w.id][0] * CELL + 8}px;top:${POS[w.id][1] * CELL + 8}px;width:${SZ}px;height:${SZ}px"></div>`).join("")
     + `<svg viewBox="0 0 420 420" aria-hidden="true"><path class="mini" d="M${WINGS.map((w) => ctr(w.id).join(" ")).join(" L")}"/></svg>`;
-  isoLabels.innerHTML = WINGS.map((w) => w.defi
-    ? `<a class="defi" href="#w-${w.id}" data-w="${w.id}"><small>${icon("flag", 2)}Défi · ${esc(w.mapSmall === "GreenSkill" ? "Coulisses" : w.mapSmall)}</small>${esc(w.defi.name)}</a>`
-    : `<a href="#w-${w.id}" data-w="${w.id}"><small>${esc(w.mapSmall)}</small>${esc(w.map)}</a>`).join("");
-  $("ephemere").innerHTML = `<span class="tag">Exposition éphémère</span><b>${EPH.title}</b><span>Cinq œuvres venues de 2034 à 2046, une dans chaque salle. Ces souvenirs s'effacent : l'exposition ferme le ${EPH.until}.</span>`;
-  $("defis").innerHTML = `<h2 id="t-defis">${icon("flag", 2)}Nos défis</h2><ul>${WINGS.filter((w) => w.defi).map((w) => `<li><a href="#w-${w.id}"><b>${esc(w.defi.name)}</b><span>${esc(w.defi.text)}</span><i>Aller à l'aile «${NBSP}${esc(w.chip)}${NBSP}» ${icon("arrowDown", 2)}</i></a>${defiLinks(w)}</li>`).join("")}</ul>`;
+  if (isoLabels) isoLabels.innerHTML = WINGS.map((w) => w.defi
+    ? `<a class="defi" href="${wingHref(w.id)}" data-w="${w.id}"><small>${icon("flag", 2)}Défi · ${esc(w.mapSmall === "GreenSkill" ? "Coulisses" : w.mapSmall)}</small>${esc(w.defi.name)}</a>`
+    : `<a href="${wingHref(w.id)}" data-w="${w.id}"><small>${esc(w.mapSmall)}</small>${esc(w.map)}</a>`).join("");
+  if ($("ephemere")) $("ephemere").innerHTML = `<span class="tag">Exposition éphémère</span><b>${EPH.title}</b><span>Cinq œuvres venues de 2034 à 2046, une dans chaque salle. Ces souvenirs s'effacent : l'exposition ferme le ${EPH.until}.</span>`;
+  if ($("defis")) $("defis").innerHTML = `<h2 id="t-defis">${icon("flag", 2)}Nos défis</h2><ul>${WINGS.filter((w) => w.defi).map((w) => `<li><a href="${wingHref(w.id)}"><b>${esc(w.defi.name)}</b><span>${esc(w.defi.text)}</span><i>Aller à l'aile «${NBSP}${esc(w.chip)}${NBSP}» ${icon(MULTI ? "arrowRight" : "arrowDown", 2)}</i></a>${defiLinks(w)}</li>`).join("")}</ul>`;
   function placeLabels() { // reads first, writes after: one layout, not one per tile
+    if (!plan) return;
     const box = $("iso").getBoundingClientRect();
     const at = [...plan.querySelectorAll(".tile")].map((t) => { const r = t.getBoundingClientRect(); return [t.dataset.w, r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; });
     for (const [w, x, y] of at) { const a = isoLabels.querySelector(`[data-w="${w}"]`); a.style.left = `${x}px`; a.style.top = `${y}px`; }
   }
-  mountHome(FEATURED[0][0]); mountDesk(); // after every write above
-  isoLabels.querySelectorAll("a").forEach((a) => {
+  if (hg) mountHome(FEATURED[0][0]); mountDesk(); // after every write above
+  isoLabels?.querySelectorAll("a").forEach((a) => {
     const t = plan.querySelector(`[data-w="${a.dataset.w}"]`);
     a.addEventListener("pointerenter", () => t.classList.add("hot")); a.addEventListener("pointerleave", () => t.classList.remove("hot"));
     a.addEventListener("focus", () => t.classList.add("hot")); a.addEventListener("blur", () => t.classList.remove("hot"));
@@ -902,12 +909,15 @@ window.FUTUR = {
     const mid = mobile ? 24 : vw / 2;
     const doc = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 + sy, top: r.top + sy, h: r.height }; };
     const pts = [];
-    const startTile = doc(plan.querySelector('[data-w="accueil"]'));
-    pts.push({ x: startTile.x, y: startTile.y, kind: "start" });
+    const firstWing = document.querySelector(".wing"), endEl = document.querySelector(".end h2");
+    if (!firstWing || !endEl) { svg.style.display = "none"; R = null; return; }
+    const startEl = plan && plan.querySelector('[data-w="accueil"]');
+    if (startEl) { const st = doc(startEl); pts.push({ x: st.x, y: st.y, kind: "start" }); }
+    else pts.push({ x: mid, y: doc(firstWing).top + 24, kind: "start" });
     document.querySelectorAll(".wing").forEach((sec) => {
       const h2 = doc(sec.querySelector("h2"));
       pts.push({ x: mid, y: h2.y, kind: "wing", el: sec });
-      if (sec.dataset.wing === "accueil") pts.push({ x: mid + (mobile ? 0 : 0), y: doc(desk).y, kind: "desk" });
+      if (sec.dataset.wing === "accueil" && desk) pts.push({ x: mid + (mobile ? 0 : 0), y: doc(desk).y, kind: "desk" });
       sec.querySelectorAll(".work").forEach((li, i) => {
         const f = doc(li.querySelector(".frame"));
         pts.push({ x: mobile ? mid : mid + (i % 2 ? 12 : -12), y: f.y, kind: "work", el: li });
@@ -1025,11 +1035,11 @@ window.FUTUR = {
         ${speech ? `<button class="listen" type="button" aria-pressed="false">${icon("volume", 1.8)}<span>Écouter le guide</span></button>` : ""}
       </div>${ex.gs ? "" : `<aside class="guide-slot" aria-label="Audioguide"></aside>`}</div>`;
   }
-  function wire(ex) {
+  function wire(ex, root = sheet, onClose = closeSheet) {
     cleanupGuide?.(); cleanupGuide = null; speech?.cancel();
-    const slot = sheet.querySelector(".guide-slot");
-    if (slot && typeof window.mountGuide === "function") cleanupGuide = window.mountGuide(slot, ex, { number: order.indexOf(ex) + 1, onClose: closeSheet }) || null;
-    const lb = sheet.querySelector(".listen");
+    const slot = root.querySelector(".guide-slot");
+    if (slot && typeof window.mountGuide === "function") cleanupGuide = window.mountGuide(slot, ex, { number: order.indexOf(ex) + 1, onClose }) || null;
+    const lb = root.querySelector(".listen");
     lb?.addEventListener("click", () => {
       if (lb.getAttribute("aria-pressed") === "true") { speech.cancel(); return; }
       const u = new SpeechSynthesisUtterance(`${ex.title}. ${ex.gs ? "" : ex.year + "."} ${ex.summary} ${ex.meaning}`);
@@ -1038,9 +1048,9 @@ window.FUTUR = {
       lb.setAttribute("aria-pressed", "true"); lb.querySelector("span").textContent = "Arrêter";
       speech.speak(u);
     });
-    sheet.querySelector(".nav.prev").disabled = cur === 0;
-    sheet.querySelector(".nav.next").disabled = cur === order.length - 1;
-    sheet.querySelector(".count").textContent = ex.gs ? `Coulisses · ${cur - nWorks + 1} / ${GS.length}` : `${cur + 1} / ${nWorks}`;
+    const pv = root.querySelector("button.nav.prev"), nx = root.querySelector("button.nav.next");
+    if (pv) pv.disabled = cur === 0; if (nx) nx.disabled = cur === order.length - 1;
+    root.querySelector(".count").textContent = ex.gs ? `Coulisses · ${cur - nWorks + 1} / ${GS.length}` : `${cur + 1} / ${nWorks}`;
   }
   function openSheet(ex) {
     cur = order.indexOf(ex); returnFocus = document.activeElement;
@@ -1076,6 +1086,7 @@ window.FUTUR = {
     else returnFocus?.focus?.({ preventScroll: true });
   }
   document.addEventListener("click", (e) => {
+    if (MULTI) return;
     const li = e.target.closest(".frame-btn, .cartel .open")?.closest(".work"); if (!li) return;
     openSheet(order.find((x) => x.id === li.dataset.id));
   });
@@ -1099,12 +1110,35 @@ window.FUTUR = {
     if (e.key === "ArrowLeft") { e.preventDefault(); swap(-1); }
   });
 
+  // ---------- App: the work page /oeuvre/[id] (same stage as the close-up, as a page) ----------
+  if (P.kind === "oeuvre" && $("oeuvre")) {
+    const root = $("oeuvre"), ex = order.find((x) => x.id === P.oeuvre);
+    if (ex) {
+      cur = order.indexOf(ex);
+      const prev = order[cur - 1], next = order[cur + 1], wing = WINGS.find((w) => (w.works || []).includes(ex));
+      const back = `/salles/${wing.id}#o-${ex.id}`;
+      root.innerHTML = `<div class="sheet-bar">
+          <a class="back" href="${back}">${icon("arrowLeft", 2)}Retour à la salle</a>
+          <span class="count"></span>
+          ${prev ? `<a class="nav prev" href="/oeuvre/${prev.id}" aria-label="Œuvre précédente : ${esc(prev.title)}">${icon("arrowLeft", 2)}</a>` : ""}
+          ${next ? `<a class="nav next" href="/oeuvre/${next.id}" aria-label="Œuvre suivante : ${esc(next.title)}">${icon("arrowRight", 2)}</a>` : ""}
+        </div><div class="sheet-stage">${stage(ex)}</div>`;
+      wire(ex, root, () => { location.href = back; });
+      addEventListener("keydown", (e) => {
+        if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === "Escape") location.href = back;
+        if (e.key === "ArrowLeft" && prev) location.href = `/oeuvre/${prev.id}`;
+        if (e.key === "ArrowRight" && next) location.href = `/oeuvre/${next.id}`;
+      });
+    }
+  }
+
   // ---------- «Poids de la page»: the whole page, never less than it is ----------
   const weightEl = $("weight");
   function weigh() {
     const nav = performance.getEntriesByType("navigation")[0];
     const size = (e) => e.encodedBodySize || e.decodedBodySize || 0;
-    if (location.protocol === "file:" || !nav || !size(nav)) return;
+    if (!weightEl || location.protocol === "file:" || !nav || !size(nav)) return;
     const res = performance.getEntriesByType("resource");
     const page = size(nav) + res.reduce((s, e) => s + size(e), 0);
     const sent = (nav.transferSize || 0) + res.reduce((s, e) => s + (e.transferSize || 0), 0);
@@ -1116,7 +1150,9 @@ window.FUTUR = {
   addEventListener("load", () => { weigh(); setTimeout(weigh, 2500); });
   if ("PerformanceObserver" in window) try { new PerformanceObserver(() => weigh()).observe({ type: "resource", buffered: true }); } catch {}
 
-  $("start").innerHTML = `Commencer la visite ${icon("arrowDown", 2)}`;
+  if ($("start")) $("start").innerHTML = `Commencer la visite ${icon(MULTI ? "arrowRight" : "arrowDown", 2)}`;
+  // back from a work page: in front of that work
+  if (MULTI && /^#o-/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "center" });
 })();
 
 ;

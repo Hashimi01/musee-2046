@@ -38,7 +38,11 @@ const parts = [
 const config = `window.GUIDE_ENDPOINT = "/api/guide";\nwindow.GUIDE_HOW_HREF = "/copilote";\n` +
   `window.GS_URL = "https://github.com/Hashimi01/greenskill#installer-en-30-s";\n` +
   `window.GS_REPORT = "https://hashimi01.github.io/greenskill/report/";\n`;
-out("public/chemin.js", banner + config + parts.map((p) => `/* ---- ${p.slice(proto.length + 1).replaceAll("\\", "/")} ---- */\n${read(p)}\n;`).join("\n"));
+// The app has pages under /salles/ and /oeuvre/: image paths must start at the site root.
+const absolute = (js) => js
+  .replaceAll('"file": "img/', '"file": "/promenade/img/').replaceAll('src="../promenade/${im.file}"', 'src="${im.file}"')
+  .replaceAll('"file": "env/', '"file": "/env/').replaceAll('file: "futur/web/', 'file: "/futur/web/');
+out("public/chemin.js", banner + config + parts.map((p) => `/* ---- ${p.slice(proto.length + 1).replaceAll("\\", "/")} ---- */\n${absolute(read(p))}\n;`).join("\n"));
 
 const n = copyDir(join(proto, "promenade/img"), "public/promenade/img")
   + copyDir(join(route, "env"), "public/env")

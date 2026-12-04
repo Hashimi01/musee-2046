@@ -58,9 +58,9 @@ npm run lint     # ESLint
 
 | Chemin | Rôle |
 |---|---|
-| `src/app/(chemin)/` | L'accueil, « Le chemin » : le cadre de la page, rendu par le serveur |
+| `src/app/(chemin)/` | Les pages du chemin : `/` (plan + guide), `/salles/[id]` (une aile par page, « Salle suivante »), `/oeuvre/[id]` (une œuvre de près), `/defis` |
 | `public/chemin.js`, `src/chemin/*.css` | Le plan, les ailes, le chemin et le guide. **Générés** depuis le prototype par `node scripts/sync-chemin.mjs` |
-| `src/app/(site)/` | Les autres pages : `/copilote`, `/salles`, `/visite/[id]` |
+| `src/app/(site)/` | `/copilote` (anciennes adresses `/visite/[id]` redirigées vers `/oeuvre/[id]`) |
 | `src/app/api/guide` | Le guide : la seule route serveur, qui garde la clé |
 | `src/data/exhibits.json` | Les 5 salles et les 25 œuvres (le contenu) |
 | `public/promenade/img`, `public/env`, `public/futur/web` | Les images (crédits : `CREDITS-IMAGES.md`) |
