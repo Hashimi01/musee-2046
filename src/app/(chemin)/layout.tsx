@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
 import "@/chemin/route.css";
 import "@/chemin/guide.css";
+import "@/components/ui/tokens.css";
+import "@/chemin/app.css";
 
 // Root layout of the home («Le chemin»). The other pages keep app/(site)/layout.tsx;
 // going from one to the other is a full page load (two root layouts), which is fine here.

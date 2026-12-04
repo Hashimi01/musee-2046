@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { MainNav } from "@/components/MainNav";
 
 /** Sticky header: content scrolls under it; the shadow appears only after scrolling. */
 export function SiteHeader() {
@@ -20,11 +21,7 @@ export function SiteHeader() {
         <span className="brand-mark" aria-hidden="true" />
         <span className="brand-name">Musée 2046</span>
       </Link>
-      <nav aria-label="Navigation principale">
-        <Link prefetch={false} href="/salles" className="nav-link">
-          Les salles
-        </Link>
-      </nav>
+      <MainNav />
     </header>
   );
 }

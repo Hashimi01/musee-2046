@@ -1,0 +1,48 @@
+/* Musée 2046 UI kit. Only tokens from ./tokens.css; no colour of its own. */
+.section { max-width: 1100px; margin: 0 auto; padding: 32px clamp(16px, 5vw, 48px); display: grid; gap: var(--ui-gap); color: var(--ui-ink); font-family: var(--ui-body); }
+.pageHeader { max-width: 1100px; margin: 0 auto; padding: 112px clamp(16px, 5vw, 48px) 8px; display: grid; gap: 12px; color: var(--ui-ink); font-family: var(--ui-body); }
+.pageHeader h1 { margin: 0; font: 400 clamp(40px, 6vw, 72px)/1.04 var(--ui-display); letter-spacing: -0.01em; }
+.pageHeader h1 em, .title em { color: var(--ui-accent); }
+.pageHeader p { margin: 0; max-width: 40rem; color: var(--ui-muted); font-size: 17px; line-height: 1.55; }
+.title { margin: 0; font: 400 28px/1.1 var(--ui-display); }
+
+.card { padding: var(--ui-pad); border-radius: var(--ui-r-card); border: 1px solid var(--ui-line); background: var(--ui-surface); color: var(--ui-ink); }
+.card.accent { border: 1.5px solid var(--ui-chip-line); background: linear-gradient(var(--ui-chip), var(--ui-chip)), var(--ui-surface); box-shadow: var(--ui-shadow); }
+.card.paper { border: 0; border-radius: var(--ui-r-paper); background: var(--ui-paper); color: var(--ui-paper-ink); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25); }
+.grid { display: grid; gap: var(--ui-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: var(--ui-r-pill); border: 1px solid transparent; font: 600 15px/1 var(--ui-body); text-decoration: none; cursor: pointer; }
+.btn:focus-visible, .input:focus-visible, .chip:focus-visible { outline: none; box-shadow: var(--ui-focus); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.primary { background: var(--ui-accent); color: var(--ui-accent-ink); }
+.secondary { background: var(--ui-surface); color: var(--ui-ink); border-color: var(--ui-line); }
+.ghost { background: none; color: var(--ui-ink); border-color: var(--ui-chip-line); }
+.btn svg { width: 16px; height: 16px; }
+
+.badge, .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 10px; border-radius: var(--ui-r-pill); font: 600 12px/1 var(--ui-body); letter-spacing: 0.04em; }
+.badge { background: var(--ui-chip); border: 1px solid var(--ui-chip-line); color: var(--ui-ink); }
+.badge.ok { color: var(--ui-ok); } .badge.warn { color: var(--ui-warn); } .badge.danger { color: var(--ui-danger); }
+.chip { min-height: 36px; padding: 0 14px; border: 1px solid var(--ui-line); background: none; color: var(--ui-muted); font-weight: 500; font-size: 13px; letter-spacing: 0; cursor: pointer; }
+.chip[aria-pressed="true"], .chip[aria-checked="true"] { border-color: var(--ui-accent); color: var(--ui-ink); background: var(--ui-chip); }
+
+.field { display: grid; gap: 6px; font-family: var(--ui-body); }
+.field label { font-size: var(--ui-small); font-weight: 600; color: var(--ui-ink); }
+.hint { font-size: var(--ui-small); color: var(--ui-muted); }
+.input { min-height: 48px; padding: 0 16px; border-radius: var(--ui-r-pill); border: 1.5px solid var(--ui-chip-line); background: var(--ui-chip); color: var(--ui-ink); font: 16px var(--ui-body); }
+textarea.input { min-height: 96px; padding: 12px 16px; border-radius: var(--ui-r-card); }
+
+.tableWrap { overflow-x: auto; border-radius: var(--ui-r-card); border: 1px solid var(--ui-line); }
+.table { width: 100%; border-collapse: collapse; font: 14px/1.4 var(--ui-body); color: var(--ui-ink); }
+.table th, .table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--ui-line); }
+.table th { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ui-muted); font-weight: 600; background: var(--ui-bg-2); }
+.table tr:last-child td { border-bottom: 0; }
+
+.notice { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 14px 16px; border-radius: var(--ui-r-card); border: 1px solid var(--ui-chip-line); background: var(--ui-chip); color: var(--ui-ink); font: 14px/1.5 var(--ui-body); }
+.notice.ok { border-color: color-mix(in srgb, var(--ui-ok) 45%, transparent); }
+.notice.warn { border-color: color-mix(in srgb, var(--ui-warn) 55%, transparent); }
+.notice.danger { border-color: color-mix(in srgb, var(--ui-danger) 55%, transparent); }
+.notice b { display: block; margin-bottom: 2px; }
+
+.stat { display: grid; gap: 4px; }
+.stat b { font: 400 40px/1 var(--ui-display); color: var(--ui-ink); }
+.stat span { font-size: var(--ui-small); color: var(--ui-muted); }

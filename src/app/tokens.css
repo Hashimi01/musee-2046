@@ -9,22 +9,22 @@
    ================================================================ */
 :root {
   /* Field */
-  --bg: #0d0c0a;
-  --bg-glow: #221d15; /* soft light at the top of the page */
-  --surface: #15130f;
-  --surface-raised: #1c1914;
+  --bg: #070b14;
+  --bg-glow: #0c1424; /* soft light at the top of the page */
+  --surface: #121a2b;
+  --surface-raised: #182238;
 
   /* Text */
-  --ink: #f2ece1;
-  --ink-muted: #a89f90;
-  --line: rgba(242, 236, 225, 0.12);
+  --ink: #f3efe6;
+  --ink-muted: #a3adbd;
+  --line: rgba(243, 239, 230, 0.14);
 
   /* Accent (used sparingly) */
-  --accent: #d9a95b;
-  --accent-hover: #e6b96b;
+  --accent: #ffb46b;
+  --accent-hover: #ffc48a;
   --accent-deep: #6b4e22;
-  --accent-ink: #1a1308; /* text on an accent background */
-  --focus: #f3c77d;
+  --accent-ink: #1d1206; /* text on an accent background */
+  --focus: #ffc48a;
 
   /* The spotlight and the lit object */
   --light: #fff1d2;

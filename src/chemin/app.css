@@ -1,0 +1,3 @@
+/* App-only adjustments to the synced chemin styles (this file is NOT generated). */
+/* The header now carries the main nav: the small Animations button moves below it. */
+.motion-mini { top: 64px; }
