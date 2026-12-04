@@ -46,6 +46,41 @@ for (const w of [360, 390, 1440]) {
   check(errs.length === 0, `${w}: no page error ${errs.join(" | ")}`);
   await p.close();
 }
+// the 5 challenges on the map, at every width: visible, never covering each other, once each everywhere
+const NAMES = ["Copilote Responsable", "Frugal AI", "Data Detective", "IA qu'à demander", "GreenSkill"];
+for (const w of [390, 768, 1440]) {
+  const p = await b.newPage({ viewport: { width: w, height: 900 } });
+  await p.goto(`${base}/`, { waitUntil: "networkidle" }); await p.waitForTimeout(800);
+  const r = await p.evaluate((NAMES) => {
+    const vis = (e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.display !== "none" && s.visibility !== "hidden" && r.width > 8 && r.height > 8; };
+    const labels = [...document.querySelectorAll("#iso-labels a.defi")];
+    const boxes = labels.map((a) => a.getBoundingClientRect());
+    let overlap = 0;
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+      const A = boxes[i], B = boxes[j];
+      if (A.left < B.right - 2 && B.left < A.right - 2 && A.top < B.bottom - 2 && B.top < A.bottom - 2) overlap++;
+    }
+    const key = document.querySelector(".map-key");
+    const where = { map: "#iso-labels", legend: "#defis", banners: "#wings", menu: "nav[aria-label='Navigation principale']" };
+    const counts = NAMES.map((n) => Object.fromEntries(Object.entries(where).map(([k, s]) => [k, document.querySelector(s).textContent.split(n).length - 1])));
+    return { labels: labels.length, allVisible: labels.every(vis), overlap, keyShown: !!key && vis(key), keyText: key?.textContent || "", tilesAccent: document.querySelectorAll(".tile.challenge").length, counts };
+  }, NAMES);
+  check(r.labels === 4 && r.allVisible && r.tilesAccent === 4, `${w}: 4 challenge wings on the map, accent tiles, all visible`);
+  check(r.overlap === 0, `${w}: no challenge label covers another (${r.overlap})`);
+  const named = (txt) => NAMES.every((n) => txt.includes(n));
+  check(r.keyShown && named(r.keyText), `${w}: every challenge name readable at the map (pins + key under the map)`);
+  check(r.counts.every((c) => c.map === 1 && c.legend >= 1 && c.banners >= 1 && c.menu >= 1), `${w}: each challenge on map, legend, wing banner and menu ${JSON.stringify(r.counts.map((c) => Object.values(c).join("/")))}`);
+  await p.close();
+}
+// desktop CLS during load (PageSpeed measured 0.32 on .map-text before)
+{
+  const p = await b.newPage({ viewport: { width: 1350, height: 940 } });
+  await p.addInitScript(() => { window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); });
+  await p.goto(`${base}/`, { waitUntil: "networkidle" }); await p.waitForTimeout(2500);
+  const cls = await p.evaluate(() => window.__cls);
+  check(cls < 0.02, `1350: CLS during load ${cls.toFixed(4)} < 0.02`);
+  await p.close();
+}
 // narrow then wide: the page must shrink back
 const p = await b.newPage({ viewport: { width: 390, height: 800 } });
 await p.goto(`${base}/`, { waitUntil: "networkidle" }); await p.waitForTimeout(800);

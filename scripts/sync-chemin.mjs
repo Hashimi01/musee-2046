@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, existsSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { transform } from "esbuild";
 
 const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const proto = resolve(process.argv[2] || join(app, "../../inspiration/musee-2046/prototype"));
@@ -42,7 +43,10 @@ const config = `window.GUIDE_ENDPOINT = "/api/guide";\nwindow.GUIDE_HOW_HREF = "
 const absolute = (js) => js
   .replaceAll('"file": "img/', '"file": "/promenade/img/').replaceAll('src="../promenade/${im.file}"', 'src="${im.file}"')
   .replaceAll('"file": "env/', '"file": "/env/').replaceAll('file: "futur/web/', 'file: "/futur/web/');
-out("public/chemin.js", banner + config + parts.map((p) => `/* ---- ${p.slice(proto.length + 1).replaceAll("\\", "/")} ---- */\n${absolute(read(p))}\n;`).join("\n"));
+// Minified with esbuild (already in the toolchain); the readable sources are the prototype files above.
+const bundle = config + parts.map((p) => `/* ---- ${p.slice(proto.length + 1).replaceAll("\\", "/")} ---- */\n${absolute(read(p))}\n;`).join("\n");
+const { code } = await transform(bundle, { minify: true, target: "es2020", charset: "utf8", legalComments: "none" });
+out("public/chemin.js", banner + code);
 
 const n = copyDir(join(proto, "promenade/img"), "public/promenade/img")
   + copyDir(join(route, "env"), "public/env")
