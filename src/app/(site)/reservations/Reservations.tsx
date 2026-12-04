@@ -4,7 +4,7 @@
 // Data Detective in a clearly marked secondary panel, collapsed by default; after a booking, «Continuer la
 // visite» and «Retour au plan». UI kit primitives, lucide icons, no emoji.
 import Link from 'next/link';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Bot, Check, Minus, Plus, RotateCcw, Search, Ticket } from 'lucide-react';
 import { Button, Card, Field, Notice, PageHeader } from '@/components/ui';
 import { AnimatedNumber } from '@/components/shared/AnimatedNumber';
@@ -20,6 +20,22 @@ const personnes = (n: number) => plural(n, 'personne', 'personnes');
 
 type Done = { ref: string; visitor: string; places: number; slot: Slot };
 
+/** Roving tabindex for a radiogroup of buttons: one Tab stop per group, arrow keys move and select. */
+function onRadioKeys(ev: KeyboardEvent<HTMLDivElement>) {
+  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
+  if (!step) return;
+  const radios = [...ev.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)')];
+  const i = radios.indexOf(document.activeElement as HTMLButtonElement);
+  if (i < 0 || radios.length === 0) return;
+  ev.preventDefault();
+  const next = radios[(i + step + radios.length) % radios.length];
+  next.focus();
+  next.click();
+}
+
+/** Demo data are shared: after this long with no new booking or decision, they go back to the original state. */
+const IDLE_RESET_MS = 15 * 60_000;
+
 /** The booking itself: one visit, one slot, a number of people, a first name; then a recap, then confirm. */
 function Booking() {
   const { bookings, decisions } = useStore();
@@ -34,7 +50,9 @@ function Booking() {
   const [done, setDone] = useState<Done | null>(null);
 
   const tourSlots = allSlots.filter((x) => x.tourId === tourId);
-  const slot = tourSlots.find((x) => x.id === slotId);
+  // round 2: the first free slot is preselected until the visitor picks one
+  const firstFree = tourSlots.find((x) => slotView(x, bookings, decisions).displayedFree > 0);
+  const slot = tourSlots.find((x) => x.id === slotId) ?? firstFree;
   const v = slot ? slotView(slot, bookings, decisions) : null;
   const max = v ? Math.max(0, Math.min(MAX_PLACES_PER_BOOKING, v.displayedFree)) : MAX_PLACES_PER_BOOKING;
   const n = Math.min(places, Math.max(max, 1));
@@ -83,9 +101,10 @@ function Booking() {
 
           <fieldset className={s.plain}>
             <legend><span className={s.stepNum} aria-hidden="true">1</span> Choisir une visite</legend>
-            <div className={s.choices} role="radiogroup" aria-label="Visite">
+            <div className={s.choices} role="radiogroup" aria-label="Visite" onKeyDown={onRadioKeys}>
               {bookableTours.map((t) => (
-                <button key={t.id} type="button" role="radio" aria-checked={t.id === tourId} className={s.option} onClick={() => pickTour(t.id)}>
+                <button key={t.id} type="button" role="radio" aria-checked={t.id === tourId} tabIndex={t.id === tourId ? 0 : -1}
+                  className={s.option} onClick={() => pickTour(t.id)}>
                   <b>{t.title}</b>
                   <span>{t.duration} · {t.audience}</span>
                 </button>
@@ -95,12 +114,13 @@ function Booking() {
 
           <fieldset className={s.plain}>
             <legend><span className={s.stepNum} aria-hidden="true">2</span> Jour et heure</legend>
-            <div className={s.choices} role="radiogroup" aria-label="Jour et heure">
+            <div className={s.choices} role="radiogroup" aria-label="Jour et heure" onKeyDown={onRadioKeys}>
               {tourSlots.map((x) => {
                 const xv = slotView(x, bookings, decisions);
                 const full = xv.displayedFree <= 0;
+                const on = x.id === slot?.id;
                 return (
-                  <button key={x.id} type="button" role="radio" aria-checked={x.id === slotId} disabled={full} className={s.option}
+                  <button key={x.id} type="button" role="radio" aria-checked={on} tabIndex={on ? 0 : -1} disabled={full} className={s.option}
                     onClick={() => { setSlotId(x.id); setErr(''); }}>
                     <b>{x.label}</b>
                     <span>{full ? 'Complet' : `${xv.displayedFree} places libres`}</span>
@@ -124,9 +144,10 @@ function Booking() {
             aria-invalid={!!err && !name.trim()} />
 
           {err && <p className={s.error} role="alert">{err}</p>}
+          {slot && online && <p className={s.note} aria-live="polite">Votre choix : {tour?.title}, {slot.label} · {personnes(n)}</p>}
           <div>
-            <Button type="submit" disabled={!online || (!!slot && max === 0)}>
-              {!online ? 'Indisponible hors ligne' : slot ? `Réserver ${slot.label} · ${personnes(n)}` : 'Choisissez un jour et une heure'}
+            <Button type="submit" disabled={!online || !slot || max === 0}>
+              {!online ? 'Indisponible hors ligne' : slot ? 'Continuer vers le récapitulatif' : 'Aucun créneau libre pour cette visite'}
             </Button>
           </div>
         </form>
@@ -189,9 +210,22 @@ function SlotCheck({ slot }: { slot: Slot }) {
 export default function Reservations() {
   const { bookings, decisions, sync } = useStore();
   const [resetMsg, setResetMsg] = useState('');
+  const [autoMsg, setAutoMsg] = useState('');
   const { online } = useOffline();
   useEffect(() => { startSync(); startNetworkStatus(); }, []);
   const demo = slotView(allSlots.find((x) => x.id === DEMO_SLOT_ID)!, bookings, decisions);
+  // Automatic reset of the shared demo data: once the data are known (sync settled), if nothing new was
+  // booked or decided for IDLE_RESET_MS, restore the original data. An active tester is never wiped mid-test.
+  useEffect(() => {
+    if (sync === 'connecting' || (bookings.length === 0 && decisions.length === 0)) return;
+    const stamps = [...bookings.map((b) => Date.parse(b.createdAt)), ...decisions.map((d) => Date.parse(d.at))].filter(Number.isFinite);
+    const latest = stamps.length ? Math.max(...stamps) : 0;
+    const t = window.setTimeout(() => {
+      actions.resetDemo();
+      setAutoMsg('Données de démonstration remises à zéro automatiquement (15 min sans activité).');
+    }, Math.max(0, latest + IDLE_RESET_MS - Date.now()));
+    return () => clearTimeout(t);
+  }, [sync, bookings, decisions]);
   // a link to /reservations#S-… (from the verifier) opens the jury panel
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -208,6 +242,11 @@ export default function Reservations() {
             La réservation a besoin d’Internet : rien n’est mis en attente ni envoyé plus tard. Le <Link href="/assistant">guide du musée</Link> reste disponible sans connexion.
           </Notice>
         )}
+
+        <Notice title="Données de démonstration partagées — les réservations de test modifient les places.">
+          Elles reviennent automatiquement à leur état d’origine après 15 minutes sans nouvelle réservation.
+          {autoMsg && <> {autoMsg}</>}
+        </Notice>
 
         <Booking />
 
