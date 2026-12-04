@@ -6,13 +6,13 @@
  * - autres fichiers du site : cache d'abord pour le précache, sinon « stale-while-revalidate »
  * - JAMAIS en cache (réseau seul) : /api/*, /voix/* (MP3 lus à la demande, requêtes Range 206), /mcp, /ia, le contrôle Data Detective (/verifier, /reservations/…/verifier)
  * Aucune question posée à l'assistant ne passe par ici : il calcule tout dans la page. */
-const VERSION = '27c0e5c916f3';
+const VERSION = '6ff15dd463bd';
 const SHELL = ['/assistant', '/kb/index.json', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 const CACHE = `musee-${VERSION}`;
 const RUNTIME = 'musee-runtime';
 const META = '/__sw-precache-list';
 
-const NETWORK_ONLY = [/^\/api\//, /^\/mcp(\/|$)/, /^\/ia(\/|$)/, /^\/verifier(\/|$)/, /^\/reservations\/[^/]+\/verifier/, /^\/sw\.js$/];
+const NETWORK_ONLY = [/^\/api\//, /^\/voix\//, /^\/mcp(\/|$)/, /^\/ia(\/|$)/, /^\/verifier(\/|$)/, /^\/reservations\/[^/]+\/verifier/, /^\/sw\.js$/];
 
 /** Les fichiers /_next/static que charge une page (scripts, CSS, polices citées dans le CSS). */
 async function assetsOf(html) {

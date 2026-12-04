@@ -12,7 +12,7 @@ const CACHE = `musee-${VERSION}`;
 const RUNTIME = 'musee-runtime';
 const META = '/__sw-precache-list';
 
-const NETWORK_ONLY = [/^\/api\//, /^\/mcp(\/|$)/, /^\/ia(\/|$)/, /^\/verifier(\/|$)/, /^\/reservations\/[^/]+\/verifier/, /^\/sw\.js$/];
+const NETWORK_ONLY = [/^\/api\//, /^\/voix\//, /^\/mcp(\/|$)/, /^\/ia(\/|$)/, /^\/verifier(\/|$)/, /^\/reservations\/[^/]+\/verifier/, /^\/sw\.js$/];
 
 /** Les fichiers /_next/static que charge une page (scripts, CSS, polices citées dans le CSS). */
 async function assetsOf(html) {
