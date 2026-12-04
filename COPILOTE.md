@@ -17,7 +17,7 @@ Le Musée 2046 est un musée en ligne : un chemin à parcourir, des œuvres de 1
 | Endroit | Ce qu’on voit |
 |---|---|
 | **Page d’accueil**, premier écran | Le guide, le choix de l’œuvre (3 boutons) et le lien « Comment ça marche ? » |
-| Accueil du chemin, et devant chaque œuvre | Le même guide, branché sur l’œuvre regardée |
+| Accueil du chemin, et chaque page d’œuvre `/oeuvre/[id]` | Le même guide, branché sur l’œuvre regardée, présenté comme son cartel (papier) ; Échap sur un champ vide ramène à la salle |
 | **`/copilote`** | La page « Comment marche notre copilote ? » : modèle, données envoyées, appels IA par usage, limites connues, 3 exemples |
 
 ## Tester en 1 minute (jury)
