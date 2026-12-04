@@ -1,4 +1,5 @@
 import { WINGS } from "@/chemin/wings";
+import { MessageCircleQuestion } from "lucide-react";
 import s from "./MainNav.module.css";
 
 // On every page: the plan, every room by name, our challenges, help. Desktop: inline. Mobile: one «Menu».
@@ -44,18 +45,28 @@ export function MainNav({ home, current }: { home?: boolean; current?: string })
       </ul>
     </div>
   );
+  // Copilote Responsable: on the walk it opens the guide in front of the current work (or the home guide);
+  // elsewhere it goes back to the home guide (chemin.js handles #demander).
+  const ask = (
+    <a className={s.ask} href={`${base}#demander`} data-ask-guide aria-label="Demander au guide (Copilote Responsable)">
+      <MessageCircleQuestion size={18} aria-hidden="true" />
+      <span className={s.askText}>Demander au guide</span>
+    </a>
+  );
   return (
     <nav className={s.nav} aria-label="Navigation principale">
       <ul className={s.inline}>
         <li>
-          <a href={`${base}#carte`}>Plan</a>
-        </li>
-        <li>
           <details className={s.dd}>
-            <summary>Toutes les salles</summary>
-            <div className={s.pop}>{rooms}</div>
+            <summary>Plan</summary>
+            <div className={s.pop}>
+              <a className={s.top} href={`${base}#carte`}>Voir le plan du musée</a>
+              <p className={s.label}>Toutes les salles</p>
+              {rooms}
+            </div>
           </details>
         </li>
+        <li>{ask}</li>
         <li>
           <a href={`${base}#defis`}>Nos défis</a>
         </li>
@@ -66,6 +77,7 @@ export function MainNav({ home, current }: { home?: boolean; current?: string })
           </details>
         </li>
       </ul>
+      <span className={s.mobile}>{ask}</span>
       <details className={`${s.dd} ${s.mobile}`}>
         <summary>Menu</summary>
         <div className={s.pop}>

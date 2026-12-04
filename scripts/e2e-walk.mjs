@@ -72,6 +72,26 @@ for (const w of [390, 768, 1440]) {
   check(r.counts.every((c) => c.map === 1 && c.legend >= 1 && c.banners >= 1 && c.menu >= 1), `${w}: each challenge on map, legend, wing banner and menu ${JSON.stringify(r.counts.map((c) => Object.values(c).join("/")))}`);
   await p.close();
 }
+// «Demander au guide» in the header: visible at every width; home guide on the plan, the work's guide on the walk
+for (const w of [360, 390, 1440]) {
+  const p = await b.newPage({ viewport: { width: w, height: w < 800 ? 800 : 900 } });
+  await p.goto(`${base}/`, { waitUntil: "networkidle" }); await p.waitForTimeout(800);
+  const ask = p.locator("header a[data-ask-guide]:visible").first();
+  check(await ask.isVisible(), `${w}: «Demander au guide» visible in the header`);
+  await ask.click(); await p.waitForTimeout(900);
+  check(await p.evaluate(() => !!document.activeElement?.closest("#home-guide")), `${w}: on the plan it focuses the home guide`);
+  await p.evaluate(() => document.querySelector('.work[data-id="crispr"]').scrollIntoView({ block: "center" })); await p.waitForTimeout(700);
+  await ask.click(); await p.waitForTimeout(900);
+  check(await p.evaluate(() => !!document.querySelector(".sheet") && !!document.activeElement?.closest(".sheet .guide-slot")), `${w}: on the walk it opens the guide in front of the work`);
+  await p.close();
+}
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 800 } });
+  await p.goto(`${base}/mcp`, { waitUntil: "networkidle" });
+  await p.locator("header a[data-ask-guide]:visible").first().click(); await p.waitForURL((u) => u.pathname === "/"); await p.waitForTimeout(1500);
+  check(await p.evaluate(() => !!document.activeElement?.closest("#home-guide")), "390: from /mcp it leads to the home guide");
+  await p.close();
+}
 // desktop CLS during load (PageSpeed measured 0.32 on .map-text before)
 {
   const p = await b.newPage({ viewport: { width: 1350, height: 940 } });
