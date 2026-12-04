@@ -303,7 +303,7 @@ export function createEngine(kb: KbIndex) {
       const specific = qTokens.filter((t) => !BOOKING_WORDS.has(t));
       const r = specific.length ? retrieve(specific) : null;
       const tourHit = r?.scored.find((s) => s.doc.type === 'tour' && s.coverage >= 0.5 && s.bm >= 2);
-      const pick = tourHit ? [tourHit.doc] : kb.docs.filter((d) => d.type === 'tour');
+      const pick = tourHit ? [tourHit.doc] : kb.docs.filter((d) => d.type === 'tour').sort((a, b) => (b.meta.slots?.length ?? 0) - (a.meta.slots?.length ?? 0)); // port : d'abord les visites qui ont des créneaux
       const items = pick.slice(0, simple ? 2 : 3).map((d) => ({ ...itemOf(d, L, simple), ...(d.meta.slots?.length ? { detail: T.slots(d.meta.slots.map((s) => s.label).join(', ')) } : {}) })); // port : pas de « Créneaux : » vide
       return done({
         intent,
