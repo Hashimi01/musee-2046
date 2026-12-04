@@ -96,7 +96,7 @@ h1, h2 { font-family: var(--nf-display), "Instrument Serif", serif; font-weight:
   background: radial-gradient(60% 50% at 75% 45%, color-mix(in srgb, var(--r0) 16%, transparent), transparent 70%), radial-gradient(40% 40% at 10% 90%, color-mix(in srgb, var(--r1) 12%, transparent), transparent 70%), var(--bg); }
 .map-text { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 /* the Copilote guide, on the first screen */
-.home-guide { position: relative; z-index: 3; width: min(100%, 30rem); padding: 18px 20px 16px; border-radius: 20px; border: 1.5px solid var(--chip-line); background: linear-gradient(var(--chip), var(--chip)), var(--surface); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25); min-height: 258px; /* reserved: the guide is drawn by script, nothing may jump (CLS) */ }
+.home-guide { position: relative; z-index: 3; width: min(100%, 30rem); padding: 18px 20px 16px; border-radius: 20px; border: 1.5px solid var(--chip-line); background: linear-gradient(var(--chip), var(--chip)), var(--surface); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25); min-height: 350px; /* reserved: the guide is drawn by script, nothing may jump (CLS) */ }
 .hg-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
 .hg-top .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
 .hg-top .tag svg { width: 13px; height: 13px; }
@@ -248,7 +248,7 @@ html.sheet-open { overflow: hidden; }
   .map-text { display: contents; }
   .map-text > .chip, .map-text > p { display: none; }
   .map h1 { order: 1; font-size: 34px; }
-  .home-guide { order: 3; width: 100%; padding: 14px 16px 12px; min-height: max(250px, calc(392px - 18vw)); }
+  .home-guide { order: 3; width: 100%; padding: 14px 16px 12px; min-height: max(358px, calc(500px - 18vw)); }
   .hg-t { font-size: 22px; margin-bottom: 8px; }
   .hg-wing { display: none; }
   .iso { order: 4; height: 270px; margin: -6px -16px 0 -40px; }
@@ -256,8 +256,8 @@ html.sheet-open { overflow: hidden; }
   .defis { order: 5; }
   .ephemere { order: 6; }
   .plan { transform: rotateX(56deg) rotateZ(-40deg) scale(0.6); }
-  .iso-labels a { font-size: 0; padding: 5px 8px; gap: 0; }
-  .iso-labels a small { font-size: 10px; }
+  .iso-labels a { font-size: 11px; padding: 5px 8px; gap: 0; }
+  .iso-labels a small { display: none; }
   .env { height: 100vh; }
   .wing-text { min-height: 80vh; padding: 96px 20px 32px 48px; }
   .wing-text h2 { font-size: 46px; }
@@ -308,5 +308,15 @@ html.sheet-open { overflow: hidden; }
   .tools { width: 100%; }
   .where .mm { grid-template: repeat(3, 6px) / repeat(3, 6px); padding: 4px; }
 }
+/* Guide on the home: three micro-steps */
+.hg-steps { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 12px; padding: 0; list-style: none; counter-reset: s; font-size: 13px; color: var(--muted); }
+.hg-steps li { counter-increment: s; }
+.hg-steps li::before { content: counter(s) ". "; font-weight: 700; color: var(--accent); }
+/* Work page: back to the plan too */
+
+.sheet-bar .plan-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 820px) { .sheet-bar .count { display: none; } .sheet-bar .plan-link { margin-right: auto; padding: 0 6px; font-size: 13px; } }
+.sheet-bar .plan-link .short { display: none; }
+@media (max-width: 820px) { .sheet-bar .plan-link .long { display: none; } .sheet-bar .plan-link .short { display: inline; } }
 
 :root { --font-display: var(--nf-display), "Instrument Serif", serif; --font-sans: var(--nf-body), Inter, system-ui, sans-serif; }

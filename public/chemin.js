@@ -621,7 +621,7 @@ window.FUTUR = {
         <label class="ag__sr" for="${id}-q">${ctx.label ? esc(ctx.label) : `Votre question sur ${esc(ex.title)}`}</label>
         <input class="ag__input" id="${id}-q" type="text" maxlength="300" autocomplete="off" enterkeyhint="send"
           placeholder="Pourquoi est-ce important${NB}?" aria-describedby="${id}-h">
-        <button class="ag__send" type="submit" aria-label="Demander au guide" disabled>
+        <button class="ag__send" type="submit" ${compact ? "" : `aria-label="Demander au guide"`} disabled>${compact ? `<span class="ag__send-t">Poser la question</span>` : ""}
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </form>
@@ -798,30 +798,38 @@ window.FUTUR = {
     coulisses: "Les coulisses. Un musée en ligne consomme de l'énergie. GreenSkill a repéré le code qui gaspillait, l'a corrigé, puis a mesuré le gain : la page est devenue cent cinquante-sept fois plus légère.",
   };
   const WINGS = [
-    { id: "billetterie", kind: "tool", map: "Billetterie", mapSmall: "Entrée",
+    { id: "billetterie", kind: "tool", map: "Billetterie", mapSmall: "Salle 1",
       defi: { name: "Data Detective", text: "Chaque chiffre affiché, comme les places restantes, se vérifie : d'où il vient, quand il a été mesuré, s'il est fiable.", links: [] },
       h: ["Votre", "<em>billet</em>."], sub: `Choisissez un créneau. Chaque nombre de places a son bouton «${NBSP}Vérifier ce chiffre${NBSP}».`,
       tools: [{ href: "/reservations", icon: "ticket", label: "Réserver un créneau", text: "Les visites du jour, places en direct." },
         { href: "/reservations", icon: "search", label: "Vérifier ce chiffre", text: "Le détective montre la source de chaque nombre." }] },
-    { id: "accueil", kind: "guide", map: "Le Guide", mapSmall: "Accueil",
+    { id: "accueil", kind: "guide", map: "Le Guide", mapSmall: "Salle 2",
       defi: { name: "Copilote Responsable", text: "Un audioguide IA qui répond seulement à partir du cartel de l'œuvre, dit quand il n'est pas sûr et refuse d'inventer.", links: [] }, h: ["Un guide", "qui <em>répond</em>."], sub: "Devant chaque œuvre, posez-lui votre question. Il explique, et dit quand il n'est pas sûr.",
       tools: [{ href: "/assistant", icon: "message", label: "Questions sur le musée, hors ligne", text: "Horaires, accès, salles : une IA frugale, même sans réseau." },
         { href: window.GUIDE_HOW_HREF || "/copilote", icon: "info", label: "Comment marche le guide ?", text: "Ses sources, ses limites, ce qu'il refuse." }] },
     ...rooms.map((r) => ({ id: r.id, kind: "room", map: r.title, h: HEAD[r.id] || [r.title, ""], sub: r.tagline, works: byRoom(r.id) })),
-    { id: "machines", kind: "tool", map: "Machines", mapSmall: "Les IA",
-      defi: { name: "Musée MCP", text: "Les IA aussi visitent : un serveur MCP leur permet de chercher une œuvre, lire un cartel et réserver. Chaque appel s'affiche en direct.", links: [] },
+    { id: "machines", kind: "tool", map: "Salle des machines", mapSmall: "Salle 8",
+      defi: { name: "IA qu'à demander", text: "Les IA aussi visitent : un serveur MCP leur permet de chercher une œuvre, lire un cartel et réserver. Chaque appel s'affiche en direct.", links: [] },
       h: ["La salle", "des <em>machines</em>."], sub: "Ici, ce sont les IA qui visitent. Regardez leurs appels arriver, un par un.",
       tools: [{ href: "/mcp", icon: "server", label: "Voir le journal en direct", text: "Chaque appel d'une IA, à la seconde." },
         { href: "/mcp", icon: "plug", label: "Connecter votre IA", text: "L'adresse et les outils, prêts à copier." }] },
-    { id: "coulisses", kind: "room", map: "Coulisses", mapSmall: "Sobriété",
+    { id: "coulisses", kind: "room", map: "Coulisses", mapSmall: "Salle 9",
       defi: { name: "GreenSkill", text: "Une compétence IA qui repère le code qui gaspille l'énergie, le corrige, puis mesure le gain avant et après.", links: [{ href: GS_REPORT, label: "Voir le rapport GreenSkill" }, { href: GS_URL, label: "Installer GreenSkill" }] }, h: ["Un musée", "<em>léger</em>."], sub: "GreenSkill a trouvé et corrigé ce qui gaspillait. Voici les preuves, mesurées.", works: GS },
   ];
   const NW = WINGS.length, VISIT_MIN = 5;
   WINGS.forEach((w, i) => {
     w.n = i + 1; w.challenge = !!w.defi; w.voix = VOIX[w.id] || "";
     w.mapSmall = w.mapSmall || `Salle ${w.n}`;
-    w.chip = w.id === "coulisses" ? "Coulisses · sobriété" : w.defi ? `${w.mapSmall} · ${w.map}` : `Salle ${w.n} sur ${NW} · ${w.map}`;
+    w.chip = `Salle ${w.n} sur ${NW} · ${w.id === "coulisses" ? "Coulisses · sobriété" : w.map}`;
   });
+  // Our 5 challenges, each a place on the walk
+  const DEFIS = [
+    { wing: "accueil", name: "Copilote Responsable", text: WINGS[1].defi.text, links: [{ href: window.GUIDE_HOW_HREF || "/copilote", label: "Comment marche le guide ?", own: true }] },
+    { wing: "accueil", name: "Frugal AI", text: "Un assistant qui répond aux questions sur le musée sans réseau : un petit index local, aucune requête pour répondre.", links: [{ href: "/assistant", label: "Questions sur le musée, hors ligne", own: true }] },
+    { wing: "billetterie", name: "Data Detective", text: WINGS[0].defi.text, links: [{ href: "/reservations", label: "Réserver et vérifier un chiffre", own: true }] },
+    { wing: "machines", name: "IA qu'à demander", text: WINGS.find((w) => w.id === "machines").defi.text, links: [{ href: "/mcp", label: "Voir le journal des IA", own: true }] },
+    { wing: "coulisses", name: "GreenSkill", text: WINGS.find((w) => w.id === "coulisses").defi.text, links: WINGS.find((w) => w.id === "coulisses").defi.links },
+  ];
   const minLeft = (n) => Math.max(1, Math.ceil((VISIT_MIN * (NW - n + 1)) / NW));
   const order = WINGS.flatMap((w) => w.works || []);
   const nWorks = order.filter((e) => !e.gs).length;
@@ -842,7 +850,7 @@ window.FUTUR = {
   }
 
   // ---------- Build the page ----------
-  const defiLinks = (w) => `<span class="defi-links">${w.defi.links.filter((l) => l.href).map((l) => `<a href="${l.href}" target="_blank" rel="noopener">${esc(l.label)} ${icon("arrowRight", 2)}</a>`).join("")}</span>`;
+  const defiLinks = (w) => `<span class="defi-links">${(w.defi || w).links.filter((l) => l.href).map((l) => `<a href="${l.href}"${l.own ? ` data-return="${w.wing || w.id}"` : ' target="_blank" rel="noopener"'}>${esc(l.label)} ${icon("arrowRight", 2)}</a>`).join("")}</span>`;
   function workItem(ex) {
     const a = art(ex);
     return `<li class="work" data-id="${ex.id}" id="o-${ex.id}">
@@ -891,8 +899,9 @@ window.FUTUR = {
   // ---------- First screen: the Copilote guide, next to the map (official item: on the home page) ----------
   const FEATURED = [["crispr", "Les ciseaux du vivant"], ["curiosity", "Curiosity sur Mars"], ["trou-noir", "Le trou noir"]];
   const hg = $("home-guide");
-  if (hg) hg.innerHTML = `<div class="hg-top"><span class="tag">${icon("flag", 2)}Défi · Copilote Responsable</span><a class="hg-wing" href="${wingHref("accueil")}">L'aile du guide ${icon(MULTI ? "arrowRight" : "arrowDown", 2)}</a></div>
+  if (hg) hg.innerHTML = `<div class="hg-top"><span class="tag">${icon("flag", 2)}Défi · Copilote Responsable</span></div>
     <h2 class="hg-t" id="t-hg">Posez une question au guide</h2>
+    <ol class="hg-steps"><li>Choisissez une œuvre</li><li>Écrivez</li><li>Poser la question</li></ol>
     <div class="hg-picks" role="radiogroup" aria-label="L'œuvre dont le guide vous parle">${FEATURED.map(([id, t], i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-id="${id}">${esc(t)}</button>`).join("")}</div>
     <div class="hg-mount"></div>`;
   let hgClean = null;
@@ -916,10 +925,10 @@ window.FUTUR = {
   if (plan) plan.innerHTML = WINGS.map((w) => `<div class="tile${w.challenge ? " challenge" : ""}" data-w="${w.id}" style="left:${POS[w.id][0] * CELL + 8}px;top:${POS[w.id][1] * CELL + 8}px;width:${SZ}px;height:${SZ}px"></div>`).join("")
     + `<svg viewBox="0 0 420 420" aria-hidden="true"><path class="mini" d="M${WINGS.map((w) => ctr(w.id).join(" ")).join(" L")}"/></svg>`;
   if (isoLabels) isoLabels.innerHTML = WINGS.map((w) => w.defi
-    ? `<a class="defi" href="${wingHref(w.id)}" data-w="${w.id}"><small>${icon("flag", 2)}Défi · ${esc(w.map)}</small>${esc(w.defi.name)}</a>`
+    ? `<a class="defi" href="${wingHref(w.id)}" data-w="${w.id}"><small>${icon("flag", 2)}Défi · ${esc(w.defi.name)}</small>${esc(w.map)}</a>`
     : `<a href="${wingHref(w.id)}" data-w="${w.id}"><small>${esc(w.mapSmall)}</small>${esc(w.map)}</a>`).join("");
   if ($("ephemere")) $("ephemere").innerHTML = `<span class="tag">Exposition éphémère</span><b>${EPH.title}</b><span>Cinq œuvres venues de 2034 à 2046, une dans chaque salle. Ces souvenirs s'effacent : l'exposition ferme le ${EPH.until}.</span>`;
-  if ($("defis")) $("defis").innerHTML = `<h2 id="t-defis">${icon("flag", 2)}Nos défis</h2><ul>${WINGS.filter((w) => w.defi).map((w) => `<li><a href="${wingHref(w.id)}"><b>${esc(w.defi.name)}</b><span>${esc(w.defi.text)}</span><i>Aller à l'aile «${NBSP}${esc(w.chip)}${NBSP}» ${icon(MULTI ? "arrowRight" : "arrowDown", 2)}</i></a>${defiLinks(w)}</li>`).join("")}</ul>`;
+  if ($("defis")) $("defis").innerHTML = `<h2 id="t-defis">${icon("flag", 2)}Nos ${DEFIS.length} défis</h2><ul>${DEFIS.map((d) => { const w = WINGS.find((x) => x.id === d.wing); return `<li><a href="${wingHref(w.id)}"><b>${esc(d.name)}</b><span>${esc(d.text)}</span><i>Salle ${w.n} · ${esc(w.map)} ${icon(MULTI ? "arrowRight" : "arrowDown", 2)}</i></a>${defiLinks(d)}</li>`; }).join("")}</ul>`;
   function placeLabels() { // reads first, writes after: one layout, not one per tile
     if (!plan) return;
     const box = $("iso").getBoundingClientRect();
@@ -1019,8 +1028,11 @@ window.FUTUR = {
   if (where && !MULTI) {
     where.innerHTML = `<a class="mm" href="#carte" aria-label="Revenir au plan du musée">${WINGS.map((w) => `<i data-w="${w.id}" style="grid-column:${POS[w.id][0] + 1};grid-row:${POS[w.id][1] + 1}"></i>`).join("")}</a><span class="wt" aria-live="polite"></span>`;
     whereText = where.querySelector(".wt");
-    whereText.textContent = `Plan · visite de ${VISIT_MIN} min`;
+    whereText.textContent = `Où suis-je ? Au plan · visite de ${VISIT_MIN} min`;
   }
+  const TITLE0 = document.title;
+  // a link chosen in a menu closes it
+  document.addEventListener("click", (e) => { const a = e.target.closest("details a"); if (a) a.closest("details").open = false; });
   let raf = 0, activeWork = null, lastWing = null;
   function tick() { if (!raf) raf = requestAnimationFrame(frame); }
   function frame() {
@@ -1048,7 +1060,9 @@ window.FUTUR = {
     let w = null; wings.forEach((s, i) => { if (tops[i] <= vh * 0.45) w = s; });
     if (w !== lastWing && whereText) {
       lastWing = w; const def = w && WINGS.find((x) => x.id === w.dataset.wing);
-      whereText.textContent = !def ? `Plan · visite de ${VISIT_MIN} min` : R.mobile ? `Salle ${def.n}/${NW} · ≈ ${minLeft(def.n)} min` : `Salle ${def.n} / ${NW} · ≈ ${minLeft(def.n)} min restantes · ${def.defi ? `Défi · ${def.defi.name}` : def.map}`;
+      whereText.textContent = !def ? `Où suis-je ? Au plan · visite de ${VISIT_MIN} min` : R.mobile ? `Salle ${def.n}/${NW} — ${def.map}` : `Où suis-je ? Salle ${def.n} / ${NW} — ${def.map} · ≈ ${minLeft(def.n)} min restantes`;
+      document.title = def ? `${def.map} · Musée 2046` : TITLE0;
+      document.querySelectorAll("a[data-nav-wing]").forEach((a) => { if (def && a.dataset.navWing === def.id) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
       where.querySelectorAll(".mm i").forEach((c) => { const k = WINGS.find((x) => x.id === c.dataset.w).n; c.className = def && k === def.n ? "on" : def && k < def.n ? "done" : ""; });
     }
     // depth: the room photo moves slower than the works and the text
@@ -1071,6 +1085,8 @@ window.FUTUR = {
   // ---------- Close-up: an opaque sheet, frame + cartel + audioguide ----------
   let sheet = null, cur = -1, cleanupGuide = null, returnFocus = null;
   const speech = "speechSynthesis" in window ? window.speechSynthesis : null;
+  let workAudio = null, workBtn = null;
+  function stopWork() { workBtn = null; if (workAudio) { workAudio.pause(); workAudio = null; } speech?.cancel(); }
   function stage(ex) {
     const a = art(ex), n = order.indexOf(ex) + 1;
     const wing = WINGS.find((w) => w.id === ex.room);
@@ -1084,21 +1100,34 @@ window.FUTUR = {
         <em>${esc(ex.meaning)}</em>
         ${a.creditLong ? `<span class="credit">${a.creditLong}</span>` : ""}
         ${ex.gs && GS_URL ? `<a class="cta" href="${GS_URL}" target="_blank" rel="noopener">Installer GreenSkill</a>` : ""}
-        ${speech ? `<button class="listen" type="button" aria-pressed="false">${icon("volume", 1.8)}<span>Écouter le guide</span></button>` : ""}
+        <button class="listen" type="button" aria-pressed="false">${icon("volume", 1.8)}<span>Écouter le guide</span></button>
       </div>${ex.gs ? "" : `<aside class="guide-slot" aria-label="Audioguide"></aside>`}</div>`;
   }
   function wire(ex, root = sheet, onClose = closeSheet) {
-    cleanupGuide?.(); cleanupGuide = null; speech?.cancel();
+    cleanupGuide?.(); cleanupGuide = null; stopWork();
     const slot = root.querySelector(".guide-slot");
     if (slot && typeof window.mountGuide === "function") cleanupGuide = window.mountGuide(slot, ex, { number: order.indexOf(ex) + 1, onClose }) || null;
+    // «Écouter le guide»: the recorded voice (/voix/oeuvres/<id>.mp3); the browser reads the cartel if it is missing
     const lb = root.querySelector(".listen");
+    const set = (on) => { lb.setAttribute("aria-pressed", String(on)); lb.querySelector("span").textContent = on ? "Arrêter" : "Écouter le guide"; };
     lb?.addEventListener("click", () => {
-      if (lb.getAttribute("aria-pressed") === "true") { speech.cancel(); return; }
-      const u = new SpeechSynthesisUtterance(`${ex.title}. ${ex.gs ? "" : ex.year + "."} ${ex.summary} ${ex.meaning}`);
-      u.lang = "fr-FR"; u.rate = 0.98;
-      u.onend = u.onerror = () => { lb.setAttribute("aria-pressed", "false"); lb.querySelector("span").textContent = "Écouter le guide"; };
-      lb.setAttribute("aria-pressed", "true"); lb.querySelector("span").textContent = "Arrêter";
-      speech.speak(u);
+      if (lb.getAttribute("aria-pressed") === "true") { stopWork(); set(false); return; }
+      set(true);
+      const done = () => { if (workBtn === lb) { workBtn = null; set(false); } };
+      workBtn = lb;
+      const speak = () => {
+        if (workBtn !== lb) return;
+        if (!speech) { done(); return; }
+        const u = new SpeechSynthesisUtterance(`${ex.title}. ${ex.gs ? "" : ex.year + "."} ${ex.summary} ${ex.meaning}`);
+        u.lang = "fr-FR"; u.rate = 0.98; u.onend = u.onerror = done;
+        speech.speak(u);
+      };
+      if (location.protocol === "file:") { speak(); return; }
+      const a = new Audio(`/voix/oeuvres/${ex.id}.mp3`); workAudio = a;
+      const fallback = () => { if (workAudio === a) { workAudio = null; speak(); } };
+      a.addEventListener("ended", () => { if (workAudio === a) { workAudio = null; done(); } });
+      a.addEventListener("error", fallback);
+      a.play().catch(fallback);
     });
     const pv = root.querySelector("button.nav.prev"), nx = root.querySelector("button.nav.next");
     if (pv) pv.disabled = cur === 0; if (nx) nx.disabled = cur === order.length - 1;
@@ -1129,7 +1158,7 @@ window.FUTUR = {
   }
   function closeSheet() {
     if (!sheet) return;
-    cleanupGuide?.(); cleanupGuide = null; speech?.cancel();
+    cleanupGuide?.(); cleanupGuide = null; stopWork();
     const ex = order[cur];
     sheet.remove(); sheet = null; html.classList.remove("sheet-open");
     // you come back in front of the work you were looking at
@@ -1219,6 +1248,7 @@ window.FUTUR = {
       const back = `/#o-${ex.id}`;
       root.innerHTML = `<div class="sheet-bar">
           <a class="back" href="${back}">${icon("arrowLeft", 2)}Revenir à la visite</a>
+          <a class="plan-link" href="/#carte" aria-label="Retour au plan du musée"><span class="long">Retour au plan du musée</span><span class="short" aria-hidden="true">Plan</span></a>
           <span class="count"></span>
           ${prev ? `<a class="nav prev" href="/oeuvre/${prev.id}" aria-label="Œuvre précédente : ${esc(prev.title)}">${icon("arrowLeft", 2)}</a>` : ""}
           ${next ? `<a class="nav next" href="/oeuvre/${next.id}" aria-label="Œuvre suivante : ${esc(next.title)}">${icon("arrowRight", 2)}</a>` : ""}

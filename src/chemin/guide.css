@@ -109,6 +109,11 @@
 /* Compact (home screen, ctx.compact): the host card is the surface; only sub line, field, answer. */
 .ag.ag--compact { padding: 0; border: 0; border-radius: 0; background: transparent; max-width: none; }
 .ag--compact .ag__sub { margin: 0 0 12px; }
+/* Home: the send button says what it does («Poser la question»), beside the field, or under it when narrow. */
+.ag--compact .ag__form { flex-wrap: wrap; gap: 8px; }
+.ag--compact .ag__input { flex: 1 1 100%; padding-inline: 20px; }
+.ag--compact .ag__send { position: static; flex: none; width: auto; min-height: 54px; padding: 0 22px; display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; }
+.ag--compact .ag__send:disabled { opacity: 0.6; }
 .ag--compact .ag__answer:not(:empty) { margin-top: 14px; }
 .ag--compact .ag__reply { padding-top: 14px; }
 
@@ -146,4 +151,5 @@ html[data-motion="off"] .ag, html[data-motion="off"] .ag * { animation: none !im
 @media (max-width: 560px) {
   .ag { --ag-pad: 18px; max-width: none; }
   .ag__try { display: block; width: 100%; text-align: center; }
+  .ag--compact .ag__send { width: 100%; justify-content: center; }
 }

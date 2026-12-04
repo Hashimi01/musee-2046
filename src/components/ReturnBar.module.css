@@ -1,3 +1,19 @@
-.bar { position: sticky; top: var(--header-h, 64px); z-index: 49; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 var(--gutter, 20px); background: color-mix(in srgb, var(--ui-bg) 94%, transparent); border-bottom: 1px solid var(--ui-line); color: var(--ui-accent); font: 600 14px/1.2 var(--ui-body); text-decoration: none; }
-.bar:hover { background: var(--ui-chip); }
-.bar:focus-visible { outline: none; box-shadow: inset var(--ui-focus); }
+.bar { position: sticky; top: var(--header-h, 64px); z-index: 49; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 6px var(--gutter, 20px); background: color-mix(in srgb, var(--ui-bg) 94%, transparent); border-bottom: 1px solid var(--ui-line); font: 500 14px/1.2 var(--ui-body); }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px; color: var(--ui-muted); }
+.crumbs li + li::before { content: "›"; margin-right: 4px; color: var(--ui-muted); }
+.crumbs a { color: var(--ui-muted); text-decoration: underline; text-underline-offset: 3px; }
+.crumbs [aria-current] { color: var(--ui-ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.primary, .secondary { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: var(--ui-r-pill); text-decoration: none; font-weight: 600; }
+.primary { color: var(--ui-accent); background: var(--ui-chip); box-shadow: inset 0 0 0 1px var(--ui-chip-line); }
+.secondary { color: var(--ui-ink); }
+.primary:hover, .secondary:hover { background: var(--ui-chip); }
+.bar a:focus-visible { outline: none; box-shadow: var(--ui-focus); }
+.short { display: none; }
+@media (max-width: 600px) {
+  .bar { position: static; padding-block: 4px; }
+  .actions { width: 100%; flex-wrap: nowrap; justify-content: space-between; }
+  .primary, .secondary { padding: 0 10px; font-size: 13px; }
+  .long { display: none; }
+  .short { display: inline; }
+}

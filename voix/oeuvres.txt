@@ -1,0 +1,86 @@
+# Musée 2046 · «Écouter le guide» devant chaque œuvre, dans l'ordre de la visite.
+# Un fichier par œuvre : public/voix/oeuvres/<id>.mp3 (voix Brian). Sans fichier, le navigateur lit le cartel.
+
+[vaccin-hpv]
+Un vaccin contre un cancer, deux mille six. Un premier vaccin contre le papillomavirus est autorisé : il protège contre les virus responsables de la plupart des cancers du col de l'utérus. Pour la première fois, on prévient un cancer comme on prévient une grippe.
+
+[crispr]
+Les ciseaux du vivant, deux mille douze. Emmanuelle Charpentier et Jennifer Doudna montrent que CRISPR-Cas9 peut couper l'ADN à un endroit choisi. Prix Nobel de chimie en deux mille vingt. Corriger une faute dans le livre du vivant devient un geste précis.
+
+[vaccins-arn]
+Des vaccins en moins d'un an, deux mille vingt. Face à la Covid-19, les premiers vaccins à ARN messager arrivent moins d'un an après l'identification du virus. Des décennies de recherche discrète ont rendu cette vitesse possible.
+
+[vaccin-paludisme]
+Le premier vaccin contre le paludisme, deux mille vingt et un. L'Organisation mondiale de la santé le recommande pour la première fois chez l'enfant. La maladie tue encore des centaines de milliers d'enfants chaque année : un siècle de recherche pour protéger les plus petits.
+
+[paludisme-recul]
+Le paludisme reflue, deux mille trente-huit : un futur imaginé. Vaccins, moustiquaires et diagnostics rapides ont fait reculer la maladie dans de nombreux pays. Ce futur n'est pas écrit : il dépend de ce que nous ferons maintenant.
+
+[curiosity]
+Un laboratoire roule sur Mars, deux mille douze. Le rover Curiosity se pose sur la planète rouge et y trouve la trace d'anciens lacs où la vie aurait pu exister. Une autre planète a peut-être eu, un jour, de l'eau douce comme la nôtre.
+
+[ondes-gravitationnelles]
+Entendre l'Univers vibrer, deux mille quinze. Les détecteurs LIGO captent pour la première fois des ondes gravitationnelles, nées de la fusion de deux trous noirs. Einstein les avait prédites un siècle plus tôt. Nous avons gagné un nouveau sens pour percevoir le cosmos.
+
+[trou-noir]
+La première image d'un trou noir, deux mille dix-neuf. Des radiotélescopes du monde entier, réunis dans l'Event Horizon Telescope, ont travaillé comme un seul œil. Ce qu'aucun télescope ne voyait seul, la Terre entière l'a vu ensemble.
+
+[james-webb]
+Un miroir d'or vers l'aube du temps, deux mille vingt et un. Le télescope spatial James Webb observe des galaxies nées quelques centaines de millions d'années après le Big Bang. Regarder loin, c'est regarder dans le passé.
+
+[pas-sur-mars]
+Des pas humains sur Mars, deux mille quarante-quatre : un futur imaginé. Un équipage international foule le sol martien et y installe une première base de recherche. Chaque visiteur peut décider s'il souhaite ce futur.
+
+[grande-muraille-verte]
+Une muraille verte à travers l'Afrique, deux mille sept. Les pays du Sahel lancent une bande de terres restaurées de Dakar à Djibouti ; son agence panafricaine siège à Nouakchott. Planter un arbre au Sahel, c'est retenir la terre pour les enfants de demain.
+
+[accord-paris]
+Le monde signe pour le climat, deux mille quinze. Presque tous les pays adoptent l'Accord de Paris et s'engagent à limiter le réchauffement bien en dessous de deux degrés. Pour la première fois, presque toute l'humanité se fixe le même cap.
+
+[solaire-abordable]
+Le soleil devient bon marché. Entre deux mille dix et deux mille vingt, le coût de l'électricité solaire baisse d'environ quatre-vingt-cinq pour cent. Un village loin du réseau peut désormais allumer ses lampes avec le ciel.
+
+[couche-ozone]
+La couche d'ozone se répare, deux mille vingt-trois. Les Nations unies confirment sa reconstitution, fruit de l'interdiction mondiale de certains gaz. La preuve qu'une décision commune peut guérir la planète.
+
+[sahel-reverdi]
+Le Sahel reverdi, deux mille quarante : un futur imaginé. Des millions d'hectares restaurés le long de la Grande Muraille Verte nourrissent de nouveau leurs habitants. Un futur à planter aujourd'hui.
+
+[boson-higgs]
+La particule qui donne la masse, deux mille douze. Le CERN annonce la découverte du boson de Higgs, prédit près de cinquante ans plus tôt. Une idée sur le papier, confirmée par des milliers de personnes réunies.
+
+[alphafold]
+La forme des protéines dévoilée, deux mille vingt et un. Le programme AlphaFold prédit leur forme en trois dimensions avec une grande précision, puis des centaines de millions de structures sont offertes en accès libre. Un problème de cinquante ans, résolu pour tous les chercheurs.
+
+[fusion-ignition]
+Allumer une petite étoile, deux mille vingt-deux. Le laboratoire américain NIF obtient pour la première fois plus d'énergie d'une réaction de fusion que l'énergie laser envoyée sur la cible. L'énergie du Soleil, reproduite un instant sur Terre.
+
+[moitie-connectee]
+La moitié de l'humanité en ligne, deux mille dix-huit. Selon l'Union internationale des télécommunications, plus de la moitié de la population mondiale utilise Internet. Une bibliothèque mondiale, ouverte depuis une poche.
+
+[savoir-langues]
+Apprendre dans sa propre langue, deux mille trente-quatre : un futur imaginé. Chaque enfant peut suivre un cours de qualité dans sa langue maternelle, y compris le hassaniya ou le pulaar. Le savoir ne devrait jamais demander de changer de langue.
+
+[microcredit]
+Prêter à ceux que l'on ne voyait pas, deux mille six. Muhammad Yunus et la Grameen Bank reçoivent le prix Nobel de la paix : de petits prêts permettent à des millions de femmes de lancer une activité. La confiance peut être un capital.
+
+[droit-eau]
+L'eau devient un droit, deux mille dix. L'Assemblée générale des Nations unies reconnaît l'accès à l'eau potable et à l'assainissement comme un droit humain. Boire de l'eau propre n'est pas un luxe, c'est un droit.
+
+[malala]
+Une voix pour l'école des filles, deux mille quatorze. À dix-sept ans, Malala Yousafzai reçoit le prix Nobel de la paix pour son combat en faveur de l'éducation des filles. Elle est la plus jeune lauréate de l'histoire. Le courage n'a pas d'âge minimum.
+
+[objectifs-2030]
+Dix-sept objectifs pour tous, deux mille quinze. Les cent quatre-vingt-treize États de l'ONU adoptent les Objectifs de développement durable : éliminer la pauvreté et la faim, protéger la planète d'ici deux mille trente. Une liste de promesses que chacun peut vérifier.
+
+[faim-zero]
+Plus personne n'a faim, deux mille quarante-six : un futur imaginé. L'humanité célèbre une année sans famine nulle part sur Terre. Le dernier objet du musée est une question : que ferons-nous pour qu'il devienne réel ?
+
+[gs-99]
+Une page cent cinquante-sept fois plus légère. Dans les coulisses, une visite de la page galerie pesait trente-cinq mégaoctets. Après les corrections de GreenSkill, elle pèse deux cent vingt-sept kilooctets. Le web le plus propre est celui qu'on n'envoie pas.
+
+[gs-fig]
+Un carré égale deux cent vingt-sept kilooctets. Avant, la même page demandait cent cinquante-sept carrés de données. Après le passage de GreenSkill, un seul suffit. Ce qui ne pèse rien ne coûte rien à la planète.
+
+[gs-tab]
+Avant, après, mesuré. Sur un exemple volontairement gaspilleur, GreenSkill fait passer le script du parcours de quatre-vingts requêtes à deux, et de près de quatre secondes à un dixième de seconde. Il trouve le code gourmand, le corrige, puis le prouve.

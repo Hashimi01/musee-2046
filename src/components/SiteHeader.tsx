@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MainNav } from "@/components/MainNav";
-import { ReturnBar } from "@/components/ReturnBar";
+import { ReturnBar, pageWing } from "@/components/ReturnBar";
 
 /** Sticky header: content scrolls under it; the shadow appears only after scrolling. */
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
+  const [wing, setWing] = useState<string | undefined>();
+  useEffect(() => setWing(pageWing(location.pathname)?.wing), []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
@@ -23,7 +25,7 @@ export function SiteHeader() {
         <span className="brand-mark" aria-hidden="true" />
         <span className="brand-name">Musée 2046</span>
       </Link>
-      <MainNav />
+      <MainNav current={wing} />
     </header>
     <ReturnBar />
     </>
