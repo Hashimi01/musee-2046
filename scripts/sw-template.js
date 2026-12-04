@@ -7,7 +7,7 @@
  * - JAMAIS en cache (réseau seul) : /api/*, /mcp, /ia, le contrôle Data Detective (/verifier, /reservations/…/verifier)
  * Aucune question posée à l'assistant ne passe par ici : il calcule tout dans la page. */
 const VERSION = '__VERSION__';
-const SHELL = ['/assistant', '/kb/index.json'];
+const SHELL = ['/assistant', '/kb/index.json', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 const CACHE = `musee-${VERSION}`;
 const RUNTIME = 'musee-runtime';
 const META = '/__sw-precache-list';
