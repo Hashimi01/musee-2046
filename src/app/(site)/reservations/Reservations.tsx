@@ -1,10 +1,12 @@
 'use client';
-// Ported from vallomar/src/pages/Reservations.tsx: same logic, texts and behaviour. Changes: Next routing,
-// the UI kit's primitives (Card, Button, Field, Notice, Badge), lucide icons instead of emoji, our tours.
+// Réserver (ported from vallomar/src/pages/Reservations.tsx, same store, data and Data Detective logic).
+// Testers' request: booking FIRST (visite → jour → nombre → a button with the context → recap → confirm),
+// Data Detective in a clearly marked secondary panel, collapsed by default; after a booking, «Continuer la
+// visite» and «Retour au plan». UI kit primitives, lucide icons, no emoji.
 import Link from 'next/link';
 import { useEffect, useState, type FormEvent } from 'react';
-import { Bot, RotateCcw, Search, Ticket } from 'lucide-react';
-import { Button, Card, Field, Grid, Notice, PageHeader } from '@/components/ui';
+import { Bot, Check, Minus, Plus, RotateCcw, Search, Ticket } from 'lucide-react';
+import { Button, Card, Field, Notice, PageHeader } from '@/components/ui';
 import { AnimatedNumber } from '@/components/shared/AnimatedNumber';
 import { TrustBadge, plural } from '@/components/shared/Trust';
 import { tours, tourById } from '@/data/tours';
@@ -13,25 +15,150 @@ import { actions, allSlots, slotView, startSync, useStore, MAX_PLACES_PER_BOOKIN
 import { startNetworkStatus, useOffline } from '@/lib/offline';
 import s from './detective.module.css';
 
-/** «Découvrir le parcours»: our tours are the whole walk (home) or one room. */
-export const tourHref = (id: string) => (id.startsWith('salle-') ? `/salles/${id.slice(6)}` : '/');
+const bookableTours = tours.filter((t) => allSlots.some((x) => x.tourId === t.id));
+const personnes = (n: number) => plural(n, 'personne', 'personnes');
 
-function SlotCard({ slot }: { slot: Slot }) {
+type Done = { ref: string; visitor: string; places: number; slot: Slot };
+
+/** The booking itself: one visit, one slot, a number of people, a first name; then a recap, then confirm. */
+function Booking() {
+  const { bookings, decisions } = useStore();
+  const { online } = useOffline();
+  const [tourId, setTourId] = useState(bookableTours[0]?.id ?? '');
+  const [slotId, setSlotId] = useState('');
+  const [places, setPlaces] = useState(1);
+  const [name, setName] = useState('');
+  const [step, setStep] = useState<'choose' | 'recap'>('choose');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const [done, setDone] = useState<Done | null>(null);
+
+  const tourSlots = allSlots.filter((x) => x.tourId === tourId);
+  const slot = tourSlots.find((x) => x.id === slotId);
+  const v = slot ? slotView(slot, bookings, decisions) : null;
+  const max = v ? Math.max(0, Math.min(MAX_PLACES_PER_BOOKING, v.displayedFree)) : MAX_PLACES_PER_BOOKING;
+  const n = Math.min(places, Math.max(max, 1));
+  const tour = tourById(tourId);
+
+  const pickTour = (id: string) => { setTourId(id); setSlotId(''); setErr(''); };
+  const toRecap = (ev: FormEvent) => {
+    ev.preventDefault();
+    if (!slot) { setErr('Choisissez un jour et une heure.'); return; }
+    if (!name.trim()) { setErr('Indiquez un prénom ou un pseudonyme.'); return; }
+    if (n < 1 || n > max) { setErr(`Choisissez entre 1 et ${max} place(s).`); return; }
+    setErr('');
+    setStep('recap');
+  };
+  const confirm = async () => {
+    if (!slot) return;
+    setBusy(true);
+    const out = await actions.addBooking(slot.id, name, n);
+    setBusy(false);
+    if (!out.ok) { setErr(out.error); setStep('choose'); return; }
+    setDone({ ref: out.reservation.id, visitor: out.reservation.visitor, places: n, slot });
+    setName(''); setPlaces(1); setSlotId(''); setStep('choose');
+  };
+
+  if (done) {
+    return (
+      <Card tone="accent" className={s.panel} role="region" aria-labelledby="ok-title">
+        <p className={s.okTitle} id="ok-title" role="status"><Check aria-hidden="true" /> Réservation {done.ref} confirmée</p>
+        <p style={{ margin: 0 }}>
+          {tourById(done.slot.tourId)?.title}, {done.slot.label} : {personnes(done.places)}, au nom de {done.visitor}. Bonne visite !
+        </p>
+        <div className={s.row}>
+          <Button href="/?retour=1#w-billetterie">Continuer la visite</Button>
+          <Button variant="ghost" href="/#carte">Retour au plan</Button>
+          <Button variant="ghost" onClick={() => setDone(null)}>Faire une autre réservation</Button>
+        </div>
+      </Card>
+    );
+  }
+
+  return (
+    <Card tone="accent" role="region" aria-labelledby="book-title">
+      {step === 'choose' ? (
+        <form onSubmit={toRecap} noValidate className={s.panel}>
+          <h2 id="book-title" className={s.slotsTitle}>Réserver une visite</h2>
+
+          <fieldset className={s.plain}>
+            <legend><span className={s.stepNum} aria-hidden="true">1</span> Choisir une visite</legend>
+            <div className={s.choices} role="radiogroup" aria-label="Visite">
+              {bookableTours.map((t) => (
+                <button key={t.id} type="button" role="radio" aria-checked={t.id === tourId} className={s.option} onClick={() => pickTour(t.id)}>
+                  <b>{t.title}</b>
+                  <span>{t.duration} · {t.audience}</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className={s.plain}>
+            <legend><span className={s.stepNum} aria-hidden="true">2</span> Jour et heure</legend>
+            <div className={s.choices} role="radiogroup" aria-label="Jour et heure">
+              {tourSlots.map((x) => {
+                const xv = slotView(x, bookings, decisions);
+                const full = xv.displayedFree <= 0;
+                return (
+                  <button key={x.id} type="button" role="radio" aria-checked={x.id === slotId} disabled={full} className={s.option}
+                    onClick={() => { setSlotId(x.id); setErr(''); }}>
+                    <b>{x.label}</b>
+                    <span>{full ? 'Complet' : `${xv.displayedFree} places libres`}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <fieldset className={s.plain}>
+            <legend><span className={s.stepNum} aria-hidden="true">3</span> Nombre de personnes</legend>
+            <div className={s.stepper}>
+              <Button variant="secondary" aria-label="Une personne de moins" disabled={n <= 1} onClick={() => setPlaces(Math.max(1, n - 1))}><Minus aria-hidden="true" /></Button>
+              <output aria-live="polite" className={s.count}>{personnes(n)}</output>
+              <Button variant="secondary" aria-label="Une personne de plus" disabled={n >= max} onClick={() => setPlaces(Math.min(max, n + 1))}><Plus aria-hidden="true" /></Button>
+              <span className={s.note}>{MAX_PLACES_PER_BOOKING} au plus par réservation</span>
+            </div>
+          </fieldset>
+
+          <Field id="visitor" label="Prénom ou pseudonyme" value={name} onChange={(e) => setName(e.target.value)} maxLength={30} autoComplete="off"
+            aria-invalid={!!err && !name.trim()} />
+
+          {err && <p className={s.error} role="alert">{err}</p>}
+          <div>
+            <Button type="submit" disabled={!online || (!!slot && max === 0)}>
+              {!online ? 'Indisponible hors ligne' : slot ? `Réserver ${slot.label} · ${personnes(n)}` : 'Choisissez un jour et une heure'}
+            </Button>
+          </div>
+        </form>
+      ) : (
+        <div className={s.panel}>
+          <h2 id="book-title" className={s.slotsTitle}>Récapitulatif</h2>
+          <dl className={s.recap}>
+            <div><dt>Visite</dt><dd>{tour?.title}</dd></div>
+            <div><dt>Jour et heure</dt><dd>{slot?.label}</dd></div>
+            <div><dt>Personnes</dt><dd>{personnes(n)}</dd></div>
+            <div><dt>Au nom de</dt><dd>{name.trim()}</dd></div>
+            <div><dt>Prix</dt><dd>Gratuit, sans compte</dd></div>
+          </dl>
+          {err && <p className={s.error} role="alert">{err}</p>}
+          <div className={s.row}>
+            <Button onClick={confirm} disabled={busy || !online}>{busy ? 'Réservation…' : 'Confirmer la réservation'}</Button>
+            <Button variant="ghost" onClick={() => setStep('choose')}>Modifier</Button>
+          </div>
+        </div>
+      )}
+    </Card>
+  );
+}
+
+/** Data Detective, unchanged: each slot's displayed number, its trust badge and the «Vérifier» link. */
+function SlotCheck({ slot }: { slot: Slot }) {
   const { bookings, decisions, lastMcpBookingAt } = useStore();
   const v = slotView(slot, bookings, decisions);
-  const [name, setName] = useState('');
-  const [places, setPlaces] = useState(1);
-  const [msg, setMsg] = useState('');
-  const [err, setErr] = useState('');
-  const [busy, setBusy] = useState(false);
   const [flash, setFlash] = useState(false);
-  const { online } = useOffline();
-  const max = Math.max(0, Math.min(MAX_PLACES_PER_BOOKING, v.displayedFree));
   const tour = tourById(slot.tourId)!;
-  const uid = slot.id;
   const fromAi = bookings.filter((b) => b.slotId === slot.id);
   const lastAi = fromAi.at(-1);
-
   // une réservation arrivée par le serveur MCP fait « pulser » la carte concernée
   useEffect(() => {
     if (!lastMcpBookingAt || !lastAi || Date.now() - Date.parse(lastAi.createdAt) > 15000) return;
@@ -40,60 +167,21 @@ function SlotCard({ slot }: { slot: Slot }) {
     const id = window.setTimeout(() => setFlash(false), 1800);
     return () => { clearTimeout(on); clearTimeout(id); };
   }, [lastMcpBookingAt, lastAi]);
-
-  const submit = async (ev: FormEvent) => {
-    ev.preventDefault();
-    if (!name.trim()) { setErr('Indiquez un prénom ou un pseudonyme.'); setMsg(''); return; }
-    if (places < 1 || places > max) { setErr(`Choisissez entre 1 et ${max} place(s).`); setMsg(''); return; }
-    setBusy(true);
-    const out = await actions.addBooking(slot.id, name, places);
-    setBusy(false);
-    if (!out.ok) { setErr(out.error); setMsg(''); return; }
-    const r = out.reservation;
-    setErr('');
-    setMsg(`Réservation ${r.id} enregistrée : ${plural(places, 'place', 'places')} pour ${r.visitor}. Bonne visite !`);
-    setName('');
-    setPlaces(1);
-  };
-
-  const pct = Math.round((1 - v.displayedFree / slot.capacity) * 100);
   const needsCheck = v.status === 'anomalie' || v.status === 'a-verifier';
-
   return (
-    <Card className={`${s.slot} ${slot.demo === 'duplicate' ? s.demo : ''} ${flash ? s.flash : ''}`} aria-labelledby={`t-${uid}`} id={uid} role="article">
+    <Card className={`${s.slot} ${slot.demo === 'duplicate' ? s.demo : ''} ${flash ? s.flash : ''}`} id={slot.id} role="article" aria-labelledby={`t-${slot.id}`}>
       {slot.demo === 'duplicate' && <p className={s.eyebrow}><Search size={14} aria-hidden="true" /> Créneau de démonstration Data Detective</p>}
-      <h3 id={`t-${uid}`}>{tour.title}, {slot.label}</h3>
-      <p className={s.free} aria-live="polite">
-        <AnimatedNumber value={v.displayedFree} /> <small>places libres sur {slot.capacity}</small>
-      </p>
-      <div className={s.meter} aria-hidden="true"><span style={{ width: `${pct}%` }} /></div>
+      <h3 id={`t-${slot.id}`}>{tour.title}, {slot.label}</h3>
+      <p className={s.free} aria-live="polite"><AnimatedNumber value={v.displayedFree} /> <small>places libres sur {slot.capacity}</small></p>
       <div className={s.row}>
         <TrustBadge v={v} />
         {fromAi.length > 0 && <span className={s.source}><Ticket aria-hidden="true" /> {fromAi.length} nouvelle(s) réservation(s)</span>}
       </div>
-      {v.decision && (
-        <p className={s.note}>Décision {v.decision.id} : <q>{v.decision.reason}</q> ({v.decision.decidedBy})</p>
-      )}
+      {v.decision && <p className={s.note}>Décision {v.decision.id} : <q>{v.decision.reason}</q> ({v.decision.decidedBy})</p>}
       <Button variant={needsCheck ? 'primary' : 'ghost'} href={`/reservations/${slot.id}/verifier`}>
         <Search aria-hidden="true" /> Vérifier ce résultat
         <span className="sr-only"> : {v.displayedFree} places libres, {tour.title}, {slot.label}</span>
       </Button>
-      <form onSubmit={submit} noValidate aria-label={`Réserver : ${tour.title}, ${slot.label}`} className={s.form}>
-        <div className={s.formRow}>
-          <Field id={`n-${uid}`} label="Prénom ou pseudonyme" value={name} onChange={(e) => setName(e.target.value)} maxLength={30} autoComplete="off"
-            aria-invalid={!!err && !name.trim()} />
-          <label className={s.label} htmlFor={`p-${uid}`}>Places
-            <select className={s.select} id={`p-${uid}`} value={places} onChange={(e) => setPlaces(+e.target.value)} disabled={max === 0}>
-              {Array.from({ length: Math.max(max, 1) }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
-            </select>
-          </label>
-        </div>
-        <Button type="submit" disabled={max === 0 || busy || !online}>
-          {!online ? 'Indisponible hors ligne' : max === 0 ? 'Complet' : busy ? 'Réservation…' : 'Réserver'}
-        </Button>
-        {err && <p className={s.error} id={`e-${uid}`} role="alert">{err}</p>}
-        {msg && <p role="status" className={s.status}>{msg}</p>}
-      </form>
     </Card>
   );
 }
@@ -104,11 +192,25 @@ export default function Reservations() {
   const { online } = useOffline();
   useEffect(() => { startSync(); startNetworkStatus(); }, []);
   const demo = slotView(allSlots.find((x) => x.id === DEMO_SLOT_ID)!, bookings, decisions);
+  // a link to /reservations#S-… (from the verifier) opens the jury panel
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => { if (/^#S-/.test(window.location.hash)) setOpen(true); }, 0);
+    return () => clearTimeout(t);
+  }, []);
   return (
     <>
       <PageHeader badge="Billetterie · gratuite et sans compte" title={<>Réserver une <em>visite guidée</em></>}
-        lead="Choisissez un créneau. Chaque visite a un nombre de places limité. Et chaque nombre affiché ici peut être vérifié : cliquez sur « Vérifier ce résultat » pour voir d’où il vient." />
+        lead="Choisissez une visite, un jour et le nombre de personnes. C’est gratuit et sans compte." />
       <div className={s.wrap}>
+        {!online && (
+          <Notice tone="warn" title="Réservation indisponible hors ligne.">
+            La réservation a besoin d’Internet : rien n’est mis en attente ni envoyé plus tard. Le <Link href="/assistant">guide du musée</Link> reste disponible sans connexion.
+          </Notice>
+        )}
+
+        <Booking />
+
         <div className={s.row}>
           <span className={`${s.sync} ${sync === 'live' ? s.live : ''}`} title="Les places sont partagées avec le serveur MCP">
             <span className={s.pulse} aria-hidden="true" />
@@ -117,16 +219,15 @@ export default function Reservations() {
           <Link href="/mcp" className={s.source}><Bot aria-hidden="true" /> Une IA peut aussi réserver ici : voir le Concierge IA</Link>
         </div>
 
-        {!online && (
-          <Notice tone="warn" title="Réservation indisponible hors ligne.">
-            La réservation a besoin d’Internet : rien n’est mis en attente ni envoyé plus tard. Le <Link href="/assistant">guide du musée</Link> reste disponible sans connexion.
-          </Notice>
-        )}
-
-        <Card tone="accent" role="complementary" aria-labelledby="dd-hint">
+        <details className={s.jury} open={open} onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
+          <summary>
+            <Search aria-hidden="true" />
+            <span><b>Démonstration jury · Vérifier un chiffre</b><small>Data Detective : d’où vient chaque nombre de places affiché ?</small></span>
+          </summary>
           <div className={s.panel}>
-            <p id="dd-hint" className={s.eyebrow}><Search size={16} aria-hidden="true" /> Mode démo jury · Data Detective</p>
-            <p style={{ margin: 0 }}>Le créneau « {tourById(demo.slot.tourId)!.title}, {demo.slot.label} » affiche {demo.displayedFree} places libres. Est-ce juste ? Cliquez sur « Vérifier ce résultat ».</p>
+            <p style={{ margin: 0 }}>
+              Le créneau « {tourById(demo.slot.tourId)!.title}, {demo.slot.label} » affiche {demo.displayedFree} places libres. Est-ce juste ? Chaque nombre ci-dessous peut être vérifié : la source, la règle, le contrôle rejoué, la décision et son journal.
+            </p>
             <div className={s.row}>
               <Button href={`/reservations/${DEMO_SLOT_ID}/verifier`}>Vérifier les {demo.displayedFree} places libres</Button>
               <Button variant="ghost" onClick={() => { actions.resetDemo(); setResetMsg('Démo réinitialisée : données d’origine restaurées, journal vidé.'); }}>
@@ -134,18 +235,11 @@ export default function Reservations() {
               </Button>
             </div>
             {resetMsg && <p role="status" className={s.status}>{resetMsg}</p>}
+            <div className={s.checks}>
+              {allSlots.map((x) => <SlotCheck key={x.id} slot={x} />)}
+            </div>
           </div>
-        </Card>
-
-        {tours.filter((t) => allSlots.some((x) => x.tourId === t.id)).map((t) => (
-          <section key={t.id} className={s.panel} aria-labelledby={`sec-${t.id}`}>
-            <h2 id={`sec-${t.id}`} className={s.slotsTitle}>{t.title}</h2>
-            <p className={s.muted}>{t.duration} · {t.audience} · <Link href={tourHref(t.id)}>Découvrir le parcours</Link></p>
-            <Grid>
-              {allSlots.filter((x) => x.tourId === t.id).map((x) => <SlotCard key={x.id} slot={x} />)}
-            </Grid>
-          </section>
-        ))}
+        </details>
       </div>
     </>
   );
