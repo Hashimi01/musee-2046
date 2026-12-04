@@ -1,0 +1,30 @@
+# Musée 2046 · intros des 9 ailes (▶ Écouter), dans l'ordre de la visite.
+# Un fichier par aile : public/voix/<id>.mp3 (voix Brian, 15-20 s). Sans fichier, le navigateur lit ce texte.
+
+[billetterie] (39 mots)
+Bienvenue au Musée 2046. Ici, la billetterie : choisissez votre créneau de visite. Chaque nombre de places a son bouton « Vérifier ce chiffre » : notre détective vous montre d'où vient la donnée, et si elle est fiable.
+
+[accueil] (38 mots)
+Voici le Guide. Devant chaque œuvre, posez-lui votre question : il répond seulement à partir du cartel, et dit quand il n'est pas sûr. Une question sur le musée ? Un assistant léger vous répond, même sans réseau.
+
+[sante] (27 mots)
+La santé. Des vaccins, des ciseaux qui réparent l'ADN. Ici, des savants ont changé des maladies sans espoir en histoires de guérison. Approchez-vous d'une œuvre pour l'écouter.
+
+[espace] (28 mots)
+L'espace. Un robot qui roule sur Mars, un trou noir enfin photographié, un télescope qui voit l'aube de l'univers. Voir plus loin, c'est aussi mieux comprendre la Terre.
+
+[climat] (27 mots)
+Le climat. Une grande muraille verte, une couche d'ozone qui guérit, une énergie solaire devenue abordable. Réparer notre maison commune est possible : ces réussites le prouvent.
+
+[savoir] (25 mots)
+Le savoir. Le boson de Higgs, des protéines dévoilées par l'intelligence artificielle, la fusion qui s'allume. Comprendre le monde, c'est se donner les moyens d'avancer.
+
+[humain] (27 mots)
+L'humain. Le droit à l'eau, l'école pour les filles, la moitié du monde connectée. Des progrès qui se mesurent en vies changées. À vous d'écrire la suite.
+
+[machines] (33 mots)
+Bienvenue dans la salle des machines. Ici, ce sont les intelligences artificielles qui visitent : elles cherchent une œuvre, lisent un cartel, réservent une place. Chaque appel s'affiche en direct, sous vos yeux.
+
+[coulisses] (33 mots)
+Les coulisses. Un musée en ligne consomme de l'énergie. GreenSkill a repéré le code qui gaspillait, l'a corrigé, puis a mesuré le gain : la page est devenue cent cinquante-sept fois plus légère.
+

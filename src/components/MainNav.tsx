@@ -1,28 +1,39 @@
 import s from "./MainNav.module.css";
 
-// The same 4 entries on every page. Desktop: inline links. Mobile: one «Menu» (no script needed).
-export const NAV = [
-  { href: "/", label: "Le musée" },
-  { href: "/reservations", label: "Réserver" },
-  { href: "/assistant", label: "Assistant hors ligne" },
-  { href: "/mcp", label: "Pour les IA" },
+// Three entries, on every page: the plan, our challenges, help. On the walk ("/") they scroll; elsewhere they go back to it.
+const HELP = [
+  "Faites défiler vers le bas : le chemin lumineux vous guide d'aile en aile.",
+  "Touchez une œuvre pour la voir de près et poser une question au guide.",
+  "Le bouton Écouter lit l'introduction de chaque aile.",
+  "Trop de mouvement ? Le bouton Animations les arrête.",
 ];
 
-export function MainNav({ current }: { current?: string }) {
-  const links = NAV.map((n) => (
-    <li key={n.href}>
-      <a href={n.href} aria-current={current === n.href ? "page" : undefined}>
-        {n.label}
-      </a>
-    </li>
-  ));
+export function MainNav({ home }: { home?: boolean }) {
+  const base = home ? "" : "/";
+  const help = (
+    <details className={s.help}>
+      <summary>Aide</summary>
+      <div className={s.pop}>
+        <b>Comment visiter</b>
+        <ul>
+          {HELP.map((h) => (
+            <li key={h}>{h}</li>
+          ))}
+        </ul>
+      </div>
+    </details>
+  );
   return (
     <nav className={s.nav} aria-label="Navigation principale">
-      <ul className={s.inline}>{links}</ul>
-      <details className={s.menu}>
-        <summary>Menu</summary>
-        <ul>{links}</ul>
-      </details>
+      <ul className={s.list}>
+        <li>
+          <a href={`${base}#carte`}>Plan</a>
+        </li>
+        <li>
+          <a href={`${base}#defis`}>Nos défis</a>
+        </li>
+        <li>{help}</li>
+      </ul>
     </nav>
   );
 }

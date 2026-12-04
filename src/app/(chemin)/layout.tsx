@@ -13,7 +13,7 @@ const body = Inter({ variable: "--nf-body", subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Musée 2046 · Le musée des réussites de l'Humanité",
   description:
-    "Un musée en ligne des réussites de l'Humanité, de 2006 à 2046 : un chemin lumineux à travers 7 ailes, un audioguide qui répond à partir des cartels, et un musée léger, mesuré par GreenSkill.",
+    "Un musée en ligne des réussites de l'Humanité, de 2006 à 2046 : un chemin lumineux à travers 9 ailes, un audioguide qui répond à partir des cartels, et un musée léger, mesuré par GreenSkill.",
 };
 
 export const viewport: Viewport = {

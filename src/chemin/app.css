@@ -3,3 +3,11 @@
 .motion-mini { top: 64px; }
 /* Home: the teammates' hero line, in the display face, before the lead. */
 .hero-line { margin: 0; font: italic 400 clamp(22px, 2.4vw, 30px)/1.2 var(--ui-display); color: var(--ui-accent); }
+/* The one big first-screen button. */
+.cta-big { min-height: 60px; padding: 0 34px; font-size: 18px; }
+.map-text > .hero-line { max-width: none; }
+.cta-big { white-space: nowrap; }
+@media (max-width: 820px) {
+  .map-text > .hero-line { display: block; order: 1; font-size: 22px; }
+  .cta-big { min-height: 56px; padding: 0 26px; font-size: 17px; }
+}

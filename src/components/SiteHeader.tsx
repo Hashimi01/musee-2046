@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MainNav } from "@/components/MainNav";
+import { ReturnBar } from "@/components/ReturnBar";
 
 /** Sticky header: content scrolls under it; the shadow appears only after scrolling. */
 export function SiteHeader() {
@@ -16,6 +17,7 @@ export function SiteHeader() {
   }, []);
 
   return (
+    <>
     <header className="site-header" data-scrolled={scrolled}>
       <Link prefetch={false} href="/" className="brand" aria-label="Musée 2046, accueil">
         <span className="brand-mark" aria-hidden="true" />
@@ -23,5 +25,7 @@ export function SiteHeader() {
       </Link>
       <MainNav />
     </header>
+    <ReturnBar />
+    </>
   );
 }

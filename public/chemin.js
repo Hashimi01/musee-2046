@@ -703,14 +703,22 @@ window.FUTUR = {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const motionOn = () => html.dataset.motion !== "off";
-  // App: one page per wing, per work, plus home and /defis (window.CHEMIN_PAGE). Prototype: everything on one page.
+  // One walk on one page ("all"). The app also has /oeuvre/[id] deep links (kind "oeuvre").
   const P = window.CHEMIN_PAGE || { kind: "all" }, MULTI = P.kind !== "all";
-  const wingHref = (id) => (MULTI ? `/salles/${id}` : `#w-${id}`);
+  const wingHref = (id) => (MULTI ? `/#w-${id}` : `#w-${id}`);
   const NBSP = " ";
   window.ICONS.volume = '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>';
   window.ICONS.arrowDown = '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>';
   window.ICONS.flag = '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>';
-  window.ICONS.sparkles = '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>';
+  window.ICONS.play = '<path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z"/>';
+  window.ICONS.pause = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+  window.ICONS.ticket = '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>';
+  window.ICONS.search = '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>';
+  window.ICONS.server = '<rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/>';
+  window.ICONS.plug = '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>';
+  window.ICONS.message = '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>';
+  window.ICONS.info = '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>';
+  window.ICONS.sparkles ='<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>';
 
   // ---------- Animations toggle (never switched off automatically) ----------
   // Animations: a text switch in the footer, a small icon on the map screen
@@ -777,14 +785,44 @@ window.FUTUR = {
     savoir: ["Comprendre", "pour <em>avancer</em>."], humain: ["Des progrès", "mesurés en <em>vies</em>."],
   };
   const byRoom = (id) => exhibits.filter((e) => e.room === id).sort((a, b) => a.year - b.year);
+  // The spoken intro of each wing (▶ Écouter): /voix/<id>.mp3, read by the browser if the file is missing. Same texts in voix/ailes.txt.
+  const VOIX = {
+    billetterie: "Bienvenue au Musée 2046. Ici, la billetterie : choisissez votre créneau de visite. Chaque nombre de places a son bouton « Vérifier ce chiffre » : notre détective vous montre d'où vient la donnée, et si elle est fiable.",
+    accueil: "Voici le Guide. Devant chaque œuvre, posez-lui votre question : il répond seulement à partir du cartel, et dit quand il n'est pas sûr. Une question sur le musée ? Un assistant léger vous répond, même sans réseau.",
+    sante: "La santé. Des vaccins, des ciseaux qui réparent l'ADN. Ici, des savants ont changé des maladies sans espoir en histoires de guérison. Approchez-vous d'une œuvre pour l'écouter.",
+    espace: "L'espace. Un robot qui roule sur Mars, un trou noir enfin photographié, un télescope qui voit l'aube de l'univers. Voir plus loin, c'est aussi mieux comprendre la Terre.",
+    climat: "Le climat. Une grande muraille verte, une couche d'ozone qui guérit, une énergie solaire devenue abordable. Réparer notre maison commune est possible : ces réussites le prouvent.",
+    savoir: "Le savoir. Le boson de Higgs, des protéines dévoilées par l'intelligence artificielle, la fusion qui s'allume. Comprendre le monde, c'est se donner les moyens d'avancer.",
+    humain: "L'humain. Le droit à l'eau, l'école pour les filles, la moitié du monde connectée. Des progrès qui se mesurent en vies changées. À vous d'écrire la suite.",
+    machines: "Bienvenue dans la salle des machines. Ici, ce sont les intelligences artificielles qui visitent : elles cherchent une œuvre, lisent un cartel, réservent une place. Chaque appel s'affiche en direct, sous vos yeux.",
+    coulisses: "Les coulisses. Un musée en ligne consomme de l'énergie. GreenSkill a repéré le code qui gaspillait, l'a corrigé, puis a mesuré le gain : la page est devenue cent cinquante-sept fois plus légère.",
+  };
   const WINGS = [
-    { id: "accueil", kind: "guide", chip: "Accueil · Le Guide", map: "Le Guide", mapSmall: "Accueil",
-      defi: { name: "Copilote Responsable", text: "Un audioguide IA qui répond seulement à partir du cartel de l'œuvre, dit quand il n'est pas sûr et refuse d'inventer.", links: [{ href: window.GUIDE_HOW_HREF || "/copilote", label: "Comment ça marche ?" }] }, h: ["Un guide", "qui <em>répond</em>."], sub: "Devant chaque œuvre, posez-lui votre question. Il explique, et dit quand il n'est pas sûr." },
-    ...rooms.map((r, i) => ({ id: r.id, kind: "room", chip: `Salle ${i + 1} sur ${rooms.length} · ${r.title}`, map: r.title, mapSmall: `Salle ${i + 1}`, h: HEAD[r.id] || [r.title, ""], sub: r.tagline, works: byRoom(r.id) })),
-    { id: "coulisses", kind: "room", chip: "Coulisses · GreenSkill", map: "Coulisses", mapSmall: "GreenSkill",
-      defi: { name: "GreenSkill", text: "Une compétence IA qui repère le code qui gaspille l'énergie, le corrige, puis mesure le gain avant et après.", links: [{ href: GS_REPORT, label: "Voir le rapport GreenSkill" }, { href: GS_URL, label: "Installer GreenSkill" }] }, h: ["Un musée", "<em>léger</em>."], sub: "GreenSkill a trouvé et corrigé ce qui gaspillait. Voici les preuves, mesurées.", works: GS, challenge: true },
+    { id: "billetterie", kind: "tool", map: "Billetterie", mapSmall: "Entrée",
+      defi: { name: "Data Detective", text: "Chaque chiffre affiché, comme les places restantes, se vérifie : d'où il vient, quand il a été mesuré, s'il est fiable.", links: [] },
+      h: ["Votre", "<em>billet</em>."], sub: `Choisissez un créneau. Chaque nombre de places a son bouton «${NBSP}Vérifier ce chiffre${NBSP}».`,
+      tools: [{ href: "/reservations", icon: "ticket", label: "Réserver un créneau", text: "Les visites du jour, places en direct." },
+        { href: "/reservations", icon: "search", label: "Vérifier ce chiffre", text: "Le détective montre la source de chaque nombre." }] },
+    { id: "accueil", kind: "guide", map: "Le Guide", mapSmall: "Accueil",
+      defi: { name: "Copilote Responsable", text: "Un audioguide IA qui répond seulement à partir du cartel de l'œuvre, dit quand il n'est pas sûr et refuse d'inventer.", links: [] }, h: ["Un guide", "qui <em>répond</em>."], sub: "Devant chaque œuvre, posez-lui votre question. Il explique, et dit quand il n'est pas sûr.",
+      tools: [{ href: "/assistant", icon: "message", label: "Questions sur le musée, hors ligne", text: "Horaires, accès, salles : une IA frugale, même sans réseau." },
+        { href: window.GUIDE_HOW_HREF || "/copilote", icon: "info", label: "Comment marche le guide ?", text: "Ses sources, ses limites, ce qu'il refuse." }] },
+    ...rooms.map((r) => ({ id: r.id, kind: "room", map: r.title, h: HEAD[r.id] || [r.title, ""], sub: r.tagline, works: byRoom(r.id) })),
+    { id: "machines", kind: "tool", map: "Machines", mapSmall: "Les IA",
+      defi: { name: "Musée MCP", text: "Les IA aussi visitent : un serveur MCP leur permet de chercher une œuvre, lire un cartel et réserver. Chaque appel s'affiche en direct.", links: [] },
+      h: ["La salle", "des <em>machines</em>."], sub: "Ici, ce sont les IA qui visitent. Regardez leurs appels arriver, un par un.",
+      tools: [{ href: "/mcp", icon: "server", label: "Voir le journal en direct", text: "Chaque appel d'une IA, à la seconde." },
+        { href: "/mcp", icon: "plug", label: "Connecter votre IA", text: "L'adresse et les outils, prêts à copier." }] },
+    { id: "coulisses", kind: "room", map: "Coulisses", mapSmall: "Sobriété",
+      defi: { name: "GreenSkill", text: "Une compétence IA qui repère le code qui gaspille l'énergie, le corrige, puis mesure le gain avant et après.", links: [{ href: GS_REPORT, label: "Voir le rapport GreenSkill" }, { href: GS_URL, label: "Installer GreenSkill" }] }, h: ["Un musée", "<em>léger</em>."], sub: "GreenSkill a trouvé et corrigé ce qui gaspillait. Voici les preuves, mesurées.", works: GS },
   ];
-  WINGS[0].challenge = true;
+  const NW = WINGS.length, VISIT_MIN = 5;
+  WINGS.forEach((w, i) => {
+    w.n = i + 1; w.challenge = !!w.defi; w.voix = VOIX[w.id] || "";
+    w.mapSmall = w.mapSmall || `Salle ${w.n}`;
+    w.chip = w.id === "coulisses" ? "Coulisses · sobriété" : w.defi ? `${w.mapSmall} · ${w.map}` : `Salle ${w.n} sur ${NW} · ${w.map}`;
+  });
+  const minLeft = (n) => Math.max(1, Math.ceil((VISIT_MIN * (NW - n + 1)) / NW));
   const order = WINGS.flatMap((w) => w.works || []);
   const nWorks = order.filter((e) => !e.gs).length;
 
@@ -814,6 +852,8 @@ window.FUTUR = {
         ${MULTI ? `<a class="open" href="/oeuvre/${ex.id}">Voir de près et écouter</a>` : '<button class="open" type="button">Voir de près et écouter</button>'}${a.credit ? `<span class="credit">${a.credit}</span>` : ""}</div>
     </li>`;
   }
+  // A challenge's tool page, opened from its wing: data-return lets the page bring you back here
+  const toolList = (w) => `<ul class="tools">${w.tools.map((t) => `<li><a class="tool" href="${t.href}" data-return="${w.id}"><span class="ic" aria-hidden="true">${icon(t.icon, 1.8)}</span><span class="tx"><b>${esc(t.label)}</b><span>${esc(t.text)}</span></span>${icon("arrowRight", 2)}</a></li>`).join("")}</ul>`;
   function envLayer(id) {
     const e = window.ENV && window.ENV[id];
     if (!e) return `<div class="env" aria-hidden="true"><div class="ph"></div></div>`;
@@ -827,9 +867,9 @@ window.FUTUR = {
         ${w.defi ? `<div class="defi-banner"><span class="tag">${icon("flag", 2)}Défi Nuit de l'Info</span><b>${esc(w.defi.name)}</b><span>${esc(w.defi.text)}</span>${defiLinks(w)}</div>` : `<span class="chip"><i></i>${esc(w.chip)}</span>`}
         <h2 id="t-${w.id}">${w.h[0]}<br>${w.h[1]}</h2>
         <p>${esc(w.sub)}</p>
-        ${w.works ? `<span class="count">${w.works.length} œuvres</span>` : ""}
+        <span class="wing-meta">${w.works ? `<span class="count">${w.works.length} œuvres</span>` : ""}<button class="wing-listen" type="button" aria-pressed="false" data-wing="${w.id}" aria-label="Écouter l'introduction : ${esc(w.map)}">${icon("play", 1.8)}<span>Écouter</span></button></span>
       </header>
-      ${w.kind === "guide" ? `<div class="guide-wing"><div class="desk" id="desk"></div></div>` : `<ol class="works">${w.works.map(workItem).join("")}</ol>`}
+      ${w.kind === "guide" ? `<div class="guide-wing"><div class="desk" id="desk"></div>${toolList(w)}</div>` : w.kind === "tool" ? `<div class="tool-wing">${toolList(w)}</div>` : `<ol class="works">${w.works.map(workItem).join("")}</ol>`}
     </section>`).join("");
 
   // «Le Guide» desk: 8a's audioguide intro when it supports no exhibit; our own panel otherwise
@@ -870,13 +910,13 @@ window.FUTUR = {
 
   // ---------- The map: a 2.5D model of the museum ----------
   const CELL = 140, SZ = 124;
-  const POS = { accueil: [1, 2], sante: [0, 2], espace: [0, 1], climat: [0, 0], savoir: [1, 0], humain: [2, 0], coulisses: [2, 1] };
+  const POS = { billetterie: [2, 2], accueil: [1, 2], sante: [0, 2], espace: [0, 1], climat: [0, 0], savoir: [1, 0], humain: [2, 0], machines: [2, 1], coulisses: [1, 1] };
   const plan = $("plan"), isoLabels = $("iso-labels");
   const ctr = (id) => [POS[id][0] * CELL + SZ / 2 + 8, POS[id][1] * CELL + SZ / 2 + 8];
   if (plan) plan.innerHTML = WINGS.map((w) => `<div class="tile${w.challenge ? " challenge" : ""}" data-w="${w.id}" style="left:${POS[w.id][0] * CELL + 8}px;top:${POS[w.id][1] * CELL + 8}px;width:${SZ}px;height:${SZ}px"></div>`).join("")
     + `<svg viewBox="0 0 420 420" aria-hidden="true"><path class="mini" d="M${WINGS.map((w) => ctr(w.id).join(" ")).join(" L")}"/></svg>`;
   if (isoLabels) isoLabels.innerHTML = WINGS.map((w) => w.defi
-    ? `<a class="defi" href="${wingHref(w.id)}" data-w="${w.id}"><small>${icon("flag", 2)}Défi · ${esc(w.mapSmall === "GreenSkill" ? "Coulisses" : w.mapSmall)}</small>${esc(w.defi.name)}</a>`
+    ? `<a class="defi" href="${wingHref(w.id)}" data-w="${w.id}"><small>${icon("flag", 2)}Défi · ${esc(w.map)}</small>${esc(w.defi.name)}</a>`
     : `<a href="${wingHref(w.id)}" data-w="${w.id}"><small>${esc(w.mapSmall)}</small>${esc(w.map)}</a>`).join("");
   if ($("ephemere")) $("ephemere").innerHTML = `<span class="tag">Exposition éphémère</span><b>${EPH.title}</b><span>Cinq œuvres venues de 2034 à 2046, une dans chaque salle. Ces souvenirs s'effacent : l'exposition ferme le ${EPH.until}.</span>`;
   if ($("defis")) $("defis").innerHTML = `<h2 id="t-defis">${icon("flag", 2)}Nos défis</h2><ul>${WINGS.filter((w) => w.defi).map((w) => `<li><a href="${wingHref(w.id)}"><b>${esc(w.defi.name)}</b><span>${esc(w.defi.text)}</span><i>Aller à l'aile «${NBSP}${esc(w.chip)}${NBSP}» ${icon(MULTI ? "arrowRight" : "arrowDown", 2)}</i></a>${defiLinks(w)}</li>`).join("")}</ul>`;
@@ -911,13 +951,14 @@ window.FUTUR = {
     const pts = [];
     const firstWing = document.querySelector(".wing"), endEl = document.querySelector(".end h2");
     if (!firstWing || !endEl) { svg.style.display = "none"; R = null; return; }
-    const startEl = plan && plan.querySelector('[data-w="accueil"]');
+    const startEl = plan && plan.querySelector(`[data-w="${WINGS[0].id}"]`);
     if (startEl) { const st = doc(startEl); pts.push({ x: st.x, y: st.y, kind: "start" }); }
     else pts.push({ x: mid, y: doc(firstWing).top + 24, kind: "start" });
     document.querySelectorAll(".wing").forEach((sec) => {
       const h2 = doc(sec.querySelector("h2"));
       pts.push({ x: mid, y: h2.y, kind: "wing", el: sec });
-      if (sec.dataset.wing === "accueil" && desk) pts.push({ x: mid + (mobile ? 0 : 0), y: doc(desk).y, kind: "desk" });
+      if (sec.dataset.wing === "accueil" && desk) pts.push({ x: mid, y: doc(desk).y, kind: "desk" });
+      const tl = sec.querySelector(".tools"); if (tl) pts.push({ x: mid, y: doc(tl).y, kind: "desk" });
       sec.querySelectorAll(".work").forEach((li, i) => {
         const f = doc(li.querySelector(".frame"));
         pts.push({ x: mobile ? mid : mid + (i % 2 ? 12 : -12), y: f.y, kind: "work", el: li });
@@ -973,6 +1014,13 @@ window.FUTUR = {
 
   // ---------- Every scroll frame: draw the route, lift the work it reaches, parallax ----------
   const top = $("top"), where = $("where"), wings = [...document.querySelectorAll(".wing")];
+  // Always visible: «Salle 2 / 9 · ≈ 5 min restantes» and a mini-map (the current wing glows; a tap goes back to the plan)
+  let whereText = null;
+  if (where && !MULTI) {
+    where.innerHTML = `<a class="mm" href="#carte" aria-label="Revenir au plan du musée">${WINGS.map((w) => `<i data-w="${w.id}" style="grid-column:${POS[w.id][0] + 1};grid-row:${POS[w.id][1] + 1}"></i>`).join("")}</a><span class="wt" aria-live="polite"></span>`;
+    whereText = where.querySelector(".wt");
+    whereText.textContent = `Plan · visite de ${VISIT_MIN} min`;
+  }
   let raf = 0, activeWork = null, lastWing = null;
   function tick() { if (!raf) raf = requestAnimationFrame(frame); }
   function frame() {
@@ -998,7 +1046,11 @@ window.FUTUR = {
     }
     top.classList.toggle("solid", sy > 24);
     let w = null; wings.forEach((s, i) => { if (tops[i] <= vh * 0.45) w = s; });
-    if (w !== lastWing) { lastWing = w; const def = w && WINGS.find((x) => x.id === w.dataset.wing); where.textContent = !def ? "" : def.defi ? `Défi · ${def.defi.name}` : R.mobile ? `${def.mapSmall} · ${def.map}` : def.chip; }
+    if (w !== lastWing && whereText) {
+      lastWing = w; const def = w && WINGS.find((x) => x.id === w.dataset.wing);
+      whereText.textContent = !def ? `Plan · visite de ${VISIT_MIN} min` : R.mobile ? `Salle ${def.n}/${NW} · ≈ ${minLeft(def.n)} min` : `Salle ${def.n} / ${NW} · ≈ ${minLeft(def.n)} min restantes · ${def.defi ? `Défi · ${def.defi.name}` : def.map}`;
+      where.querySelectorAll(".mm i").forEach((c) => { const k = WINGS.find((x) => x.id === c.dataset.w).n; c.className = def && k === def.n ? "on" : def && k < def.n ? "done" : ""; });
+    }
     // depth: the room photo moves slower than the works and the text
     for (const [i, s] of wings.entries()) {
       const ph = s.querySelector(".env .ph"); if (!ph) continue;
@@ -1110,15 +1162,63 @@ window.FUTUR = {
     if (e.key === "ArrowLeft") { e.preventDefault(); swap(-1); }
   });
 
+  // ---------- ▶ Écouter: each wing's spoken intro (the MP3 if it is there, the browser's voice otherwise) ----------
+  let wingAudio = null, wingBtn = null;
+  function setListen(b, on) {
+    b.setAttribute("aria-pressed", String(on));
+    b.innerHTML = `${icon(on ? "pause" : "play", 1.8)}<span>${on ? "Arrêter" : "Écouter"}</span>`;
+  }
+  function stopWing() {
+    const b = wingBtn; wingBtn = null;
+    if (wingAudio) { wingAudio.pause(); wingAudio = null; }
+    speech?.cancel();
+    if (b) setListen(b, false);
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".wing-listen"); if (!b) return;
+    const again = b === wingBtn; stopWing(); if (again) return;
+    const w = WINGS.find((x) => x.id === b.dataset.wing); if (!w) return;
+    wingBtn = b; setListen(b, true);
+    const speak = () => {
+      if (wingBtn !== b) return;
+      if (!speech || !w.voix) { stopWing(); return; }
+      const u = new SpeechSynthesisUtterance(w.voix); u.lang = "fr-FR"; u.rate = 0.98;
+      u.onend = u.onerror = () => { if (wingBtn === b) stopWing(); };
+      speech.speak(u);
+    };
+    if (location.protocol === "file:") { speak(); return; }
+    const a = new Audio(`/voix/${w.id}.mp3`); wingAudio = a;
+    const fallback = () => { if (wingAudio === a) { wingAudio = null; speak(); } };
+    a.addEventListener("ended", () => { if (wingAudio === a) stopWing(); });
+    a.addEventListener("error", fallback);
+    a.play().catch(fallback);
+  });
+
+  // ---------- A tool page opened from its wing brings you back to the same spot ----------
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-return]"); if (!a) return;
+    const w = WINGS.find((x) => x.id === a.dataset.return); if (!w) return;
+    try { sessionStorage.setItem("m2046-return", JSON.stringify({ wing: w.id, n: w.n, label: w.map, y: Math.round(scrollY) })); } catch {}
+  });
+  function restoreSpot() {
+    const q = new URLSearchParams(location.search);
+    if (q.has("retour")) {
+      let s = null; try { s = JSON.parse(sessionStorage.getItem("m2046-return") || "null"); } catch {}
+      history.replaceState(null, "", location.pathname + location.hash);
+      if (s && typeof s.y === "number" && (!location.hash || location.hash === `#w-${s.wing}`)) { scrollTo(0, s.y); return; }
+    }
+    if (/^#[ow]-/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: location.hash[1] === "o" ? "center" : "start" });
+  }
+
   // ---------- App: the work page /oeuvre/[id] (same stage as the close-up, as a page) ----------
   if (P.kind === "oeuvre" && $("oeuvre")) {
     const root = $("oeuvre"), ex = order.find((x) => x.id === P.oeuvre);
     if (ex) {
       cur = order.indexOf(ex);
-      const prev = order[cur - 1], next = order[cur + 1], wing = WINGS.find((w) => (w.works || []).includes(ex));
-      const back = `/salles/${wing.id}#o-${ex.id}`;
+      const prev = order[cur - 1], next = order[cur + 1];
+      const back = `/#o-${ex.id}`;
       root.innerHTML = `<div class="sheet-bar">
-          <a class="back" href="${back}">${icon("arrowLeft", 2)}Retour à la salle</a>
+          <a class="back" href="${back}">${icon("arrowLeft", 2)}Revenir à la visite</a>
           <span class="count"></span>
           ${prev ? `<a class="nav prev" href="/oeuvre/${prev.id}" aria-label="Œuvre précédente : ${esc(prev.title)}">${icon("arrowLeft", 2)}</a>` : ""}
           ${next ? `<a class="nav next" href="/oeuvre/${next.id}" aria-label="Œuvre suivante : ${esc(next.title)}">${icon("arrowRight", 2)}</a>` : ""}
@@ -1150,9 +1250,9 @@ window.FUTUR = {
   addEventListener("load", () => { weigh(); setTimeout(weigh, 2500); });
   if ("PerformanceObserver" in window) try { new PerformanceObserver(() => weigh()).observe({ type: "resource", buffered: true }); } catch {}
 
-  if ($("start")) $("start").innerHTML = `Commencer la visite ${icon(MULTI ? "arrowRight" : "arrowDown", 2)}`;
-  // back from a work page: in front of that work
-  if (MULTI && /^#o-/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "center" });
+  if ($("start")) $("start").innerHTML = `Commencer la visite · ${VISIT_MIN} min ${icon("arrowDown", 2)}`;
+  // back from a work page or a tool page: the same spot on the walk (the wings are built by this script, so the browser cannot do it)
+  if (!MULTI) restoreSpot();
 })();
 
 ;
