@@ -82,6 +82,8 @@ export default function Assistant() {
   const [live, setLive] = useState("");
   const [times, setTimes] = useState<number[]>([]);
   const [testOpen, setTestOpen] = useState(false);
+  // Après « Recharger après coupure », la page revient hors ligne : le test s'ouvre de lui-même.
+  useEffect(() => { if (!navigator.onLine) setTestOpen(true); }, []);
   const [env, setEnv] = useState<{ sr: (new () => SR) | null; speak: boolean; sw: boolean; mem?: number }>({ sr: null, speak: false, sw: false });
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const recRef = useRef<SR | null>(null);
@@ -187,6 +189,8 @@ export default function Assistant() {
     synth.speak(u);
   };
 
+  const lastTurn = turns.length ? turns[turns.length - 1] : null;
+
   const median = useMemo(() => {
     if (!times.length) return 0;
     const sorted = [...times].sort((x, y) => x - y);
@@ -208,14 +212,37 @@ export default function Assistant() {
         {testOpen && (
           <div id="test-hors-connexion" className={s.test}>
             <Notice title="Tester hors connexion" icon={online ? <Wifi size={18} /> : <WifiOff size={18} />}>
-              <ol className={s.steps}>
-                <li>Attendez « {ui.ready} » ci-dessus.</li>
-                <li>Coupez le réseau : mode avion, ou Wi-Fi et données coupés.</li>
-                <li>Rechargez cette page, puis posez une question : la réponse arrive, avec « 0 octet réseau » dessous.</li>
-              </ol>
-              <p className={s.now} data-testid="net-badge">
-                Maintenant : <b>{online ? "connecté à Internet" : "hors connexion"}</b>
-              </p>
+              {/* Trois états explicites, lus en direct (rien n'est supposé). */}
+              <dl className={s.checks} data-testid="offline-test">
+                <div>
+                  <dt>Index local prêt</dt>
+                  <dd data-testid="check-index">{engine && offlineReady ? "oui" : engine ? "oui en mémoire, pas encore gardé hors ligne" : "non"}</dd>
+                </div>
+                <div>
+                  <dt>Connexion coupée</dt>
+                  <dd data-testid="net-badge">{online ? "non" : "oui"}</dd>
+                </div>
+                <div>
+                  <dt>Réponse calculée localement</dt>
+                  <dd data-testid="check-local">
+                    {lastTurn ? (lastTurn.net === null ? "mesure en cours…" : lastTurn.net === 0 ? `oui : 0 octet réseau, ${lastTurn.a.ms.toFixed(1)} ms` : `non : ${fmtNet(lastTurn.net)}`) : "posez une question"}
+                  </dd>
+                </div>
+              </dl>
+              {online ? (
+                <div className={s.pending} data-testid="test-pending">
+                  <p>
+                    <b>Test non effectué : connexion active</b> — coupez le réseau (mode avion, ou Wi-Fi et données) puis « Recharger après coupure ».
+                  </p>
+                  <Button variant="secondary" onClick={() => window.location.reload()}>
+                    Recharger après coupure
+                  </Button>
+                </div>
+              ) : (
+                <p className={s.now} data-testid="test-running">
+                  <b>Test en cours : connexion coupée.</b> Posez une question ci-dessous : la réponse vient de l&apos;index local.
+                </p>
+              )}
             </Notice>
           </div>
         )}

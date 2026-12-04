@@ -73,3 +73,11 @@
 @media (max-width: 560px) { .micNote { max-width: none; flex: 1; } }
 .statusBadge { min-height: 32px; padding: 6px 12px; line-height: 1.35; letter-spacing: 0.01em; white-space: normal; }
 .statusBadge svg { flex: none; }
+
+/* Test hors connexion : trois états explicites */
+.checks { display: grid; gap: 6px; margin: 4px 0 10px; }
+.checks div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 6px 0; border-bottom: 1px solid var(--ui-line); }
+.checks dt { color: var(--ui-muted); }
+.checks dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pending { display: grid; gap: 10px; justify-items: start; }
+.pending p { margin: 0; line-height: 1.45; }
