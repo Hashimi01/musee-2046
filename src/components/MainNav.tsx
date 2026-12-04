@@ -17,10 +17,17 @@ export function MainNav({ home, current }: { home?: boolean; current?: string })
       {WINGS.map((w) => (
         <li key={w.id}>
           <a href={`${base}#w-${w.id}`} data-nav-wing={w.id} aria-current={current === w.id ? "location" : undefined}>
+            <span className="sr-only">Étape </span>
             <span className={s.n}>{w.n}</span>
+            <span className="sr-only"> — </span>
             <span>
-              {w.name}
-              {w.defi && <small>Défi · {w.defi}</small>}
+              <span>{w.name}</span>
+              {w.defi && (
+                <>
+                  <span className="sr-only"> — </span>
+                  <small>défi {w.defi}</small>
+                </>
+              )}
             </span>
           </a>
         </li>

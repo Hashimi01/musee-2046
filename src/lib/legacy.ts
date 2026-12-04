@@ -57,7 +57,7 @@ export const rooms: Room[] = getRooms().map((r, i, all) => ({
   emoji: "",
   color: COLORS[r.id] ?? "#ffb46b",
   intro: r.tagline,
-  floor: `Salle ${i + 1} sur ${all.length}`,
+  floor: `Étape ${i + 3} / 9`, // the 5 rooms are stops 3 to 7 of the 9-stop walk
 }));
 
 export function toLegacyExhibit(e: OurExhibit): Exhibit {

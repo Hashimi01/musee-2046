@@ -20,9 +20,17 @@ function MotionToggle({ mini }: { mini?: boolean }) {
 export function Shell({ page, children, footer }: { page: CheminPage; children?: React.ReactNode; footer?: React.ReactNode }) {
   return (
     <>
-      <a className="skip" href="#contenu">
-        Aller au contenu
-      </a>
+      {page.kind === "all" ? (
+        <nav className="skips" aria-label="Accès rapide">
+          <a className="skip" href="#carte">Passer au plan</a>
+          <a className="skip" href="#defis">Passer aux défis</a>
+          <a className="skip" href="#plan-rapide">Passer aux salles</a>
+        </nav>
+      ) : (
+        <a className="skip" href="#contenu">
+          Aller au contenu
+        </a>
+      )}
       {page.kind !== "oeuvre" && (
         <header className="top" id="top">
           <a className="brand" href="#carte" aria-label="Musée 2046 : revenir au plan">

@@ -1,4 +1,5 @@
 import { MotionToggle, Shell } from "@/chemin/Shell";
+import { WINGS } from "@/chemin/wings";
 
 // The museum: one walk on one page. The map first, then scroll down: a lit route through 9 wings,
 // the works open in a close-up, and each challenge is a place on the walk (Billetterie, Le Guide,
@@ -38,9 +39,31 @@ export default function Home() {
           <p className="hero-line">Nous avons vu 2046. Vite, avant d&apos;oublier…</p>
           <div className="ctas">
             <a className="cta cta-big" href="#w-billetterie" id="start">
-              Commencer la visite · 5 min
+              Visite guidée · 5 min
             </a>
           </div>
+          {/* The short way: every stop by name, open on the plan */}
+          <nav className="quick" id="plan-rapide" aria-labelledby="t-quick">
+            <h2 id="t-quick">Plan rapide · {WINGS.length} étapes</h2>
+            <ol>
+              {WINGS.map((w) => (
+                <li key={w.id}>
+                  <a href={`#w-${w.id}`} data-nav-wing={w.id}>
+                    <span className="sr-only">Étape </span>
+                    <span className="n">{w.n}</span>
+                    <span className="sr-only"> — </span>
+                    <span className="nm">{w.name}</span>
+                    {w.defi && (
+                      <>
+                        <span className="sr-only"> — </span>
+                        <small>défi {w.defi}</small>
+                      </>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
           <section className="home-guide" id="home-guide" aria-labelledby="t-hg" />
         </div>
         <div className="iso" id="iso">

@@ -40,7 +40,7 @@ export function ReturnBar() {
           {w && (
             <li>
               <a href={`/#w-${w.id}`}>
-                Salle {w.n} · {w.name}
+                Étape {w.n} — {w.name}
               </a>
             </li>
           )}
@@ -54,7 +54,7 @@ export function ReturnBar() {
       <div className={s.actions}>
         <a className={s.primary} href={back}>
           <ArrowLeft size={16} aria-hidden="true" />
-          {w ? `Revenir à la visite (Salle ${w.n})` : "Revenir à la visite"}
+          {w ? `Revenir à la visite (étape ${w.n})` : "Revenir à la visite"}
         </a>
         <a className={s.secondary} href="/#carte" aria-label="Retour au plan du musée">
           <Map size={16} aria-hidden="true" />

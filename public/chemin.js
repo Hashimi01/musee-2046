@@ -798,29 +798,29 @@ window.FUTUR = {
     coulisses: "Les coulisses. Un musée en ligne consomme de l'énergie. GreenSkill a repéré le code qui gaspillait, l'a corrigé, puis a mesuré le gain : la page est devenue cent cinquante-sept fois plus légère.",
   };
   const WINGS = [
-    { id: "billetterie", kind: "tool", map: "Billetterie", mapSmall: "Salle 1",
+    { id: "billetterie", kind: "tool", map: "Billetterie", mapSmall: "Étape 1",
       defi: { name: "Data Detective", text: "Chaque chiffre affiché, comme les places restantes, se vérifie : d'où il vient, quand il a été mesuré, s'il est fiable.", links: [] },
       h: ["Votre", "<em>billet</em>."], sub: `Choisissez un créneau. Chaque nombre de places a son bouton «${NBSP}Vérifier ce chiffre${NBSP}».`,
       tools: [{ href: "/reservations", icon: "ticket", label: "Réserver un créneau", text: "Les visites du jour, places en direct." },
         { href: "/reservations", icon: "search", label: "Vérifier ce chiffre", text: "Le détective montre la source de chaque nombre." }] },
-    { id: "accueil", kind: "guide", map: "Le Guide", mapSmall: "Salle 2",
+    { id: "accueil", kind: "guide", map: "Le Guide", mapSmall: "Étape 2",
       defi: { name: "Copilote Responsable", text: "Un audioguide IA qui répond seulement à partir du cartel de l'œuvre, dit quand il n'est pas sûr et refuse d'inventer.", links: [] }, h: ["Un guide", "qui <em>répond</em>."], sub: "Devant chaque œuvre, posez-lui votre question. Il explique, et dit quand il n'est pas sûr.",
       tools: [{ href: "/assistant", icon: "message", label: "Questions sur le musée, hors ligne", text: "Horaires, accès, salles : une IA frugale, même sans réseau." },
         { href: window.GUIDE_HOW_HREF || "/copilote", icon: "info", label: "Comment marche le guide ?", text: "Ses sources, ses limites, ce qu'il refuse." }] },
     ...rooms.map((r) => ({ id: r.id, kind: "room", map: r.title, h: HEAD[r.id] || [r.title, ""], sub: r.tagline, works: byRoom(r.id) })),
-    { id: "machines", kind: "tool", map: "Salle des machines", mapSmall: "Salle 8",
+    { id: "machines", kind: "tool", map: "Salle des machines", mapSmall: "Étape 8",
       defi: { name: "IA qu'à demander", text: "Les IA aussi visitent : un serveur MCP leur permet de chercher une œuvre, lire un cartel et réserver. Chaque appel s'affiche en direct.", links: [] },
       h: ["La salle", "des <em>machines</em>."], sub: "Ici, ce sont les IA qui visitent. Regardez leurs appels arriver, un par un.",
       tools: [{ href: "/mcp", icon: "server", label: "Voir le journal en direct", text: "Chaque appel d'une IA, à la seconde." },
         { href: "/mcp", icon: "plug", label: "Connecter votre IA", text: "L'adresse et les outils, prêts à copier." }] },
-    { id: "coulisses", kind: "room", map: "Coulisses", mapSmall: "Salle 9",
+    { id: "coulisses", kind: "room", map: "Coulisses", mapSmall: "Étape 9",
       defi: { name: "GreenSkill", text: "Une compétence IA qui repère le code qui gaspille l'énergie, le corrige, puis mesure le gain avant et après.", links: [{ href: GS_REPORT, label: "Voir le rapport mesuré" }, { href: GS_URL, label: "Installer la compétence" }] }, h: ["Un musée", "<em>léger</em>."], sub: "GreenSkill a trouvé et corrigé ce qui gaspillait. Voici les preuves, mesurées.", works: GS },
   ];
   const NW = WINGS.length, VISIT_MIN = 5;
   WINGS.forEach((w, i) => {
     w.n = i + 1; w.challenge = !!w.defi; w.voix = VOIX[w.id] || "";
-    w.mapSmall = w.mapSmall || `Salle ${w.n}`;
-    w.chip = `Salle ${w.n} sur ${NW} · ${w.id === "coulisses" ? "Coulisses · sobriété" : w.map}`;
+    w.mapSmall = w.mapSmall || `Étape ${w.n}`;
+    w.chip = `Étape ${w.n} / ${NW} — ${w.id === "coulisses" ? "Coulisses · sobriété" : w.map}`;
   });
   // Our 5 challenges, each a place on the walk
   const DEFIS = [
@@ -852,10 +852,11 @@ window.FUTUR = {
 
   // ---------- Build the page ----------
   const defiLinks = (w) => `<span class="defi-links">${(w.defi || w).links.filter((l) => l.href).map((l) => `<a href="${l.href}"${l.own ? ` data-return="${w.wing || w.id}"` : ' target="_blank" rel="noopener"'}>${esc(l.label)} ${icon("arrowRight", 2)}</a>`).join("")}</span>`;
-  function workItem(ex) {
+  const SHOW = 3; // works shown per room before «Voir les N autres»
+  function workItem(ex, later) {
     const a = art(ex);
-    return `<li class="work" data-id="${ex.id}" id="o-${ex.id}">
-      <${MULTI ? `a href="/oeuvre/${ex.id}"` : 'button type="button"'} class="frame-btn" aria-label="Voir de près : ${esc(ex.title)}"><span class="frame" style="--r:${a.r.toFixed(4)}"><span class="mat" aria-hidden="true">${a.html}</span></span></${MULTI ? "a" : "button"}>
+    return `<li class="work" data-id="${ex.id}" id="o-${ex.id}"${later ? " hidden" : ""}>
+      <${MULTI ? `a href="/oeuvre/${ex.id}"` : 'button type="button"'} class="frame-btn" tabindex="-1" aria-hidden="true"><span class="frame" style="--r:${a.r.toFixed(4)}"><span class="mat" aria-hidden="true">${a.html}</span></span></${MULTI ? "a" : "button"}>
       <div class="cartel">${ex.speculative ? `<span class="eph">Exposition éphémère · ${EPH.short}</span>` : ""}<span class="y">${ex.gs ? "GreenSkill · mesuré" : ex.year}${ex.speculative ? " · futur imaginé" : ""}</span><b>${esc(ex.title)}</b><p>${esc(ex.summary)}</p>
         ${who(ex) ? `<span class="who"><i>${esc(who(ex)[0])}</i> ${esc(who(ex)[1])}</span>` : ""}
         ${MULTI ? `<a class="open" href="/oeuvre/${ex.id}">Voir de près et écouter</a>` : '<button class="open" type="button">Voir de près et écouter</button>'}${a.credit ? `<span class="credit">${a.credit}</span>` : ""}</div>
@@ -867,7 +868,7 @@ window.FUTUR = {
     const e = window.ENV && window.ENV[id];
     if (!e) return `<div class="env" aria-hidden="true"><div class="ph"></div></div>`;
     return `<div class="env"><div class="ph"><img src="${e.file}" alt="" width="${e.w}" height="${e.h}" ${id === "accueil" ? "" : 'loading="lazy"'} decoding="async"></div>
-      <a class="credit" href="${e.source}" target="_blank" rel="noopener">Lieu : ${esc(e.author)}, ${esc(e.licence)}</a></div>`;
+      <a class="credit" href="${e.source}" target="_blank" rel="noopener" aria-label="Crédit photo — ${esc(e.author)}, ${esc(e.licence)}">Lieu : ${esc(e.author)}, ${esc(e.licence)}</a></div>`;
   }
   $("wings").innerHTML = WINGS.filter((w) => P.kind === "all" || w.id === P.wing).map((w) => `
     <section class="wing" id="w-${w.id}" data-wing="${w.id}" aria-labelledby="t-${w.id}">
@@ -878,7 +879,7 @@ window.FUTUR = {
         <p>${esc(w.sub)}</p>
         <span class="wing-meta">${w.works ? `<span class="count">${w.works.length} œuvres</span>` : ""}<button class="wing-listen" type="button" aria-pressed="false" data-wing="${w.id}" aria-label="Écouter l'introduction : ${esc(w.map)}">${icon("play", 1.8)}<span>Écouter</span></button></span>
       </header>
-      ${w.kind === "guide" ? `<div class="guide-wing"><div class="desk" id="desk"></div>${toolList(w)}</div>` : w.kind === "tool" ? `<div class="tool-wing">${toolList(w)}</div>` : `<ol class="works">${w.works.map(workItem).join("")}</ol>`}
+      ${w.kind === "guide" ? `<div class="guide-wing"><div class="desk" id="desk"></div>${toolList(w)}</div>` : w.kind === "tool" ? `<div class="tool-wing">${toolList(w)}</div>` : `<ol class="works">${w.works.map((ex, i) => workItem(ex, i >= SHOW)).join("")}</ol>${w.works.length > SHOW ? `<p class="more-wrap"><button class="more" type="button" data-more="${w.id}" aria-expanded="false">Voir les ${w.works.length - SHOW} autres œuvres de cette salle</button></p>` : ""}`}
     </section>`).join("");
 
   // «Le Guide» desk: 8a's audioguide intro when it supports no exhibit; our own panel otherwise
@@ -929,7 +930,7 @@ window.FUTUR = {
     ? `<a class="defi" href="${wingHref(w.id)}" data-w="${w.id}">${defisOf(w).map((d) => `<small>${icon("flag", 2)}Défi · ${esc(d.name)}</small>`).join("")}${esc(w.map)}</a>`
     : `<a href="${wingHref(w.id)}" data-w="${w.id}"><small>${esc(w.mapSmall)}</small>${esc(w.map)}</a>`).join("");
   if ($("ephemere")) $("ephemere").innerHTML = `<span class="tag">Exposition éphémère</span><b>${EPH.title}</b><span>Cinq œuvres venues de 2034 à 2046, une dans chaque salle. Ces souvenirs s'effacent : l'exposition ferme le ${EPH.until}.</span>`;
-  if ($("defis")) $("defis").innerHTML = `<h2 id="t-defis">${icon("flag", 2)}Nos ${DEFIS.length} défis</h2><ul>${DEFIS.map((d) => { const w = WINGS.find((x) => x.id === d.wing); return `<li><a href="${wingHref(w.id)}"><b>${esc(d.name)}</b><span>${esc(d.text)}</span><i>Salle ${w.n} · ${esc(w.map)} ${icon(MULTI ? "arrowRight" : "arrowDown", 2)}</i></a>${defiLinks(d)}</li>`; }).join("")}</ul>`;
+  if ($("defis")) $("defis").innerHTML = `<h2 id="t-defis">${icon("flag", 2)}Nos ${DEFIS.length} défis</h2><ul>${DEFIS.map((d) => { const w = WINGS.find((x) => x.id === d.wing); return `<li><a href="${wingHref(w.id)}"><b>${esc(d.name)}</b><span>${esc(d.text)}</span><i>Étape ${w.n} / ${NW} — ${esc(w.map)} ${icon(MULTI ? "arrowRight" : "arrowDown", 2)}</i></a>${defiLinks(d)}</li>`; }).join("")}</ul>`;
   function placeLabels() { // reads first, writes after: one layout, not one per tile
     if (!plan) return;
     const box = $("iso").getBoundingClientRect();
@@ -937,6 +938,7 @@ window.FUTUR = {
     for (const [w, x, y] of at) { const a = isoLabels.querySelector(`[data-w="${w}"]`); a.style.left = `${x}px`; a.style.top = `${y}px`; }
   }
   if (hg) mountHome(FEATURED[0][0]); mountDesk(); // after every write above
+  plan?.addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t) isoLabels.querySelector(`[data-w="${t.dataset.w}"]`)?.click(); });
   isoLabels?.querySelectorAll("a").forEach((a) => {
     const t = plan.querySelector(`[data-w="${a.dataset.w}"]`);
     a.addEventListener("pointerenter", () => t.classList.add("hot")); a.addEventListener("pointerleave", () => t.classList.remove("hot"));
@@ -955,6 +957,7 @@ window.FUTUR = {
   const svg = $("route"), pAhead = $("route-ahead"), pHalo = $("route-halo"), pLine = $("route-line"), pMask = $("route-mask"), head = $("route-head"), gNodes = $("route-nodes");
   let R = null;
   function layoutRoute() {
+    svg.style.height = "0px"; svg.setAttribute("height", 0); // else the page can never get shorter (empty space at the bottom)
     const vw = html.clientWidth, H = document.documentElement.scrollHeight, mobile = vw <= 820, sy = scrollY;
     const mid = mobile ? 24 : vw / 2;
     const doc = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 + sy, top: r.top + sy, h: r.height }; };
@@ -969,7 +972,7 @@ window.FUTUR = {
       pts.push({ x: mid, y: h2.y, kind: "wing", el: sec });
       if (sec.dataset.wing === "accueil" && desk) pts.push({ x: mid, y: doc(desk).y, kind: "desk" });
       const tl = sec.querySelector(".tools"); if (tl) pts.push({ x: mid, y: doc(tl).y, kind: "desk" });
-      sec.querySelectorAll(".work").forEach((li, i) => {
+      sec.querySelectorAll(".work:not([hidden])").forEach((li, i) => {
         const f = doc(li.querySelector(".frame"));
         pts.push({ x: mobile ? mid : mid + (i % 2 ? 12 : -12), y: f.y, kind: "work", el: li });
       });
@@ -1024,7 +1027,7 @@ window.FUTUR = {
 
   // ---------- Every scroll frame: draw the route, lift the work it reaches, parallax ----------
   const top = $("top"), where = $("where"), wings = [...document.querySelectorAll(".wing")];
-  // Always visible: «Salle 2 / 9 · ≈ 5 min restantes» and a mini-map (the current wing glows; a tap goes back to the plan)
+  // Always visible: «Étape 2 / 9 · ≈ 5 min restantes» and a mini-map (the current wing glows; a tap goes back to the plan)
   let whereText = null;
   if (where && !MULTI) {
     where.innerHTML = `<a class="mm" href="#carte" aria-label="Revenir au plan du musée">${WINGS.map((w) => `<i data-w="${w.id}" style="grid-column:${POS[w.id][0] + 1};grid-row:${POS[w.id][1] + 1}"></i>`).join("")}</a><span class="wt" aria-live="polite"></span>`;
@@ -1061,7 +1064,7 @@ window.FUTUR = {
     let w = null; wings.forEach((s, i) => { if (tops[i] <= vh * 0.45) w = s; });
     if (w !== lastWing && whereText) {
       lastWing = w; const def = w && WINGS.find((x) => x.id === w.dataset.wing);
-      whereText.textContent = !def ? `Où suis-je ? Au plan · visite de ${VISIT_MIN} min` : R.mobile ? `Salle ${def.n}/${NW} — ${def.map}` : `Où suis-je ? Salle ${def.n} / ${NW} — ${def.map} · ≈ ${minLeft(def.n)} min restantes`;
+      whereText.textContent = !def ? `Où suis-je ? Au plan · visite de ${VISIT_MIN} min` : R.mobile ? `Étape ${def.n}/${NW} — ${def.map}` : `Où suis-je ? Étape ${def.n} / ${NW} — ${def.map} · ≈ ${minLeft(def.n)} min restantes`;
       document.title = def ? `${def.map} · Musée 2046` : TITLE0;
       document.querySelectorAll("a[data-nav-wing]").forEach((a) => { if (def && a.dataset.navWing === def.id) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
       where.querySelectorAll(".mm i").forEach((c) => { const k = WINGS.find((x) => x.id === c.dataset.w).n; c.className = def && k === def.n ? "on" : def && k < def.n ? "done" : ""; });
@@ -1163,8 +1166,9 @@ window.FUTUR = {
     const ex = order[cur];
     sheet.remove(); sheet = null; html.classList.remove("sheet-open");
     // you come back in front of the work you were looking at
+    revealFor(ex.id);
     const li = document.querySelector(`.work[data-id="${ex.id}"]`);
-    if (li) { li.scrollIntoView({ block: "center" }); li.querySelector(".frame-btn").focus({ preventScroll: true }); }
+    if (li) { li.scrollIntoView({ block: "center" }); li.querySelector(".open").focus({ preventScroll: true }); }
     else returnFocus?.focus?.({ preventScroll: true });
   }
   document.addEventListener("click", (e) => {
@@ -1230,6 +1234,16 @@ window.FUTUR = {
     const w = WINGS.find((x) => x.id === a.dataset.return); if (!w) return;
     try { sessionStorage.setItem("m2046-return", JSON.stringify({ wing: w.id, n: w.n, label: w.map, y: Math.round(scrollY) })); } catch {}
   });
+  function reveal(id, focus) {
+    const sec = $(`w-${id}`); if (!sec) return;
+    const hid = [...sec.querySelectorAll(".work[hidden]")]; hid.forEach((li) => { li.hidden = false; });
+    const b = sec.querySelector(".more"); b?.closest(".more-wrap")?.remove();
+    try { const s = new Set(JSON.parse(sessionStorage.getItem("m2046-open") || "[]")); s.add(id); sessionStorage.setItem("m2046-open", JSON.stringify([...s])); } catch {}
+    if (focus && hid[0]) hid[0].querySelector(".open")?.focus({ preventScroll: false });
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("button.more"); if (b) reveal(b.dataset.more, true); });
+  const revealFor = (workId) => { const li = document.querySelector(`.work[data-id="${workId}"]`); if (li?.hidden) reveal(li.closest(".wing").dataset.wing); };
+  try { for (const id of JSON.parse(sessionStorage.getItem("m2046-open") || "[]")) reveal(id); } catch {}
   function restoreSpot() {
     const q = new URLSearchParams(location.search);
     if (q.has("retour")) {
@@ -1237,6 +1251,7 @@ window.FUTUR = {
       history.replaceState(null, "", location.pathname + location.hash);
       if (s && typeof s.y === "number" && (!location.hash || location.hash === `#w-${s.wing}`)) { scrollTo(0, s.y); return; }
     }
+    if (/^#o-/.test(location.hash)) revealFor(location.hash.slice(3));
     if (/^#[ow]-/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: location.hash[1] === "o" ? "center" : "start" });
   }
 
@@ -1281,7 +1296,7 @@ window.FUTUR = {
   addEventListener("load", () => { weigh(); setTimeout(weigh, 2500); });
   if ("PerformanceObserver" in window) try { new PerformanceObserver(() => weigh()).observe({ type: "resource", buffered: true }); } catch {}
 
-  if ($("start")) $("start").innerHTML = `Commencer la visite · ${VISIT_MIN} min ${icon("arrowDown", 2)}`;
+  if ($("start")) $("start").innerHTML = `Visite guidée · ${VISIT_MIN} min ${icon("arrowDown", 2)}`;
   // back from a work page or a tool page: the same spot on the walk (the wings are built by this script, so the browser cannot do it)
   if (!MULTI) restoreSpot();
 })();

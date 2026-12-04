@@ -122,7 +122,8 @@ h1, h2 { font-family: var(--nf-display), "Instrument Serif", serif; font-weight:
 .tile.hot { transform: translateZ(14px); background: color-mix(in srgb, var(--tile-top) 55%, var(--r1) 45%); }
 .plan svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .plan .mini { fill: none; stroke: var(--r1); stroke-width: 3; stroke-dasharray: 7 6; stroke-linecap: round; }
-.iso-labels { position: absolute; inset: 0; z-index: 4; }
+.iso-labels { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.iso-labels a { pointer-events: auto; }
 .iso-labels a { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 11px; border-radius: 12px; background: color-mix(in srgb, var(--bg) 82%, transparent); border: 1px solid var(--line); font-size: 13px; font-weight: 600; line-height: 1.15; text-align: center; text-decoration: none; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
 .iso-labels a small { font-weight: 500; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .iso-labels a:hover, .iso-labels a:focus-visible { border-color: var(--accent); }
@@ -248,13 +249,14 @@ html.sheet-open { overflow: hidden; }
   .map-text { display: contents; }
   .map-text > .chip, .map-text > p { display: none; }
   .map h1 { order: 1; font-size: 34px; }
-  .home-guide { order: 3; width: 100%; padding: 14px 16px 12px; min-height: max(358px, calc(500px - 18vw)); }
+  .home-guide { order: 4; width: 100%; padding: 14px 16px 12px; min-height: max(358px, calc(500px - 18vw)); }
   .hg-t { font-size: 22px; margin-bottom: 8px; }
   .hg-wing { display: none; }
-  .iso { order: 4; height: 270px; margin: -6px -16px 0 -40px; }
+  .iso { order: 5; height: 270px; margin: -6px -16px 0 -40px; }
   .ctas { order: 2; }
-  .defis { order: 5; }
-  .ephemere { order: 6; }
+  .defis { order: 6; }
+  .quick { order: 3; }
+  .ephemere { order: 7; }
   .plan { transform: rotateX(56deg) rotateZ(-40deg) scale(0.6); }
   .iso-labels a { font-size: 11px; padding: 5px 8px; gap: 0; }
   .iso-labels a small { display: none; }
@@ -319,5 +321,24 @@ html.sheet-open { overflow: hidden; }
 .sheet-bar .plan-link .short { display: none; }
 @media (max-width: 820px) { .sheet-bar .plan-link .long { display: none; } .sheet-bar .plan-link .short { display: inline; } }
 .defi-banner + .defi-banner { margin-top: 4px; }
+
+/* Skip links: three, side by side when focused */
+.skips .skip:focus { top: 12px; }
+.skips .skip:nth-child(2) { left: 160px; }
+.skips .skip:nth-child(3) { left: 316px; }
+/* Plan rapide: every stop by name, open on the plan */
+.quick { position: relative; z-index: 3; width: min(100%, 30rem); }
+.quick h2 { margin: 0 0 8px; font: 600 12px/1.2 var(--font-sans, Inter, sans-serif); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.quick ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.quick a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 12px 4px 5px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--ink); font-size: 13.5px; font-weight: 500; text-decoration: none; }
+.quick a:hover, .quick a[aria-current] { border-color: var(--accent); }
+.quick a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.quick .n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--chip); font-size: 12px; font-weight: 700; color: var(--accent); }
+.quick small { display: none; }
+/* Rooms: 3 works first, the rest on demand */
+.more-wrap { position: relative; z-index: 3; margin: 4vh 0 0; text-align: center; }
+.more { min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid var(--chip-line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 820px) { .more-wrap { text-align: left; padding: 0 16px 0 48px; } .skips .skip:nth-child(2) { left: 12px; top: -60px; } .skips .skip:nth-child(2):focus { top: 60px; } .skips .skip:nth-child(3) { left: 12px; } .skips .skip:nth-child(3):focus { top: 108px; } }
 
 :root { --font-display: var(--nf-display), "Instrument Serif", serif; --font-sans: var(--nf-body), Inter, system-ui, sans-serif; }
