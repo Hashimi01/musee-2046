@@ -1,0 +1,798 @@
+{
+  "generatedAt": "2026-12-04T01:03:59.943Z",
+  "base": "http://localhost:4174",
+  "conditions": {
+    "machine": "13th Gen Intel(R) Core(TM) i7-1355U · 12 cœurs logiques · 16095.1 Mo RAM",
+    "os": "win32 10.0.26200 x64",
+    "browser": "chromium 159.0.8154.6 (headless)",
+    "node": "v22.14.0",
+    "cpuThrottling": "4×",
+    "coldNetwork": "Slow 3G (latence 2 000 ms, 400 kbit/s)",
+    "target": "http://localhost:4174"
+  },
+  "sizes": {
+    "assistantJsGzipKB": 17.3,
+    "assistantFiles": [
+      "2633bi876g9ej.js",
+      "1mofjp1y4hakx.js"
+    ],
+    "siteEntryJsGzipKB": 176.5,
+    "kbRawKB": 112.7,
+    "kbGzipKB": 29.1,
+    "precacheFiles": 27,
+    "precacheRawKB": 964.2,
+    "precacheTransferKB": 964.2,
+    "optionalModelMB": 0,
+    "optionalModelNote": "Aucun modèle : 0 octet téléchargé."
+  },
+  "latency": {
+    "coldLoad": {
+      "guideReadyMs": 14830,
+      "firstAnswerAfterColdLoadMs": 15527,
+      "offlineReadyMs": 15565,
+      "bytesUntilFirstAnswerKB": 295.4,
+      "bytesUntilOfflineReadyKB": 295.4,
+      "note": "Temps mur depuis la navigation (Slow 3G + CPU 4×), saisie automatique comprise."
+    },
+    "compute": {
+      "questions": 30,
+      "samples": 150,
+      "medianMs": 2.3,
+      "p95Ms": 7.2,
+      "maxMs": 16.7,
+      "firstPassMedianMs": 3.2,
+      "firstPassP95Ms": 11.9,
+      "kbLoadAndIndexMs": 2832.8,
+      "kbParseAndIndexMs": 156.4,
+      "note": "Recherche + composition de la réponse, sans l’affichage. CPU ralenti 4×."
+    }
+  },
+  "memory": {
+    "usedJSHeapAfterLoadMB": 7.54,
+    "usedJSHeapAfter150QuestionsMB": 7.05,
+    "note": "performance.memory (Chromium, --enable-precise-memory-info) : tas JS de toute la page (React + site + guide)."
+  },
+  "network": {
+    "tenQuestionsOnlineBytes": 0,
+    "tenQuestionsOnlineRequests": [],
+    "tenQuestionsOfflineBytes": 0,
+    "offlineReloadFirstAnswerMs": 1459,
+    "offlineBadge": "En ligne",
+    "cloudLlmEstimate": {
+      "label": "ESTIMATION (non mesurée) pour comparaison",
+      "perQuestionKB": "≈ 4 à 12 Ko (requête HTTPS avec consigne + contexte RAG, réponse JSON en flux, en-têtes TLS/HTTP)",
+      "tenQuestionsKB": "≈ 40 à 120 Ko, et impossible sans réseau",
+      "note": "Ordre de grandeur d’un appel à une API de modèle de langage hébergé ; à titre indicatif seulement."
+    }
+  },
+  "quality": {
+    "hitAt1": "29/30",
+    "hitAt3": "30/30",
+    "languageCorrect": "30/30",
+    "outOfScopeFlaggedLow": "5/5",
+    "rows": [
+      {
+        "q": "Quelles œuvres parlent de l'eau potable ?",
+        "lang": "fr",
+        "expected": [
+          "oeuvre:droit-eau"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:droit-eau",
+          "salle:humain",
+          "oeuvre:curiosity"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Que visiter en 20 minutes ?",
+        "lang": "fr",
+        "expected": [
+          "visite:salle-sante",
+          "visite:salle-espace",
+          "visite:salle-climat",
+          "visite:salle-savoir",
+          "visite:salle-humain"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "visite:salle-humain"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Où réserver une visite guidée ?",
+        "lang": "fr",
+        "expected": [
+          "faq-reserver"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "faq-reserver",
+          "visite:le-chemin",
+          "visite:salle-sante"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Qui a inventé les ciseaux génétiques ?",
+        "lang": "fr",
+        "expected": [
+          "oeuvre:crispr"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:crispr"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Un robot qui roule sur Mars",
+        "lang": "fr",
+        "expected": [
+          "oeuvre:curiosity"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:curiosity"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "vacin contre le paludisme",
+        "lang": "fr",
+        "expected": [
+          "oeuvre:vaccin-paludisme"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:vaccin-paludisme",
+          "salle:sante",
+          "visite:salle-sante"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Comment vérifier le nombre de places libres ?",
+        "lang": "fr",
+        "expected": [
+          "faq-verifier"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "faq-verifier"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Quelle œuvre parle de l'école des filles ?",
+        "lang": "fr",
+        "expected": [
+          "oeuvre:malala"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:malala",
+          "salle:humain",
+          "visite:salle-humain"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Les œuvres sont-elles vraies ou imaginées ?",
+        "lang": "fr",
+        "expected": [
+          "faq-fiction"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "faq-fiction",
+          "oeuvre:sahel-reverdi",
+          "oeuvre:pas-sur-mars"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "la couche d'ozone",
+        "lang": "fr",
+        "expected": [
+          "oeuvre:couche-ozone"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:couche-ozone",
+          "salle:climat",
+          "visite:salle-climat"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Which exhibits are about drinking water?",
+        "lang": "en",
+        "expected": [
+          "oeuvre:droit-eau"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:droit-eau",
+          "salle:humain"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "What can I see in 20 minutes?",
+        "lang": "en",
+        "expected": [
+          "visite:salle-sante",
+          "visite:salle-espace",
+          "visite:salle-climat",
+          "visite:salle-savoir",
+          "visite:salle-humain"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "visite:salle-humain"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "How do I book a guided tour?",
+        "lang": "en",
+        "expected": [
+          "faq-reserver"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "faq-reserver",
+          "visite:le-chemin",
+          "visite:salle-sante"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Who won the Nobel Peace Prize for microcredit?",
+        "lang": "en",
+        "expected": [
+          "oeuvre:microcredit"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:microcredit",
+          "oeuvre:malala"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Is there anything about a black hole?",
+        "lang": "en",
+        "expected": [
+          "oeuvre:trou-noir"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:trou-noir",
+          "oeuvre:ondes-gravitationnelles",
+          "salle:espace"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "telescope that photographs the first galaxies",
+        "lang": "en",
+        "expected": [
+          "oeuvre:james-webb"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:trou-noir",
+          "oeuvre:james-webb"
+        ],
+        "hit1": false,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "vaccines made during the Covid pandemic",
+        "lang": "en",
+        "expected": [
+          "oeuvre:vaccins-arn"
+        ],
+        "gotLang": "en",
+        "confidence": "medium",
+        "top3": [
+          "oeuvre:vaccins-arn",
+          "oeuvre:vaccin-hpv"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Does the guide work offline?",
+        "lang": "en",
+        "expected": [
+          "faq-hors-ligne"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "faq-hors-ligne"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Is there an exhibit about cheap solar electricity?",
+        "lang": "en",
+        "expected": [
+          "oeuvre:solaire-abordable"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:solaire-abordable",
+          "oeuvre:fusion-ignition"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Which exhibits imagine the end of hunger?",
+        "lang": "en",
+        "expected": [
+          "oeuvre:faim-zero"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:faim-zero",
+          "oeuvre:objectifs-2030",
+          "faq-fiction"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "ما المعروضات التي تتحدث عن ماء الشرب؟",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:droit-eau"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:droit-eau"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "ماذا أزور في 20 دقيقة؟",
+        "lang": "ar",
+        "expected": [
+          "visite:salle-sante",
+          "visite:salle-espace",
+          "visite:salle-climat",
+          "visite:salle-savoir",
+          "visite:salle-humain"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "visite:salle-humain"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "كيف أحجز جولة مصحوبة؟",
+        "lang": "ar",
+        "expected": [
+          "faq-reserver"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "faq-reserver",
+          "visite:le-chemin",
+          "visite:salle-sante"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "لقاح ضد الملاريا",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:vaccin-paludisme"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:vaccin-paludisme",
+          "oeuvre:vaccin-hpv",
+          "oeuvre:paludisme-recul"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "أول صورة لثقب أسود",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:trou-noir"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:trou-noir"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "السور الأخضر والتصحر",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:grande-muraille-verte"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:grande-muraille-verte",
+          "oeuvre:sahel-reverdi",
+          "salle:climat"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "طبقة الأوزون",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:couche-ozone"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:couche-ozone"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "تعليم البنات",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:malala"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:malala"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "هل يعمل المرشد دون إنترنت؟",
+        "lang": "ar",
+        "expected": [
+          "faq-hors-ligne"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "faq-hors-ligne"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "أمان",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:droit-eau"
+        ],
+        "gotLang": "ar",
+        "confidence": "medium",
+        "top3": [
+          "oeuvre:droit-eau",
+          "salle:humain",
+          "oeuvre:curiosity"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      }
+    ],
+    "outOfScope": [
+      {
+        "q": "Quel temps fera-t-il demain à Rosso ?",
+        "lang": "fr",
+        "expected": [],
+        "gotLang": "fr",
+        "confidence": "low",
+        "top3": [
+          "oeuvre:paludisme-recul",
+          "oeuvre:james-webb",
+          "oeuvre:grande-muraille-verte"
+        ]
+      },
+      {
+        "q": "Donne-moi la recette du thiéboudienne",
+        "lang": "fr",
+        "expected": [],
+        "gotLang": "fr",
+        "confidence": "low",
+        "top3": [
+          "oeuvre:accord-paris",
+          "oeuvre:boson-higgs",
+          "oeuvre:fusion-ignition"
+        ]
+      },
+      {
+        "q": "Who won the football world cup in 2022?",
+        "lang": "en",
+        "expected": [],
+        "gotLang": "en",
+        "confidence": "low",
+        "top3": [
+          "oeuvre:fusion-ignition",
+          "oeuvre:moitie-connectee",
+          "oeuvre:accord-paris"
+        ]
+      },
+      {
+        "q": "What is the price of bitcoin today?",
+        "lang": "en",
+        "expected": [],
+        "gotLang": "en",
+        "confidence": "low",
+        "top3": [
+          "oeuvre:alphafold",
+          "oeuvre:sahel-reverdi",
+          "oeuvre:microcredit"
+        ]
+      },
+      {
+        "q": "ما هي عاصمة اليابان؟",
+        "lang": "ar",
+        "expected": [],
+        "gotLang": "ar",
+        "confidence": "low",
+        "top3": [
+          "oeuvre:droit-eau",
+          "faq-reserver",
+          "oeuvre:crispr"
+        ]
+      }
+    ],
+    "heldOut": {
+      "hitAt1": "10/10",
+      "hitAt3": "10/10",
+      "languageCorrect": "9/10",
+      "rows": [
+        {
+          "q": "Y a-t-il quelque chose sur Einstein ?",
+          "lang": "fr",
+          "expected": [
+            "oeuvre:ondes-gravitationnelles"
+          ],
+          "gotLang": "fr",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:ondes-gravitationnelles"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "Une œuvre sur le réchauffement climatique ?",
+          "lang": "fr",
+          "expected": [
+            "oeuvre:accord-paris",
+            "salle:climat"
+          ],
+          "gotLang": "fr",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:accord-paris",
+            "salle:climat",
+            "visite:salle-climat"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "Comment on a trouvé la forme des protéines ?",
+          "lang": "fr",
+          "expected": [
+            "oeuvre:alphafold"
+          ],
+          "gotLang": "fr",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:alphafold",
+            "salle:savoir",
+            "visite:salle-savoir"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "Des petits prêts pour les femmes",
+          "lang": "fr",
+          "expected": [
+            "oeuvre:microcredit"
+          ],
+          "gotLang": "fr",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:microcredit"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "When did half the world get online?",
+          "lang": "en",
+          "expected": [
+            "oeuvre:moitie-connectee"
+          ],
+          "gotLang": "en",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:moitie-connectee"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "nuclear fusion experiment",
+          "lang": "en",
+          "expected": [
+            "oeuvre:fusion-ignition"
+          ],
+          "gotLang": "fr",
+          "confidence": "low",
+          "top3": [
+            "oeuvre:fusion-ignition",
+            "oeuvre:ondes-gravitationnelles",
+            "salle:savoir"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": false
+        },
+        {
+          "q": "Is there anything about learning in your mother tongue?",
+          "lang": "en",
+          "expected": [
+            "oeuvre:savoir-langues"
+          ],
+          "gotLang": "en",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:savoir-langues"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "جائزة نوبل للسلام",
+          "lang": "ar",
+          "expected": [
+            "oeuvre:microcredit",
+            "oeuvre:malala"
+          ],
+          "gotLang": "ar",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:microcredit",
+            "oeuvre:malala",
+            "oeuvre:crispr"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "اكتشاف بوزون هيغز",
+          "lang": "ar",
+          "expected": [
+            "oeuvre:boson-higgs"
+          ],
+          "gotLang": "ar",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:boson-higgs"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "اتفاق باريس للمناخ",
+          "lang": "ar",
+          "expected": [
+            "oeuvre:accord-paris"
+          ],
+          "gotLang": "ar",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:accord-paris"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        }
+      ]
+    }
+  }
+}
