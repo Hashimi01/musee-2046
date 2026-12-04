@@ -1,0 +1,808 @@
+{
+  "generatedAt": "2026-12-03T20:44:11.664Z",
+  "base": "http://localhost:4174",
+  "conditions": {
+    "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz · 2 cœurs logiques · 8023.7 Mo RAM",
+    "os": "linux 6.18.44-fc-v1157 x64",
+    "browser": "chromium 158.0.8127.88 (headless)",
+    "node": "v22.23.5",
+    "cpuThrottling": "4×",
+    "coldNetwork": "Slow 3G (latence 2 000 ms, 400 kbit/s)",
+    "target": "http://localhost:4174"
+  },
+  "sizes": {
+    "assistantJsGzipKB": 12.6,
+    "assistantFiles": [
+      "Assistant-BQTPFHoI.js",
+      "shield-check-CRmeDIMG.js"
+    ],
+    "siteEntryJsGzipKB": 109.6,
+    "kbRawKB": 122.2,
+    "kbGzipKB": 33.6,
+    "precacheFiles": 15,
+    "precacheRawKB": 817,
+    "precacheTransferKB": 430.6,
+    "optionalModelMB": 0,
+    "optionalModelNote": "Mode IA locale optionnel non livré (voir perspectives) : 0 octet téléchargé."
+  },
+  "latency": {
+    "coldLoad": {
+      "guideReadyMs": 12287,
+      "firstAnswerAfterColdLoadMs": 12616,
+      "offlineReadyMs": 12656,
+      "bytesUntilFirstAnswerKB": 256.7,
+      "bytesUntilOfflineReadyKB": 256.7,
+      "note": "Temps mur depuis la navigation (Slow 3G + CPU 4×), saisie automatique comprise."
+    },
+    "compute": {
+      "questions": 30,
+      "samples": 150,
+      "medianMs": 0.4,
+      "p95Ms": 4.2,
+      "maxMs": 10.8,
+      "firstPassMedianMs": 2.1,
+      "firstPassP95Ms": 8.2,
+      "kbLoadAndIndexMs": 2786,
+      "kbParseAndIndexMs": 47.8,
+      "note": "Recherche + composition de la réponse, sans l’affichage. CPU ralenti 4×."
+    }
+  },
+  "memory": {
+    "usedJSHeapAfterLoadMB": 7.02,
+    "usedJSHeapAfter150QuestionsMB": 7.28,
+    "note": "performance.memory (Chromium, --enable-precise-memory-info) : tas JS de toute la page (React + site + guide)."
+  },
+  "network": {
+    "tenQuestionsOnlineBytes": 0,
+    "tenQuestionsOnlineRequests": [],
+    "tenQuestionsOfflineBytes": 0,
+    "offlineReloadFirstAnswerMs": 803,
+    "offlineBadge": "En ligne",
+    "cloudLlmEstimate": {
+      "label": "ESTIMATION (non mesurée) pour comparaison",
+      "perQuestionKB": "≈ 4 à 12 Ko (requête HTTPS avec consigne + contexte RAG, réponse JSON en flux, en-têtes TLS/HTTP)",
+      "tenQuestionsKB": "≈ 40 à 120 Ko, et impossible sans réseau",
+      "note": "Ordre de grandeur d’un appel à une API de modèle de langage hébergé ; à titre indicatif seulement."
+    }
+  },
+  "quality": {
+    "hitAt1": "29/30",
+    "hitAt3": "30/30",
+    "languageCorrect": "30/30",
+    "outOfScopeFlaggedLow": "5/5",
+    "rows": [
+      {
+        "q": "Quelles œuvres parlent de l'eau potable ?",
+        "lang": "fr",
+        "expected": [
+          "oeuvre:dessalement-nouadhibou",
+          "oeuvre:serres-brouillard"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:serres-brouillard",
+          "oeuvre:dessalement-nouadhibou",
+          "oeuvre:riz-sobre"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Que visiter en 20 minutes ?",
+        "lang": "fr",
+        "expected": [
+          "oeuvre:muraille-verte",
+          "visite:curiosites"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:muraille-verte",
+          "oeuvre:chinguetti-1",
+          "oeuvre:mille-langues"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Où réserver une visite guidée ?",
+        "lang": "fr",
+        "expected": [
+          "faq-reserver"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "faq-reserver",
+          "visite:inventions-2030",
+          "visite:afrique-invente"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Qui a inventé les ciseaux génétiques ?",
+        "lang": "fr",
+        "expected": [
+          "oeuvre:crispr"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:crispr"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Un satellite construit par des étudiants mauritaniens",
+        "lang": "fr",
+        "expected": [
+          "oeuvre:chinguetti-1"
+        ],
+        "gotLang": "fr",
+        "confidence": "medium",
+        "top3": [
+          "oeuvre:chinguetti-1",
+          "salle:espace"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "vacin imprimé dans un village",
+        "lang": "fr",
+        "expected": [
+          "oeuvre:vaccin-village"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:vaccin-village",
+          "salle:sante",
+          "visite:inventions-2030"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Comment vérifier le nombre de places libres ?",
+        "lang": "fr",
+        "expected": [
+          "faq-verifier"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "faq-verifier"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Quelles inventions aident les pêcheurs ?",
+        "lang": "fr",
+        "expected": [
+          "oeuvre:filet-nouadhibou"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:filet-nouadhibou",
+          "oeuvre:dessalement-nouadhibou",
+          "salle:alimentation"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Les œuvres sont-elles vraies ou imaginées ?",
+        "lang": "fr",
+        "expected": [
+          "faq-fiction"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "faq-fiction"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "lait de chamelle",
+        "lang": "fr",
+        "expected": [
+          "oeuvre:lait-chamelle"
+        ],
+        "gotLang": "fr",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:lait-chamelle",
+          "salle:alimentation"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Which exhibits are about drinking water?",
+        "lang": "en",
+        "expected": [
+          "oeuvre:dessalement-nouadhibou",
+          "oeuvre:serres-brouillard"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:serres-brouillard",
+          "oeuvre:dessalement-nouadhibou",
+          "oeuvre:riz-sobre"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "What can I see in 20 minutes?",
+        "lang": "en",
+        "expected": [
+          "oeuvre:muraille-verte",
+          "visite:curiosites"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:muraille-verte",
+          "oeuvre:chinguetti-1",
+          "oeuvre:mille-langues"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "How do I book a guided tour?",
+        "lang": "en",
+        "expected": [
+          "faq-reserver"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "faq-reserver",
+          "visite:inventions-2030",
+          "visite:afrique-invente"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Who invented mobile money by SMS?",
+        "lang": "en",
+        "expected": [
+          "oeuvre:mpesa"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:mpesa"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Is there anything about the Moon?",
+        "lang": "en",
+        "expected": [
+          "oeuvre:base-lunaire"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:base-lunaire",
+          "salle:espace"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "telescope that photographs galaxies",
+        "lang": "en",
+        "expected": [
+          "oeuvre:webb"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:webb"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "exhibits about translation of African languages",
+        "lang": "en",
+        "expected": [
+          "oeuvre:mille-langues"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:mille-langues"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "Does the guide work offline?",
+        "lang": "en",
+        "expected": [
+          "faq-hors-ligne"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "faq-hors-ligne"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "solar energy in Mauritania",
+        "lang": "en",
+        "expected": [
+          "oeuvre:toits-nouakchott"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:toits-nouakchott",
+          "oeuvre:dessalement-nouadhibou",
+          "salle:energie"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "funny inventions for kids",
+        "lang": "en",
+        "expected": [
+          "oeuvre:canard-pollution",
+          "visite:curiosites",
+          "salle:insolites"
+        ],
+        "gotLang": "en",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:canard-pollution",
+          "oeuvre:chinguetti-1",
+          "visite:curiosites"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "ما المعروضات التي تتحدث عن ماء الشرب؟",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:dessalement-nouadhibou",
+          "oeuvre:serres-brouillard"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:serres-brouillard",
+          "oeuvre:riz-sobre",
+          "oeuvre:dessalement-nouadhibou"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "ماذا أزور في 20 دقيقة؟",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:muraille-verte",
+          "visite:curiosites"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:muraille-verte",
+          "oeuvre:chinguetti-1",
+          "oeuvre:mille-langues"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "كيف أحجز جولة مصحوبة؟",
+        "lang": "ar",
+        "expected": [
+          "faq-reserver"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "faq-reserver",
+          "visite:inventions-2030",
+          "visite:afrique-invente"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "لقاح في القرية",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:vaccin-village"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:vaccin-village",
+          "visite:inventions-2030",
+          "oeuvre:arnm"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "القمر الصناعي الذي صممه طلاب من نواكشوط",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:chinguetti-1"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:chinguetti-1"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "السور الأخضر والتصحر",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:muraille-verte"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:muraille-verte",
+          "visite:afrique-invente",
+          "salle:energie"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "حليب الإبل",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:lait-chamelle"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:lait-chamelle"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "صيد السمك في نواذيبو",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:filet-nouadhibou"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:filet-nouadhibou",
+          "oeuvre:dessalement-nouadhibou",
+          "salle:alimentation"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "هل يعمل المرشد دون إنترنت؟",
+        "lang": "ar",
+        "expected": [
+          "faq-hors-ligne"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "faq-hors-ligne"
+        ],
+        "hit1": true,
+        "hit3": true,
+        "langOk": true
+      },
+      {
+        "q": "أمان في الصحراء",
+        "lang": "ar",
+        "expected": [
+          "oeuvre:serres-brouillard",
+          "oeuvre:dessalement-nouadhibou"
+        ],
+        "gotLang": "ar",
+        "confidence": "high",
+        "top3": [
+          "oeuvre:riz-sobre",
+          "oeuvre:serres-brouillard",
+          "visite:afrique-invente"
+        ],
+        "hit1": false,
+        "hit3": true,
+        "langOk": true
+      }
+    ],
+    "outOfScope": [
+      {
+        "q": "Quel temps fera-t-il demain à Rosso ?",
+        "lang": "fr",
+        "expected": [],
+        "gotLang": "fr",
+        "confidence": "low",
+        "top3": [
+          "oeuvre:riz-sobre",
+          "oeuvre:velo-lessive",
+          "visite:curiosites"
+        ]
+      },
+      {
+        "q": "Donne-moi la recette du thiéboudienne",
+        "lang": "fr",
+        "expected": [],
+        "gotLang": "fr",
+        "confidence": "low",
+        "top3": [
+          "oeuvre:dessalement-nouadhibou",
+          "faq-fiction",
+          "oeuvre:velo-lessive"
+        ]
+      },
+      {
+        "q": "Who won the football world cup in 2022?",
+        "lang": "en",
+        "expected": [],
+        "gotLang": "en",
+        "confidence": "low",
+        "top3": [
+          "oeuvre:alphago",
+          "oeuvre:webb",
+          "oeuvre:lait-chamelle"
+        ]
+      },
+      {
+        "q": "What is the price of bitcoin today?",
+        "lang": "en",
+        "expected": [],
+        "gotLang": "en",
+        "confidence": "low",
+        "top3": [
+          "oeuvre:vaccin-village",
+          "oeuvre:crispr",
+          "oeuvre:pansement"
+        ]
+      },
+      {
+        "q": "ما هي عاصمة اليابان؟",
+        "lang": "ar",
+        "expected": [],
+        "gotLang": "ar",
+        "confidence": "low",
+        "top3": [
+          "oeuvre:crispr",
+          "faq-reserver",
+          "salle:sante"
+        ]
+      }
+    ],
+    "heldOut": {
+      "hitAt1": "8/10",
+      "hitAt3": "10/10",
+      "languageCorrect": "10/10",
+      "rows": [
+        {
+          "q": "Y a-t-il quelque chose sur les débris dans l'espace ?",
+          "lang": "fr",
+          "expected": [
+            "oeuvre:balai-orbital"
+          ],
+          "gotLang": "fr",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:balai-orbital"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "Une œuvre sur le réchauffement climatique ?",
+          "lang": "fr",
+          "expected": [
+            "oeuvre:accord-paris",
+            "salle:energie"
+          ],
+          "gotLang": "fr",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:ciment-respire",
+            "oeuvre:accord-paris",
+            "salle:energie"
+          ],
+          "hit1": false,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "Comment garder les légumes au frais sans électricité ?",
+          "lang": "fr",
+          "expected": [
+            "oeuvre:frigo-argile"
+          ],
+          "gotLang": "fr",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:serres-brouillard",
+            "oeuvre:frigo-argile"
+          ],
+          "hit1": false,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "Je cherche une visite pour les familles",
+          "lang": "fr",
+          "expected": [
+            "visite:curiosites"
+          ],
+          "gotLang": "fr",
+          "confidence": "high",
+          "top3": [
+            "visite:curiosites",
+            "faq-concierge",
+            "faq-musee"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "Who discovered CRISPR?",
+          "lang": "en",
+          "expected": [
+            "oeuvre:crispr"
+          ],
+          "gotLang": "en",
+          "confidence": "medium",
+          "top3": [
+            "oeuvre:crispr",
+            "salle:sante"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "Something about plastic pollution in rivers",
+          "lang": "en",
+          "expected": [
+            "oeuvre:canard-pollution"
+          ],
+          "gotLang": "en",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:canard-pollution",
+            "oeuvre:velo-lessive"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "Which exhibits are real and which are fiction?",
+          "lang": "en",
+          "expected": [
+            "faq-fiction"
+          ],
+          "gotLang": "en",
+          "confidence": "high",
+          "top3": [
+            "faq-fiction"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "هل يوجد شيء عن المريخ؟",
+          "lang": "ar",
+          "expected": [
+            "oeuvre:orge-mars"
+          ],
+          "gotLang": "ar",
+          "confidence": "low",
+          "top3": [
+            "oeuvre:orge-mars",
+            "salle:espace",
+            "oeuvre:ciment-respire"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "الطاقة الشمسية في نواكشوط",
+          "lang": "ar",
+          "expected": [
+            "oeuvre:toits-nouakchott"
+          ],
+          "gotLang": "ar",
+          "confidence": "high",
+          "top3": [
+            "oeuvre:toits-nouakchott",
+            "oeuvre:dessalement-nouadhibou",
+            "salle:energie"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        },
+        {
+          "q": "ما هي الجولات المصحوبة المتاحة؟",
+          "lang": "ar",
+          "expected": [
+            "visite:inventions-2030",
+            "visite:afrique-invente",
+            "visite:curiosites",
+            "faq-reserver"
+          ],
+          "gotLang": "ar",
+          "confidence": "high",
+          "top3": [
+            "faq-reserver",
+            "faq-hors-ligne",
+            "faq-musee"
+          ],
+          "hit1": true,
+          "hit3": true,
+          "langOk": true
+        }
+      ]
+    }
+  }
+}

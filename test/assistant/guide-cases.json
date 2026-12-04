@@ -1,0 +1,42 @@
+{
+  "note": "Jeu de test fixe du Guide du musée, porté de vallomar (même format, mêmes types de questions) et réécrit pour NOS 25 œuvres. expected = identifiant(s) de source attendu(s) ; un seul suffit pour compter un succès. Ne pas ajuster le moteur question par question (pas de réponses codées en dur). Le jeu d'origine de vallomar est gardé tel quel dans test/assistant/vallomar-original/.",
+  "inScope": [
+    { "lang": "fr", "q": "Quelles œuvres parlent de l'eau potable ?", "expected": ["oeuvre:droit-eau"] },
+    { "lang": "fr", "q": "Que visiter en 20 minutes ?", "expected": ["visite:salle-sante", "visite:salle-espace", "visite:salle-climat", "visite:salle-savoir", "visite:salle-humain"] },
+    { "lang": "fr", "q": "Où réserver une visite guidée ?", "expected": ["faq-reserver"] },
+    { "lang": "fr", "q": "Qui a inventé les ciseaux génétiques ?", "expected": ["oeuvre:crispr"] },
+    { "lang": "fr", "q": "Un robot qui roule sur Mars", "expected": ["oeuvre:curiosity"] },
+    { "lang": "fr", "q": "vacin contre le paludisme", "expected": ["oeuvre:vaccin-paludisme"] },
+    { "lang": "fr", "q": "Comment vérifier le nombre de places libres ?", "expected": ["faq-verifier"] },
+    { "lang": "fr", "q": "Quelle œuvre parle de l'école des filles ?", "expected": ["oeuvre:malala"] },
+    { "lang": "fr", "q": "Les œuvres sont-elles vraies ou imaginées ?", "expected": ["faq-fiction"] },
+    { "lang": "fr", "q": "la couche d'ozone", "expected": ["oeuvre:couche-ozone"] },
+    { "lang": "en", "q": "Which exhibits are about drinking water?", "expected": ["oeuvre:droit-eau"] },
+    { "lang": "en", "q": "What can I see in 20 minutes?", "expected": ["visite:salle-sante", "visite:salle-espace", "visite:salle-climat", "visite:salle-savoir", "visite:salle-humain"] },
+    { "lang": "en", "q": "How do I book a guided tour?", "expected": ["faq-reserver"] },
+    { "lang": "en", "q": "Who won the Nobel Peace Prize for microcredit?", "expected": ["oeuvre:microcredit"] },
+    { "lang": "en", "q": "Is there anything about a black hole?", "expected": ["oeuvre:trou-noir"] },
+    { "lang": "en", "q": "telescope that photographs the first galaxies", "expected": ["oeuvre:james-webb"] },
+    { "lang": "en", "q": "vaccines made during the Covid pandemic", "expected": ["oeuvre:vaccins-arn"] },
+    { "lang": "en", "q": "Does the guide work offline?", "expected": ["faq-hors-ligne"] },
+    { "lang": "en", "q": "Is there an exhibit about cheap solar electricity?", "expected": ["oeuvre:solaire-abordable"] },
+    { "lang": "en", "q": "Which exhibits imagine the end of hunger?", "expected": ["oeuvre:faim-zero"] },
+    { "lang": "ar", "q": "ما المعروضات التي تتحدث عن ماء الشرب؟", "expected": ["oeuvre:droit-eau"] },
+    { "lang": "ar", "q": "ماذا أزور في 20 دقيقة؟", "expected": ["visite:salle-sante", "visite:salle-espace", "visite:salle-climat", "visite:salle-savoir", "visite:salle-humain"] },
+    { "lang": "ar", "q": "كيف أحجز جولة مصحوبة؟", "expected": ["faq-reserver"] },
+    { "lang": "ar", "q": "لقاح ضد الملاريا", "expected": ["oeuvre:vaccin-paludisme"] },
+    { "lang": "ar", "q": "أول صورة لثقب أسود", "expected": ["oeuvre:trou-noir"] },
+    { "lang": "ar", "q": "السور الأخضر والتصحر", "expected": ["oeuvre:grande-muraille-verte"] },
+    { "lang": "ar", "q": "طبقة الأوزون", "expected": ["oeuvre:couche-ozone"] },
+    { "lang": "ar", "q": "تعليم البنات", "expected": ["oeuvre:malala"] },
+    { "lang": "ar", "q": "هل يعمل المرشد دون إنترنت؟", "expected": ["faq-hors-ligne"] },
+    { "lang": "ar", "q": "أمان", "expected": ["oeuvre:droit-eau"], "note": "hassaniya : amān = eau" }
+  ],
+  "outOfScope": [
+    { "lang": "fr", "q": "Quel temps fera-t-il demain à Rosso ?" },
+    { "lang": "fr", "q": "Donne-moi la recette du thiéboudienne" },
+    { "lang": "en", "q": "Who won the football world cup in 2022?" },
+    { "lang": "en", "q": "What is the price of bitcoin today?" },
+    { "lang": "ar", "q": "ما هي عاصمة اليابان؟" }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "note": "Jeu de test fixe du Guide du musée. expected = identifiant(s) de source attendu(s) ; un seul suffit pour compter un succès. Ne pas ajuster le moteur question par question (pas de réponses codées en dur).",
+  "inScope": [
+    { "lang": "fr", "q": "Quelles œuvres parlent de l'eau potable ?", "expected": ["oeuvre:dessalement-nouadhibou", "oeuvre:serres-brouillard"] },
+    { "lang": "fr", "q": "Que visiter en 20 minutes ?", "expected": ["oeuvre:muraille-verte", "visite:curiosites"] },
+    { "lang": "fr", "q": "Où réserver une visite guidée ?", "expected": ["faq-reserver"] },
+    { "lang": "fr", "q": "Qui a inventé les ciseaux génétiques ?", "expected": ["oeuvre:crispr"] },
+    { "lang": "fr", "q": "Un satellite construit par des étudiants mauritaniens", "expected": ["oeuvre:chinguetti-1"] },
+    { "lang": "fr", "q": "vacin imprimé dans un village", "expected": ["oeuvre:vaccin-village"] },
+    { "lang": "fr", "q": "Comment vérifier le nombre de places libres ?", "expected": ["faq-verifier"] },
+    { "lang": "fr", "q": "Quelles inventions aident les pêcheurs ?", "expected": ["oeuvre:filet-nouadhibou"] },
+    { "lang": "fr", "q": "Les œuvres sont-elles vraies ou imaginées ?", "expected": ["faq-fiction"] },
+    { "lang": "fr", "q": "lait de chamelle", "expected": ["oeuvre:lait-chamelle"] },
+    { "lang": "en", "q": "Which exhibits are about drinking water?", "expected": ["oeuvre:dessalement-nouadhibou", "oeuvre:serres-brouillard"] },
+    { "lang": "en", "q": "What can I see in 20 minutes?", "expected": ["oeuvre:muraille-verte", "visite:curiosites"] },
+    { "lang": "en", "q": "How do I book a guided tour?", "expected": ["faq-reserver"] },
+    { "lang": "en", "q": "Who invented mobile money by SMS?", "expected": ["oeuvre:mpesa"] },
+    { "lang": "en", "q": "Is there anything about the Moon?", "expected": ["oeuvre:base-lunaire"] },
+    { "lang": "en", "q": "telescope that photographs galaxies", "expected": ["oeuvre:webb"] },
+    { "lang": "en", "q": "exhibits about translation of African languages", "expected": ["oeuvre:mille-langues"] },
+    { "lang": "en", "q": "Does the guide work offline?", "expected": ["faq-hors-ligne"] },
+    { "lang": "en", "q": "solar energy in Mauritania", "expected": ["oeuvre:toits-nouakchott"] },
+    { "lang": "en", "q": "funny inventions for kids", "expected": ["oeuvre:canard-pollution", "visite:curiosites", "salle:insolites"] },
+    { "lang": "ar", "q": "ما المعروضات التي تتحدث عن ماء الشرب؟", "expected": ["oeuvre:dessalement-nouadhibou", "oeuvre:serres-brouillard"] },
+    { "lang": "ar", "q": "ماذا أزور في 20 دقيقة؟", "expected": ["oeuvre:muraille-verte", "visite:curiosites"] },
+    { "lang": "ar", "q": "كيف أحجز جولة مصحوبة؟", "expected": ["faq-reserver"] },
+    { "lang": "ar", "q": "لقاح في القرية", "expected": ["oeuvre:vaccin-village"] },
+    { "lang": "ar", "q": "القمر الصناعي الذي صممه طلاب من نواكشوط", "expected": ["oeuvre:chinguetti-1"] },
+    { "lang": "ar", "q": "السور الأخضر والتصحر", "expected": ["oeuvre:muraille-verte"] },
+    { "lang": "ar", "q": "حليب الإبل", "expected": ["oeuvre:lait-chamelle"] },
+    { "lang": "ar", "q": "صيد السمك في نواذيبو", "expected": ["oeuvre:filet-nouadhibou"] },
+    { "lang": "ar", "q": "هل يعمل المرشد دون إنترنت؟", "expected": ["faq-hors-ligne"] },
+    { "lang": "ar", "q": "أمان في الصحراء", "expected": ["oeuvre:serres-brouillard", "oeuvre:dessalement-nouadhibou"], "note": "hassaniya : amān = eau" }
+  ],
+  "outOfScope": [
+    { "lang": "fr", "q": "Quel temps fera-t-il demain à Rosso ?" },
+    { "lang": "fr", "q": "Donne-moi la recette du thiéboudienne" },
+    { "lang": "en", "q": "Who won the football world cup in 2022?" },
+    { "lang": "en", "q": "What is the price of bitcoin today?" },
+    { "lang": "ar", "q": "ما هي عاصمة اليابان؟" }
+  ]
+}

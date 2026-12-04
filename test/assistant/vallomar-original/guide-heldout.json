@@ -1,0 +1,15 @@
+{
+  "note": "Jeu de contrôle écrit APRÈS le réglage du moteur et jamais utilisé pour le régler. Ses résultats sont publiés tels quels dans docs/measurements.md.",
+  "inScope": [
+    { "lang": "fr", "q": "Y a-t-il quelque chose sur les débris dans l'espace ?", "expected": ["oeuvre:balai-orbital"] },
+    { "lang": "fr", "q": "Une œuvre sur le réchauffement climatique ?", "expected": ["oeuvre:accord-paris", "salle:energie"] },
+    { "lang": "fr", "q": "Comment garder les légumes au frais sans électricité ?", "expected": ["oeuvre:frigo-argile"] },
+    { "lang": "fr", "q": "Je cherche une visite pour les familles", "expected": ["visite:curiosites"] },
+    { "lang": "en", "q": "Who discovered CRISPR?", "expected": ["oeuvre:crispr"] },
+    { "lang": "en", "q": "Something about plastic pollution in rivers", "expected": ["oeuvre:canard-pollution"] },
+    { "lang": "en", "q": "Which exhibits are real and which are fiction?", "expected": ["faq-fiction"] },
+    { "lang": "ar", "q": "هل يوجد شيء عن المريخ؟", "expected": ["oeuvre:orge-mars"] },
+    { "lang": "ar", "q": "الطاقة الشمسية في نواكشوط", "expected": ["oeuvre:toits-nouakchott"] },
+    { "lang": "ar", "q": "ما هي الجولات المصحوبة المتاحة؟", "expected": ["visite:inventions-2030", "visite:afrique-invente", "visite:curiosites", "faq-reserver"] }
+  ]
+}

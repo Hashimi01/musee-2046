@@ -1,0 +1,15 @@
+{
+  "note": "Jeu de contrôle écrit APRÈS le réglage du moteur et du lexique, et jamais utilisé pour les régler (même règle que vallomar). Ses résultats sont publiés tels quels dans docs/assistant/measurements.md, même s'ils sont mauvais.",
+  "inScope": [
+    { "lang": "fr", "q": "Y a-t-il quelque chose sur Einstein ?", "expected": ["oeuvre:ondes-gravitationnelles"] },
+    { "lang": "fr", "q": "Une œuvre sur le réchauffement climatique ?", "expected": ["oeuvre:accord-paris", "salle:climat"] },
+    { "lang": "fr", "q": "Comment on a trouvé la forme des protéines ?", "expected": ["oeuvre:alphafold"] },
+    { "lang": "fr", "q": "Des petits prêts pour les femmes", "expected": ["oeuvre:microcredit"] },
+    { "lang": "en", "q": "When did half the world get online?", "expected": ["oeuvre:moitie-connectee"] },
+    { "lang": "en", "q": "nuclear fusion experiment", "expected": ["oeuvre:fusion-ignition"] },
+    { "lang": "en", "q": "Is there anything about learning in your mother tongue?", "expected": ["oeuvre:savoir-langues"] },
+    { "lang": "ar", "q": "جائزة نوبل للسلام", "expected": ["oeuvre:microcredit", "oeuvre:malala"] },
+    { "lang": "ar", "q": "اكتشاف بوزون هيغز", "expected": ["oeuvre:boson-higgs"] },
+    { "lang": "ar", "q": "اتفاق باريس للمناخ", "expected": ["oeuvre:accord-paris"] }
+  ]
+}
