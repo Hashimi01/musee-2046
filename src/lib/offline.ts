@@ -13,11 +13,13 @@ interface OfflineState {
 }
 
 let state: OfflineState = {
-  online: typeof navigator === 'undefined' ? true : navigator.onLine,
+  // Port fix (Next SSR): Node 21+ has a global `navigator` without onLine, so test for a browser window.
+  online: typeof window === 'undefined' ? true : navigator.onLine !== false,
   offlineReady: false,
   swVersion: '',
   precacheBytes: 0,
 };
+const SERVER_STATE: OfflineState = { online: true, offlineReady: false, swVersion: '', precacheBytes: 0 };
 const subs = new Set<() => void>();
 const set = (p: Partial<OfflineState>) => {
   state = { ...state, ...p };
@@ -31,7 +33,7 @@ export function useOffline(): OfflineState {
       return () => subs.delete(f);
     },
     () => state,
-    () => state,
+    () => SERVER_STATE, // the server always renders «online»; the browser's real status follows after hydration
   );
 }
 

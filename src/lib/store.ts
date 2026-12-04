@@ -98,9 +98,12 @@ export function useStore(): State {
       return () => listeners.delete(cb);
     },
     () => state,
-    () => state,
+    // Port fix (Next SSR): the server snapshot never includes this browser's localStorage, so hydration matches;
+    // React then re-renders with the real state (decisions, local bookings).
+    () => serverState,
   );
 }
+const serverState: State = { bookings: [], decisions: [], settings: defaultSettings, audit: [], sync: 'connecting', lastMcpBookingAt: 0 };
 
 const toReservation = (b: PublicBooking): Reservation => ({
   row: b.ref,
